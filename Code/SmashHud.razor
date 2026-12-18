@@ -1,0 +1,89 @@
+@using System
+@using Sandbox.UI
+@inherits PanelComponent
+@namespace NeoSmash
+
+<root>
+	<div class="score">
+		<div class="ants">ANTS <b>@(Match?.AntWins ?? 0)</b></div>
+		<div class="clock">@(Match?.Phase == SmashPhase.Waiting ? "—" : Seconds.ToString())</div>
+		<div class="smashers"><b>@(Match?.SmasherWins ?? 0)</b> SMASHERS</div>
+	</div>
+	@if ( !string.IsNullOrEmpty( Match?.Announcement ) )
+	{
+		<div class="announcement">@Match.Announcement</div>
+	}
+	@if ( Match?.Phase == SmashPhase.Vote )
+	{
+		<div class="vote">E · Stay here     R · Switch arena</div>
+	}
+	@if ( LocalPlayer is { } player )
+	{
+		<div class="role">
+			<b>@player.Team</b>
+			<span>@Hint( player )</span>
+		</div>
+		@if ( Match?.IsLive == true && (player.Team == SmashTeam.Smasher || player.HasLauncher) )
+		{
+			<div class="reticle @(player.ShotReady ? "ready" : "cooldown")"></div>
+		}
+	}
+</root>
+
+@code
+{
+	private SmashMatch Match => Scene.GetAllComponents<SmashMatch>().FirstOrDefault();
+	private SmashPlayer LocalPlayer => Scene.GetAllComponents<SmashPlayer>().FirstOrDefault( p => !p.IsProxy );
+	private int Seconds
+	{
+		get
+		{
+			var match = Match;
+			if ( match is null ) return 0;
+			var remaining = (float)match.PhaseEnds;
+			if ( match.Phase == SmashPhase.First ) remaining += match.RoundSeconds * 0.6f;
+			return Math.Max( 0, (int)Math.Ceiling( remaining ) );
+		}
+	}
+	private SmashPhase lastPhase = SmashPhase.Waiting;
+	private string lastAnnouncement = "";
+	private SoundHandle music;
+
+	protected override void OnUpdate()
+	{
+		var match = Match;
+		if ( match is null ) return;
+		if ( match.Phase != lastPhase )
+		{
+			if ( lastPhase == SmashPhase.Second ) music?.Stop( 0.3f );
+			lastPhase = match.Phase;
+			switch ( lastPhase )
+			{
+				case SmashPhase.Freeze: Sound.Play( "neosmash/sounds/prepare_to_fight.sound" ); break;
+				case SmashPhase.First: Sound.Play( "neosmash/sounds/play.sound" ); break;
+				case SmashPhase.Second: music = Sound.Play( "neosmash/sounds/phase2.music.sound" ); break;
+				case SmashPhase.Break:
+				case SmashPhase.Vote: Sound.Play( "neosmash/sounds/victory.sound" ); break;
+			}
+		}
+		if ( lastAnnouncement == match.Announcement ) return;
+		lastAnnouncement = match.Announcement;
+		if ( lastAnnouncement.EndsWith( "is last ant standing!" ) )
+			Sound.Play( "neosmash/sounds/nya.sound" );
+	}
+
+	protected override void OnDestroy() => music?.Stop();
+
+	private string Hint( SmashPlayer player ) => player.Team switch
+	{
+		SmashTeam.Ant when Match?.Phase == SmashPhase.First => "Keep moving · Shift to dive",
+		SmashTeam.Ant => player.HasLauncher ? $"Rockets: {player.RocketAmmo} · Mouse 1" : "Survive · Find an RPG",
+		SmashTeam.Smasher => player.ShotReady ? "Fire · Mouse 1" : $"Reloading {Math.Ceiling( (float)player.NextShot )} s",
+		_ => "WASD · Fly"
+	};
+
+	protected override int BuildHash() => HashCode.Combine( Match?.Phase, Seconds, Match?.AntWins,
+		Match?.SmasherWins, Match?.Announcement, LocalPlayer?.Team, LocalPlayer?.ShotReady,
+		HashCode.Combine( LocalPlayer?.HasLauncher, LocalPlayer?.RocketAmmo,
+			LocalPlayer is null ? 0 : (int)Math.Ceiling( (float)LocalPlayer.NextShot ) ) );
+}

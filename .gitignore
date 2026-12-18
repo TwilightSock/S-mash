@@ -1,0 +1,28 @@
+# IDE
+.vs/
+.vscode/
+.idea/
+
+# Auto-generated C# files
+*.csproj
+*.sln
+*.slnx
+obj/
+bin/
+Properties/
+*launchSettings.json
+
+# s&box generated files
+.sbox/
+*.generated.*
+*.*_c
+!*.shader_c
+*.los
+*.vpk
+
+# Exported games
+Exports/
+
+# OS
+.DS_Store
+Thumbs.db

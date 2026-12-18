@@ -1,0 +1,12 @@
+"Layer0"
+{
+	"shader"		"shaders/complex.shader"
+	"TextureColor"		"materials/models/weapons/w_rocket_launcher/w_rpg_sheet_color.tga"
+	"TextureNormal"		"materials/models/weapons/w_rocket_launcher/w_rpg_sheet_normal.tga"
+	"TextureRoughness"		"materials/models/weapons/w_rocket_launcher/w_rpg_sheet_roughness.tga"
+	"TextureMetalness"		"materials/models/weapons/w_rocket_launcher/w_rpg_sheet_metalness.tga"
+	"TextureAmbientOcclusion"		"materials/models/weapons/w_rocket_launcher/w_rpg_sheet_ao.tga"
+	"g_flRoughnessScaleFactor"		"1.000000"
+	"g_flMetalnessScale"		"1.000000"
+}
+

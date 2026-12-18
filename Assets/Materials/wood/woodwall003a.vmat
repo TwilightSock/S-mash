@@ -1,0 +1,6 @@
+Layer0
+{
+    shader "shaders/complex.shader"
+    
+    TextureColor "materials/wood/woodwall003a.tga"
+}

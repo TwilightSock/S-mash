@@ -1,0 +1,6 @@
+Layer0
+{
+    shader "shaders/complex.shader"
+    
+    TextureColor "materials/building_template/courtyard_template001a.tga"
+}

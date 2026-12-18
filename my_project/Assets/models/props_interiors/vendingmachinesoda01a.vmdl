@@ -1,0 +1,10 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc29:version{3cec427c-1b0e-4d48-a90a-0436f33a6041} -->
+{
+rootNode = {
+_class = "RootNode"
+children = [
+{ _class = "RenderMeshList" children = [ { _class = "RenderMeshFile" name = "vendingmachinesoda01a" filename = "models/props_interiors/vendingmachinesoda01a.obj" import_scale = 1.0 } ] },
+{ _class = "MaterialGroupList" children = [ { _class = "DefaultMaterialGroup" remaps = [ { from = "sodamachine01a.vmat" to = "materials/models/props_interiors/sodamachine01a.vmat" } ] } ] }
+]
+}
+}

@@ -1,0 +1,13 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc29:version{3cec427c-1b0e-4d48-a90a-0436f33a6041} -->
+{
+rootNode = {
+_class = "RootNode"
+children = [
+{ _class = "RenderMeshList" children = [ { _class = "RenderMeshFile" name = "d_palm_b_04" filename = "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_04.obj" import_scale = 1.0 } ] },
+{ _class = "MaterialGroupList" children = [ { _class = "DefaultMaterialGroup" remaps = [ { from = "palm_bark_02.vmat" to = "materials/domitibingen/foliage/palms/d_palm_01/palm_bark_02.vmat" },
+{ from = "datepalmfrond_dead.vmat" to = "materials/domitibingen/foliage/palms/d_palm_01/datepalmfrond_dead.vmat" },
+{ from = "datepalmfrond.vmat" to = "materials/domitibingen/foliage/palms/d_palm_01/datepalmfrond.vmat" },
+{ from = "cap_04.vmat" to = "materials/domitibingen/foliage/palms/d_palm_01/cap_04.vmat" } ] } ] }
+]
+}
+}

@@ -1,0 +1,6 @@
+Layer0
+{
+    shader "shaders/complex.shader"
+    
+    TextureColor "materials/nature/dirtfloor003a.tga"
+}
