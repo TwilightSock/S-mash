@@ -83,7 +83,7 @@
 	private string Hint( SmashPlayer player )
 	{
 		if ( Match?.Phase == SmashPhase.Freeze ) return "Get ready";
-		if ( player.Team == SmashTeam.Smasher ) return "Left click to launch vending machines";
+		if ( player.Team == SmashTeam.Smasher ) return "Left click to launch props";
 		if ( player.Team == SmashTeam.Ant && player.HasLauncher ) return "Left click to fire Ashford R-7";
 		if ( player.Team == SmashTeam.Ant && Match?.IsSecondPhase == true ) return "Find a launcher and rocket ammo";
 		if ( player.Team == SmashTeam.Ant ) return "Keep moving · Shift to dive";

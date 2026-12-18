@@ -5,42 +5,33 @@ namespace NeoSmash;
 public sealed class SmashProjectile : Component, Component.ICollisionListener
 {
 	public SmashPlayer Owner { get; set; }
-	public bool IsRocket { get; set; }
-
-	// Параметры Ashford R-7 из RpgProjectile.cs (Sandbox)
-	private const float IgnitionDelay = 0.06f;
-	private const float InitialLaunchSpeed = 300f;
-	private const float CruiseRocketSpeed = 1500f;
-	private const float ExplosionRadius = 256f;
-	private const float ExplosionMaxDamage = 150f;
-	private const float ExplosionForce = 750f;
+	[Property] public float IgnitionDelay { get; set; } = 0.06f;
+	[Property] public Vector3 LaunchOffset { get; set; } = new( 50, -8, -8 );
+	[Property] public float InitialLaunchSpeed { get; set; } = 300;
+	[Property] public float CruiseRocketSpeed { get; set; } = 1500;
+	[Property] public float ExplosionRadius { get; set; } = 256;
+	[Property] public float ExplosionMaxDamage { get; set; } = 150;
+	[Property] public float ExplosionForce { get; set; } = 750;
+	[Property] public float Cooldown { get; set; } = 1.5f;
+	[Property] public float LifetimeSeconds { get; set; } = 10;
+	[Property] public GameObject IgnitionEffects { get; set; }
 
 	[Sync( SyncFlags.FromHost )] public bool Ignited { get; private set; }
 	[Sync( SyncFlags.FromHost )] public Vector3 LaunchDirection { get; set; }
 	[Sync( SyncFlags.FromHost )] public Vector3 BarrelDirection { get; set; }
 
-	private TimeUntil lifetime = 10f;
-	private TimeSince timeSinceCreated = 0f;
+	private TimeUntil lifetime;
+	private TimeSince timeSinceCreated;
 	private bool exploded;
 	private bool fxStarted;
-	private readonly HashSet<SmashPlayer> hitAnts = new();
-
-	// Параметры торгового автомата (Smasher)
-	private const float KnockdownSpeedThreshold = 400f;
-	private const float KnockbackScale = 0.2f;
-	private const float KnockbackMaxSpeed = 800f;
-	private const float KnockUpImpulse = 80f;
-	private const float PlatformPushScale = 0.15f;
-	private const float PlatformPushMaxSpeed = 600f;
-	private const float PlatformUpPush = 60f;
-
-	protected override void OnStart()
+	internal void Launch()
 	{
-		if ( IsRocket && Networking.IsHost )
-		{
-			var startDir = BarrelDirection != Vector3.Zero ? BarrelDirection.Normal : LaunchDirection.Normal;
-			UpdateDirection( startDir, InitialLaunchSpeed );
-		}
+		lifetime = LifetimeSeconds;
+		timeSinceCreated = 0;
+		var body = Components.Get<Rigidbody>();
+		if ( body.IsValid() ) body.CollisionEventsEnabled = true;
+		var startDir = BarrelDirection != Vector3.Zero ? BarrelDirection : LaunchDirection;
+		UpdateDirection( startDir, InitialLaunchSpeed );
 	}
 
 	private void UpdateDirection( Vector3 dir, float speed )
@@ -60,25 +51,14 @@ public sealed class SmashProjectile : Component, Component.ICollisionListener
 
 	protected override void OnUpdate()
 	{
-		if ( IsRocket && Ignited && !fxStarted )
-		{
-			fxStarted = true;
-
-			// Включаем дочерний объект Fx (Smoke, Point Light, trail_rpg, Sound Point)
-			foreach ( var child in GameObject.Children )
-			{
-				if ( child.Name.Equals( "Fx", StringComparison.OrdinalIgnoreCase ) ||
-					 child.Name.Contains( "Exhaust", StringComparison.OrdinalIgnoreCase ) )
-				{
-					child.Enabled = true;
-				}
-			}
-		}
+		if ( !Ignited || fxStarted ) return;
+		fxStarted = true;
+		if ( IgnitionEffects.IsValid() ) IgnitionEffects.Enabled = true;
 	}
 
 	protected override void OnFixedUpdate()
 	{
-		if ( !Networking.IsHost || !IsRocket ) return;
+		if ( !Networking.IsHost ) return;
 
 		if ( lifetime )
 		{
@@ -99,7 +79,7 @@ public sealed class SmashProjectile : Component, Component.ICollisionListener
 		if ( Owner.IsValid() && Owner.Controller.IsValid() && Owner.HasLauncher )
 		{
 			var eye = Owner.Controller.EyePosition;
-			var aimRay = new Ray( eye, Owner.Controller.EyeAngles.Forward );
+			var aimRay = new Ray( eye, Owner.Aim.Forward );
 			var trace = Scene.Trace.Ray( aimRay, 16000f )
 				.IgnoreGameObjectHierarchy( Owner.GameObject )
 				.WithoutTags( "trigger", "smash_projectile" )
@@ -118,39 +98,10 @@ public sealed class SmashProjectile : Component, Component.ICollisionListener
 
 	public void OnCollisionStart( Collision collision )
 	{
-		if ( !Networking.IsHost || !Owner.IsValid() ) return;
-
-		var target = collision.Other.GameObject;
-		if ( !target.IsValid() ) return;
-
+		if ( !Networking.IsHost || !collision.Other.GameObject.IsValid() ) return;
 		var match = Scene.GetAllComponents<SmashMatch>().FirstOrDefault();
-		var player = match?.FindPlayer( target );
-
-		if ( IsRocket )
-		{
-			if ( player == Owner || match is null ) return;
-			Explode();
-			return;
-		}
-
-		// Логика торгового автомата Smasher
-		var selfBody = Components.Get<Rigidbody>();
-		var selfVelocity = selfBody.IsValid() ? selfBody.Velocity : Vector3.Zero;
-
-		if ( player.IsValid() && player.Team == SmashTeam.Ant && !hitAnts.Contains( player ) )
-		{
-			var impactSpeed = MathF.Max( selfVelocity.Length, collision.Contact.NormalSpeed );
-			if ( impactSpeed >= KnockdownSpeedThreshold )
-			{
-				hitAnts.Add( player );
-				player.Knockdown( CalculateKnockdownImpulse( selfVelocity ) );
-			}
-		}
-
-		var body = target.Components.Get<Rigidbody>();
-		if ( !body.IsValid() || !target.Tags.Has( "smash_platform" ) || body.MotionEnabled ) return;
-		body.MotionEnabled = true;
-		body.Velocity = CalculatePlatformPush( selfVelocity );
+		if ( match is null || Owner.IsValid() && match.FindPlayer( collision.Other.GameObject ) == Owner ) return;
+		Explode();
 	}
 
 	private void Explode()
@@ -211,22 +162,4 @@ public sealed class SmashProjectile : Component, Component.ICollisionListener
 		GameObject.Destroy();
 	}
 
-	private static Vector3 CalculateKnockdownImpulse( Vector3 projectileVelocity )
-	{
-		var horizontal = projectileVelocity.WithZ( 0 );
-		var horizontalLen = horizontal.Length;
-		if ( horizontalLen < 1f )
-			return Vector3.Up * KnockUpImpulse;
-
-		var speed = Math.Clamp( horizontalLen * KnockbackScale, 0f, KnockbackMaxSpeed );
-		return horizontal.Normal * speed + Vector3.Up * KnockUpImpulse;
-	}
-
-	private static Vector3 CalculatePlatformPush( Vector3 projectileVelocity )
-	{
-		var push = projectileVelocity * PlatformPushScale;
-		if ( push.Length > PlatformPushMaxSpeed )
-			push = push.Normal * PlatformPushMaxSpeed;
-		return push + Vector3.Up * PlatformUpPush;
-	}
 }
