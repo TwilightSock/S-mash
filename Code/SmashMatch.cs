@@ -5,24 +5,26 @@ using Sandbox.Network;
 namespace NeoSmash;
 
 public enum SmashTeam { Spectator, Ant, Smasher }
-public enum SmashPhase { Waiting, Freeze, First, Second, Break, Vote }
+public enum SmashPhase { Waiting, Freeze, First, Second, Break, Vote, Warmup }
 
-public sealed class SmashMatch : Component, Component.INetworkListener
+public sealed class SmashMatch : Component, Component.INetworkListener, ISceneLoadingEvents
 {
-	[Property] public SceneFile OtherArena { get; set; }
+	[Property, Group( "Arenas" )] public SceneFile StartingArena { get; set; }
+	[Property, Group( "Arenas" )] public SceneFile AlternateArena { get; set; }
 
 	[Property, Group( "Prefabs" )] public GameObject PlayerPrefab { get; set; }
 	[Property, Group( "Prefabs" )] public GameObject PropProjectilePrefab { get; set; }
 	[Property, Group( "Prefabs" )] public GameObject LauncherPickupPrefab { get; set; }
 	[Property, Group( "Prefabs" )] public GameObject AmmoPickupPrefab { get; set; }
-	[Property, Group( "Models & Prefabs" )] public GameObject LauncherViewModelPrefab { get; set; }
-	[Property, Group( "Models & Prefabs" )] public GameObject LauncherWorldModelPrefab { get; set; }
+	[Property, Group( "Models & Prefabs" )] public Model LauncherModel { get; set; }
+	[Property, Group( "Models & Prefabs" )] public Vector3 LauncherViewOffset { get; set; } = new( 38, -11, -15 );
+	[Property, Group( "Models & Prefabs" )] public Model SmasherModel { get; set; }
 	[Property, Group( "Models & Prefabs" )] public GameObject RocketProjectilePrefab { get; set; }
 	[Property, Group( "Models & Prefabs" )] public GameObject RocketExplosionPrefab { get; set; }
-	[Property, Group( "Models & Prefabs" )] public Model SpectatorModel { get; set; }
 	[Property, Group( "Models & Prefabs" )] public List<Model> PlayerModels { get; set; } = new();
 
 	[Property, Group( "Sounds & Music" )] public SoundEvent RoundMusic { get; set; }
+	[Property, Group( "Sounds & Music" )] public SoundEvent RoundPrepareSound { get; set; }
 	[Property, Group( "Sounds & Music" )] public SoundEvent RoundStartSound { get; set; }
 	[Property, Group( "Sounds & Music" )] public SoundEvent PhaseTwoSound { get; set; }
 	[Property, Group( "Sounds & Music" )] public SoundEvent RoundEndSound { get; set; }
@@ -31,6 +33,7 @@ public sealed class SmashMatch : Component, Component.INetworkListener
 	[Property, Group( "Sounds & Music" )] public SoundEvent RocketExplodeSound { get; set; }
 
 	[Property, Group( "Match Rules" )] public int RoundSeconds { get; set; } = 100;
+	[Property, Group( "Match Rules" )] public int WarmupSeconds { get; set; } = 10;
 	[Property, Group( "Match Rules" )] public int FreezeSeconds { get; set; } = 3;
 	[Property, Group( "Match Rules" )] public int BreakSeconds { get; set; } = 10;
 	[Property, Group( "Match Rules" )] public int RoundsPerMap { get; set; } = 15;
@@ -45,6 +48,7 @@ public sealed class SmashMatch : Component, Component.INetworkListener
 	[Sync( SyncFlags.FromHost )] public int StayVotes { get; private set; }
 	[Sync( SyncFlags.FromHost )] public int SwitchVotes { get; private set; }
 	[Sync( SyncFlags.FromHost )] public int VoteTarget { get; private set; }
+	[Sync( SyncFlags.FromHost )] public bool IsPracticeRound { get; private set; }
 
 	public int AntScore => AntWins;
 	public int SmasherScore => SmasherWins;
@@ -61,12 +65,18 @@ public sealed class SmashMatch : Component, Component.INetworkListener
 	private readonly List<GameObject> ragdolls = new();
 	private readonly Dictionary<Guid, bool> votes = new();
 	private readonly Dictionary<Guid, int> modelChoices = new();
-	private readonly Dictionary<GameObject, Transform> platformHomes = new();
 	private readonly HashSet<Guid> nextSmashers = new();
+	private readonly HashSet<Guid> playersChangingArena = new();
+	private readonly Dictionary<SmashPlayer, SmashTeam> livingPlayers = new();
 	private int smasherIndex;
-	private bool hostInitialized;
+	private int roundsOnArena;
+	private bool roundMusicStarted;
+	private bool creatingLobby;
 	private bool switchingArena;
-	private static SoundHandle activeMusic;
+	private TimeUntil retryAt;
+	private TimeUntil arenaJoinDeadline;
+	private SmashArena Arena;
+	private SoundHandle activeMusic;
 
 	[ConCmd( "smash_help", Help = "Показать список консольных команд Neo-Smash" )]
 	public static void PrintConsoleHelp()
@@ -138,39 +148,18 @@ public sealed class SmashMatch : Component, Component.INetworkListener
 		}
 	}
 
-	private SmashArena Arena => Components.Get<SmashArena>();
-	private int MinimumPlayers => SoloPractice ? 1 : 2;
+	private int MinimumPlayers => Game.IsEditor && SoloPractice ? 1 : 2;
 
-	protected override void OnStart()
+	protected override void OnAwake()
 	{
-		foreach ( var obj in Scene.GetAllObjects( false ).Where( o => o.Tags.Has( "smash_platform" ) ) )
-			platformHomes[obj] = obj.WorldTransform;
-
-		if ( !Networking.IsHost ) return;
-		if ( !Networking.IsActive )
-		{
-			Networking.CreateLobby( new LobbyConfig { Name = "Neo-Smash", MaxPlayers = 16 } );
-			return;
-		}
-
-		InitializeHost();
-		foreach ( var channel in Connection.All.Where( c => c.IsActive ) ) SpawnPlayer( channel );
-		if ( Connection.Local is not null ) SpawnPlayer( Connection.Local );
+		GameObject.Flags |= GameObjectFlags.DontDestroyOnLoad;
 	}
 
-	private void InitializeHost()
+	Task ISceneLoadingEvents.OnLoad( Scene scene, SceneLoadOptions options )
 	{
-		if ( hostInitialized ) return;
-		hostInitialized = true;
-		if ( !Network.Active ) GameObject.NetworkSpawn();
-		// Network the editable BSP meshes so clients rebuild their collision after scene travel.
-		var mapMeshes = Scene.GetAllComponents<MeshComponent>()
-			.Where( mesh => mesh.Tags.Has( "world" ) || mesh.Tags.Has( "smash_hazard" ) || mesh.Tags.Has( "smash_push" ) )
-			.Select( mesh => mesh.GameObject );
-		foreach ( var obj in platformHomes.Keys.Concat( mapMeshes ).Distinct().ToArray() )
-		{
-			if ( obj.IsValid() && !obj.Network.Active ) obj.NetworkSpawn( true, null );
-		}
+		// The persistent bootstrap already provides the project's system scene.
+		if ( Game.IsPlaying ) scene.WantsSystemScene = false;
+		return Task.CompletedTask;
 	}
 
 	protected override void OnDestroy()
@@ -180,8 +169,8 @@ public sealed class SmashMatch : Component, Component.INetworkListener
 
 	public void OnActive( Connection channel )
 	{
-		if ( !Networking.IsHost ) return;
-		InitializeHost();
+		if ( !Networking.IsHost || switchingArena || !Arena.IsValid() ) return;
+		EnsureNetworkObjects();
 		SpawnPlayer( channel );
 	}
 
@@ -190,35 +179,103 @@ public sealed class SmashMatch : Component, Component.INetworkListener
 		if ( !Networking.IsHost ) return;
 
 		foreach ( var player in Players.Where( p => p.Network.Owner == channel ).ToArray() )
+		{
+			livingPlayers.Remove( player );
 			player.GameObject.Destroy();
+		}
 
 		votes.Remove( channel.Id );
+		playersChangingArena.Remove( channel.Id );
 		nextSmashers.Remove( channel.Id );
 		modelChoices.Remove( channel.Id );
 		StayVotes = votes.Values.Count( vote => !vote );
 		SwitchVotes = votes.Values.Count( vote => vote );
-		if ( IsLive && Players.Count() >= MinimumPlayers ) CheckRoundState();
 	}
 
 	protected override void OnUpdate()
 	{
-		if ( !Networking.IsHost ) return;
+		if ( !Networking.IsHost || switchingArena || !retryAt ) return;
 
-		if ( Players.Count() < MinimumPlayers )
+		if ( !Arena.IsValid() )
 		{
-			if ( Phase == SmashPhase.Waiting ) return;
-			ResetArena();
-			BroadcastStopRoundMusic();
+			Arena = Scene.GetAllComponents<SmashArena>().FirstOrDefault();
+			if ( !Arena.IsValid() )
+			{
+				_ = LoadArena( StartingArena );
+				return;
+			}
+			roundsOnArena = 0;
 			Phase = SmashPhase.Waiting;
-			Announcement = "Waiting for players";
-			PlaceTeam( Players.ToArray(), SmashTeam.Spectator, SmashSpawnKind.SpectatorStart, reset: true );
+			Announcement = "Waiting for at least 2 players";
+		}
+
+		if ( !Networking.IsActive )
+		{
+			if ( !creatingLobby )
+			{
+				creatingLobby = true;
+				Networking.CreateLobby( new LobbyConfig { Name = "Neo-Smash", MaxPlayers = 16 } );
+			}
 			return;
 		}
 
-		if ( Phase == SmashPhase.Waiting )
+		EnsureNetworkObjects();
+		if ( Phase is SmashPhase.Waiting or SmashPhase.Warmup || IsPracticeRound )
 		{
-			BeginRound();
+			foreach ( var channel in Connection.All.Where( c => c.IsActive ) ) SpawnPlayer( channel );
+			if ( Connection.Local is not null ) SpawnPlayer( Connection.Local );
+		}
+
+		var active = Players.Where( p => p.Network.Owner is { } owner && (owner.IsActive || owner == Connection.Local) ).ToArray();
+		foreach ( var player in livingPlayers.Keys.Where( p => !active.Contains( p ) ).ToArray() )
+			livingPlayers.Remove( player );
+
+		if ( playersChangingArena.Count != 0 )
+		{
+			playersChangingArena.ExceptWith( active.Select( p => p.Network.Owner.Id ) );
+			if ( playersChangingArena.Count != 0 && !arenaJoinDeadline )
+			{
+				Announcement = "Waiting for players to load the arena";
+				return;
+			}
+			playersChangingArena.Clear();
+		}
+
+		if ( Phase != SmashPhase.Vote && (active.Length < MinimumPlayers || active.Length < 2 && !IsPracticeRound && Phase == SmashPhase.Freeze) )
+		{
+			if ( IsLive && CheckRoundState() ) return;
+			if ( Phase == SmashPhase.Waiting || Phase == SmashPhase.Break && !PhaseEnds ) return;
+			WaitForPlayers( active );
 			return;
+		}
+
+		if ( Phase == SmashPhase.Waiting || IsPracticeRound && active.Length >= 2 )
+		{
+			WaitForPlayers( active );
+			Phase = SmashPhase.Warmup;
+			PhaseEnds = Math.Max( 0, WarmupSeconds );
+			Announcement = "Warmup";
+			return;
+		}
+
+		if ( Phase == SmashPhase.Warmup && PhaseEnds )
+		{
+			BeginRound( active );
+			return;
+		}
+
+		if ( Phase == SmashPhase.Freeze && !IsPracticeRound && !BothTeamsAlive )
+		{
+			BeginRound( active );
+			return;
+		}
+
+		if ( IsLive && CheckRoundState() ) return;
+
+		if ( Phase == SmashPhase.First && !roundMusicStarted && PhaseEnds <= 3f )
+		{
+			roundMusicStarted = true;
+			BroadcastRoundMusic( RoundMusic.IsValid() ? RoundMusic.ResourceName : "neosmash/sounds/phase2.music.sound" );
 		}
 
 		if ( Phase == SmashPhase.Freeze && PhaseEnds )
@@ -234,40 +291,106 @@ public sealed class SmashMatch : Component, Component.INetworkListener
 		}
 		else if ( Phase == SmashPhase.Second && PhaseEnds )
 		{
-			EndRound( SmashTeam.Ant, "Ants survived the timer" );
+			EndRound( SmashTeam.Smasher, IsPracticeRound ? "Practice ended" : "Smashers survived the timer" );
 		}
 		else if ( Phase == SmashPhase.Break && PhaseEnds )
 		{
-			BeginRound();
+			BeginRound( active );
 		}
-		else if ( Phase == SmashPhase.Vote && PhaseEnds && !switchingArena )
+		else if ( Phase == SmashPhase.Vote && PhaseEnds )
 		{
-			switchingArena = true;
-			if ( SwitchVotes >= VoteTarget && OtherArena.IsValid() )
-				Game.ActiveScene.Load( OtherArena );
+			var otherArena = Scene.Source?.ResourcePath == StartingArena?.ResourcePath ? AlternateArena : StartingArena;
+			if ( SwitchVotes >= VoteTarget && otherArena.IsValid() )
+				_ = LoadArena( otherArena );
 			else
 			{
-				Round = 0;
-				BeginRound();
+				roundsOnArena = 0;
+				if ( active.Length >= MinimumPlayers ) BeginRound( active );
+				else WaitForPlayers( active );
 			}
 		}
 	}
 
+	private void EnsureNetworkObjects()
+	{
+		if ( !Network.Active ) GameObject.NetworkSpawn( true, null );
+		Arena.InitializeHost();
+	}
+
+	private void WaitForPlayers( IEnumerable<SmashPlayer> players )
+	{
+		ResetArena();
+		BroadcastStopRoundMusic();
+		livingPlayers.Clear();
+		IsPracticeRound = false;
+		Phase = SmashPhase.Waiting;
+		PhaseEnds = 0;
+		Announcement = "Waiting for at least 2 players";
+		var reserved = new List<Vector3>();
+		foreach ( var player in players )
+		{
+			var spot = Arena.FindSpawn( SmashSpawnKind.SpectatorStart, reserved, 16, 72 ) ?? player.WorldTransform;
+			reserved.Add( spot.Position );
+			player.SpawnAt( SmashTeam.Spectator, spot.Position, spot.Rotation.Angles() );
+		}
+	}
+
+	private async Task LoadArena( SceneFile target )
+	{
+		switchingArena = true;
+		playersChangingArena.Clear();
+		playersChangingArena.UnionWith( Connection.All.Where( c => c.IsActive && c != Connection.Local ).Select( c => c.Id ) );
+		ResetArena();
+		BroadcastStopRoundMusic();
+		livingPlayers.Clear();
+		IsPracticeRound = false;
+		Phase = SmashPhase.Waiting;
+		PhaseEnds = 0;
+		Announcement = "Loading arena";
+		foreach ( var player in Players.ToArray() )
+			player.SpawnAt( SmashTeam.Spectator, player.WorldPosition, player.Aim );
+
+		try
+		{
+			if ( target.IsValid() && await Game.ChangeSceneAsync( target, default ) )
+			{
+				arenaJoinDeadline = 30;
+				return;
+			}
+			Log.Warning( $"Could not load Neo-Smash arena: {target?.ResourcePath}" );
+		}
+		catch ( Exception error )
+		{
+			Log.Warning( $"Could not load Neo-Smash arena {target?.ResourcePath}: {error.Message}" );
+		}
+		finally
+		{
+			switchingArena = false;
+		}
+		playersChangingArena.Clear();
+		Announcement = "Could not load arena";
+		retryAt = 2;
+	}
+
 	private void EnterArenaPhase()
 	{
-		DestroyRoundObjects( projectiles );
-		var players = Players.ToArray();
-		var reserved = new List<Vector3>();
+		var placements = new Dictionary<SmashPlayer, Transform>();
+		if ( !PlanSpawns( livingPlayers.Where( p => p.Value == SmashTeam.Ant ).Select( p => p.Key ), SmashSpawnKind.AntArena, placements )
+			|| !PlanSpawns( livingPlayers.Where( p => p.Value == SmashTeam.Smasher ).Select( p => p.Key ), SmashSpawnKind.SmasherArena, placements ) )
+		{
+			Announcement = "Waiting for clear arena spawn points";
+			PhaseEnds = 2;
+			return;
+		}
 
-		PlaceTeam( players.Where( p => p.Team == SmashTeam.Ant ), SmashTeam.Ant, SmashSpawnKind.AntArena, reset: false, reserved );
-		PlaceTeam( players.Where( p => p.Team == SmashTeam.Smasher ), SmashTeam.Smasher, SmashSpawnKind.SmasherArena, reset: false, reserved );
-		PlaceTeam( players.Where( p => p.Team == SmashTeam.Spectator ), SmashTeam.Spectator, SmashSpawnKind.SpectatorArena, reset: false, reserved );
+		DestroyRoundObjects( projectiles );
+		PlanSpawns( Players.Where( p => p.Team == SmashTeam.Spectator ), SmashSpawnKind.SpectatorArena, placements );
+		foreach ( var (player, spot) in placements ) player.Relocate( spot );
 
 		Phase = SmashPhase.Second;
 		PhaseEnds = Math.Max( 1, RoundSeconds - RoundSeconds * 2 / 5 );
 		Announcement = "Phase 2 · Rockets are live";
 		SpawnPickups();
-		BroadcastRoundMusic( RoundMusic.IsValid() ? RoundMusic.ResourceName : "neosmash/sounds/phase2.music.sound" );
 		Play2DSound( PhaseTwoSound, null );
 	}
 
@@ -321,7 +444,7 @@ public sealed class SmashMatch : Component, Component.INetworkListener
 		var rotation = aim.ToRotation();
 		var targetStart = eye + rotation * offset;
 		var start = Scene.Trace.Ray( eye, targetStart )
-			.WithoutTags( "trigger", "player", "smash_projectile" )
+			.WithoutTags( "trigger", "player", "playerclip", "smash_projectile" )
 			.IgnoreGameObjectHierarchy( player.GameObject ).Run();
 		if ( start.Hit || start.StartedSolid ) return;
 
@@ -366,6 +489,7 @@ public sealed class SmashMatch : Component, Component.INetworkListener
 		else
 		{
 			prop.Launch( direction );
+			player.PlayLauncherFireAnimation();
 			Play3DSound( VendingFireSound, "neosmash/sounds/fire.sound", eye );
 		}
 	}
@@ -441,7 +565,7 @@ public sealed class SmashMatch : Component, Component.INetworkListener
 		catch { }
 	}
 
-	private static void StopActiveMusic()
+	private void StopActiveMusic()
 	{
 		if ( activeMusic is not null )
 		{
@@ -508,9 +632,7 @@ public sealed class SmashMatch : Component, Component.INetworkListener
 
 	internal void Eliminate( SmashPlayer player, string reason )
 	{
-		if ( !Networking.IsHost || !player.IsValid() || player.Team == SmashTeam.Spectator ) return;
-
-		var wasSmasher = player.Team == SmashTeam.Smasher;
+		if ( !Networking.IsHost || !IsLive || !player.IsValid() || !livingPlayers.Remove( player, out var team ) ) return;
 
 		var deathPosition = player.DeathPosition;
 		var deathAngles = player.Aim;
@@ -519,29 +641,41 @@ public sealed class SmashMatch : Component, Component.INetworkListener
 			ragdolls.Add( ragdoll );
 
 		player.SpawnAt( SmashTeam.Spectator, deathPosition + Vector3.Up * 64f, deathAngles );
+		player.DeathBody = ragdoll;
 		Announcement = $"{player.PlayerName} {reason}";
 
-		if ( wasSmasher && player.Network.Owner is not null ) nextSmashers.Add( player.Network.Owner.Id );
+		if ( team == SmashTeam.Smasher && player.Network.Owner is not null ) nextSmashers.Add( player.Network.Owner.Id );
+		if ( team == SmashTeam.Ant && !IsPracticeRound )
+		{
+			var remainingAnts = livingPlayers.Where( entry => entry.Value == SmashTeam.Ant ).Select( entry => entry.Key ).ToArray();
+			if ( remainingAnts.Length == 1 )
+			{
+				Announcement = $"{remainingAnts[0].PlayerName} is the last Ant standing";
+				Play2DSound( null, "neosmash/sounds/nya.sound" );
+			}
+		}
 		CheckRoundState();
 	}
 
-	private void CheckRoundState()
+	private bool BothTeamsAlive => livingPlayers.ContainsValue( SmashTeam.Ant ) && livingPlayers.ContainsValue( SmashTeam.Smasher );
+
+	private bool CheckRoundState()
 	{
-		if ( !IsLive ) return;
-
-		var ants = Players.Count( p => p.Team == SmashTeam.Ant );
-		var smashers = Players.Count( p => p.Team == SmashTeam.Smasher );
-
-		if ( ants == 0 && smashers == 0 )
+		if ( !IsLive || BothTeamsAlive ) return false;
+		if ( IsPracticeRound )
 		{
-			EndRound( SmashTeam.Smasher, "Everyone eliminated" );
-			return;
+			if ( livingPlayers.Count != 0 ) return false;
+			EndRound( SmashTeam.Smasher, "Practice ended" );
 		}
-
-		if ( SoloPractice && Players.Count() < 2 ) return;
-
-		if ( smashers == 0 ) EndRound( SmashTeam.Ant, "Smasher eliminated" );
-		else if ( ants == 0 ) EndRound( SmashTeam.Smasher, "All Ants eliminated" );
+		else if ( livingPlayers.ContainsValue( SmashTeam.Ant ) )
+		{
+			EndRound( SmashTeam.Ant, "All Smashers eliminated" );
+		}
+		else
+		{
+			EndRound( SmashTeam.Smasher, "All Ants eliminated" );
+		}
+		return true;
 	}
 
 	private void SpawnPlayer( Connection channel )
@@ -567,80 +701,75 @@ public sealed class SmashMatch : Component, Component.INetworkListener
 		player.PlayerName = channel.DisplayName;
 		player.SelectedModelIndex = Math.Clamp( modelChoices.GetValueOrDefault( channel.Id ), 0, Math.Max( 0, (PlayerModels?.Count ?? 0) - 1 ) );
 		player.PrepareSpawn( SmashTeam.Spectator, spot.Value );
-		if ( !playerObj.NetworkSpawn( true, channel ) ) playerObj.Destroy();
+		if ( !playerObj.NetworkSpawn( new NetworkSpawnOptions
+		{
+			Owner = channel,
+			StartEnabled = true,
+			OrphanedMode = NetworkOrphaned.Destroy
+		} ) ) playerObj.Destroy();
 	}
 
-	private void BeginRound()
+	private void BeginRound( IEnumerable<SmashPlayer> players )
 	{
-		BroadcastStopRoundMusic();
-
-		var active = Players.OrderBy( p => p.Network.Owner?.Id ).ToArray();
-		if ( active.Length == 0 ) return;
-
-		if ( active.Length < 2 && !SoloPractice )
-		{
-			Phase = SmashPhase.Waiting;
-			PhaseEnds = 5;
-			Announcement = "Waiting for at least 2 players · or toggle Solo Practice on Neo-Smash";
-			foreach ( var player in active )
-				player.SpawnAt( SmashTeam.Spectator, player.WorldPosition, player.Controller.EyeAngles );
-			return;
-		}
-
-		ResetArena();
-
-		Round++;
-		switchingArena = false;
-		votes.Clear();
-
-		var smashers = new List<SmashPlayer>();
-		foreach ( var player in active )
-		{
-			if ( player.Network.Owner is not null && nextSmashers.Remove( player.Network.Owner.Id ) )
-				smashers.Add( player );
-		}
-
-		var needed = Math.Clamp( (int)MathF.Ceiling( active.Length / 8f ), 1, Math.Max( 1, active.Length - 1 ) );
-		if ( active.Length == 1 ) needed = 0;
-
+		var active = players.OrderBy( p => p.Network.Owner.Id ).ToArray();
+		var needed = active.Length > 1 ? Math.Min( (active.Length + 7) / 8, active.Length - 1 ) : 0;
+		var smashers = active.Where( p => nextSmashers.Contains( p.Network.Owner.Id ) ).Take( needed ).ToList();
 		for ( var i = 0; i < active.Length && smashers.Count < needed; i++ )
 		{
 			var candidate = active[(smasherIndex + i) % active.Length];
 			if ( !smashers.Contains( candidate ) ) smashers.Add( candidate );
 		}
 
-		smasherIndex = (smasherIndex + Math.Max( 1, needed )) % active.Length;
-
 		var ants = active.Where( p => !smashers.Contains( p ) ).ToArray();
+		ResetArena();
+		var placements = new Dictionary<SmashPlayer, Transform>();
+		if ( !PlanSpawns( ants, SmashSpawnKind.AntStart, placements ) || !PlanSpawns( smashers, SmashSpawnKind.SmasherStart, placements ) )
+		{
+			WaitForPlayers( active );
+			Announcement = "Waiting for clear round spawn points";
+			retryAt = 2;
+			return;
+		}
+
+		BroadcastStopRoundMusic();
+		IsPracticeRound = needed == 0;
+		roundMusicStarted = false;
+		if ( !IsPracticeRound ) Round++;
+		votes.Clear();
+		StayVotes = 0;
+		SwitchVotes = 0;
+		VoteTarget = 0;
+		livingPlayers.Clear();
+		foreach ( var player in smashers ) nextSmashers.Remove( player.Network.Owner.Id );
+		smasherIndex = (smasherIndex + needed) % active.Length;
 		Phase = SmashPhase.Freeze;
-		var reserved = new List<Vector3>();
-		PlaceTeam( ants, SmashTeam.Ant, SmashSpawnKind.AntStart, reset: true, reserved );
-		PlaceTeam( smashers, SmashTeam.Smasher, SmashSpawnKind.SmasherStart, reset: true, reserved );
+		foreach ( var (player, spot) in placements )
+		{
+			var team = smashers.Contains( player ) ? SmashTeam.Smasher : SmashTeam.Ant;
+			livingPlayers.Add( player, team );
+			player.SpawnAt( team, spot.Position, spot.Rotation.Angles() );
+		}
 		PhaseEnds = Math.Max( 1, FreezeSeconds );
-		Announcement = smashers.Count > 0 ? $"Round {Round} · Smasher: {string.Join( ", ", smashers.Select( s => s.PlayerName ) )}" : $"Round {Round} · Practice";
+		Announcement = IsPracticeRound ? "Practice" : $"Round {Round} · Smasher: {string.Join( ", ", smashers.Select( s => s.PlayerName ) )}";
+		Play2DSound( RoundPrepareSound, "neosmash/sounds/prepare_to_fight.sound" );
 	}
 
-	private void PlaceTeam( IEnumerable<SmashPlayer> group, SmashTeam team, SmashSpawnKind kind, bool reset, List<Vector3> reserved = null )
+	private bool PlanSpawns( IEnumerable<SmashPlayer> group, SmashSpawnKind kind, Dictionary<SmashPlayer, Transform> placements )
 	{
-		if ( !Arena.IsValid() ) return;
-		reserved ??= new();
+		var reserved = placements.Values.Select( spot => spot.Position ).ToList();
 		foreach ( var player in group )
 		{
 			var spot = Arena.FindSpawn( kind, reserved, player.Controller.BodyRadius, player.Controller.BodyHeight );
 			if ( spot is null )
 			{
 				Log.Warning( $"No safe spawn in {Scene.Name} ({kind}) for {player.PlayerName}" );
-				var spectatorKind = kind is SmashSpawnKind.AntArena or SmashSpawnKind.SmasherArena
-					? SmashSpawnKind.SpectatorArena : SmashSpawnKind.SpectatorStart;
-				var spectator = Arena.FindSpawn( spectatorKind, reserved, 16, 72 );
-				player.SpawnAt( SmashTeam.Spectator, (spectator ?? player.WorldTransform).Position, (spectator ?? player.WorldTransform).Rotation.Angles() );
-				continue;
+				return false;
 			}
 
 			reserved.Add( spot.Value.Position );
-			if ( reset ) player.SpawnAt( team, spot.Value.Position, spot.Value.Rotation.Angles() );
-			else player.Relocate( spot.Value );
+			placements.Add( player, spot.Value );
 		}
+		return true;
 	}
 
 	private static void DestroyRoundObjects( List<GameObject> objects )
@@ -655,17 +784,7 @@ public sealed class SmashMatch : Component, Component.INetworkListener
 		DestroyRoundObjects( pickups );
 		DestroyRoundObjects( ragdolls );
 
-		foreach ( var (obj, home) in platformHomes )
-		{
-			if ( !obj.IsValid() ) continue;
-			var body = obj.Components.Get<Rigidbody>();
-			if ( !body.IsValid() ) continue;
-			body.MotionEnabled = false;
-			body.Velocity = Vector3.Zero;
-			body.AngularVelocity = Vector3.Zero;
-			obj.WorldTransform = home;
-			obj.Network.ClearInterpolation();
-		}
+		if ( Arena.IsValid() ) Arena.ResetPlatforms();
 	}
 
 	private void SpawnPickups()
@@ -689,13 +808,17 @@ public sealed class SmashMatch : Component, Component.INetworkListener
 
 	private void EndRound( SmashTeam winners, string reason )
 	{
-		if ( winners == SmashTeam.Ant ) AntWins++;
-		else SmasherWins++;
+		if ( !IsPracticeRound )
+		{
+			roundsOnArena++;
+			if ( winners == SmashTeam.Ant ) AntWins++;
+			else SmasherWins++;
+		}
 
 		BroadcastStopRoundMusic();
 		Play2DSound( RoundEndSound, "neosmash/sounds/victory.sound" );
 
-		if ( Round >= RoundsPerMap )
+		if ( !IsPracticeRound && roundsOnArena >= RoundsPerMap )
 		{
 			Phase = SmashPhase.Vote;
 			PhaseEnds = 15;

@@ -3,7 +3,7 @@
     "__guid": "f3f13c4a-a082-44e8-86c9-8d6e76fa36c9",
     "__version": 2,
     "Flags": 0,
-    "Name": "Smasher Projectile",
+    "Name": "smash_prop_projectile",
     "Position": "0,0,0",
     "Rotation": "0,0,0,1",
     "Scale": "1,1,1",
@@ -15,37 +15,6 @@
     "NetworkTransmit": true,
     "OwnerTransfer": 1,
     "Components": [
-      {
-        "__type": "Sandbox.ModelRenderer",
-        "__guid": "8b36f4ea-be8c-43f6-9804-86c8de22d5e2",
-        "__enabled": true,
-        "Flags": 0,
-        "BodyGroups": 18446744073709551615,
-        "CreateAttachments": false,
-        "LightmapOffset": null,
-        "LodOverride": null,
-        "MaterialGroup": null,
-        "MaterialOverride": null,
-        "Materials": null,
-        "Model": {
-          "Id": "67d2b3bd-e868-4580-90c9-bfc7f4b95265",
-          "Path": "models/props_interiors/vendingmachinesoda01a.vmdl"
-        },
-        "OnComponentDestroy": null,
-        "OnComponentDisabled": null,
-        "OnComponentEnabled": null,
-        "OnComponentFixedUpdate": null,
-        "OnComponentStart": null,
-        "OnComponentUpdate": null,
-        "RenderOptions": {
-          "GameLayer": true,
-          "OverlayLayer": false,
-          "BloomLayer": false,
-          "AfterUILayer": false
-        },
-        "RenderType": "On",
-        "Tint": "1,1,1,1"
-      },
       {
         "__type": "Sandbox.BoxCollider",
         "__guid": "622b44c1-e787-4779-8a4a-214f968aba80",
@@ -67,7 +36,7 @@
         "OnTriggerEnter": null,
         "OnTriggerExit": null,
         "RollingResistance": null,
-        "Scale": "52.1216011,42.8468018,95.9832001",
+        "Scale": "36.1902313,33.5629921,85.5991821",
         "Static": false,
         "Surface": null,
         "SurfaceVelocity": "0,0,0"
@@ -115,6 +84,7 @@
         "Flags": 0,
         "Cooldown": 4,
         "DirectHitDamage": 100,
+        "LaunchDistance": 54,
         "LaunchSpeed": 4000,
         "MaxPlatformPush": 600,
         "MinimumHitSpeed": 400,
@@ -129,7 +99,84 @@
         "Spin": "2,1,0"
       }
     ],
-    "Children": []
+    "Children": [
+      {
+        "__guid": "5a1f7292-8421-4717-beef-fec05559171c",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Fridge Model",
+        "Position": "-4.68462753,-0,-42.6777878",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "d8bcf8b0-00a0-44c4-a18c-f1197a576cdf",
+            "__enabled": true,
+            "Flags": 0,
+            "BodyGroups": 18446744073709551615,
+            "CreateAttachments": false,
+            "LightmapOffset": null,
+            "LodOverride": null,
+            "MaterialGroup": null,
+            "MaterialOverride": null,
+            "Materials": null,
+            "Model": {
+              "Id": "0208012a-0000-0000-50ea-5e10fc000000",
+              "Path": "models/props/fridge/fridge.vmdl"
+            },
+            "OnComponentDestroy": null,
+            "OnComponentDisabled": null,
+            "OnComponentEnabled": null,
+            "OnComponentFixedUpdate": null,
+            "OnComponentStart": null,
+            "OnComponentUpdate": null,
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            },
+            "RenderType": "On",
+            "Tint": "1,1,1,1"
+          }
+        ],
+        "Children": []
+      }
+    ],
+    "__properties": {
+      "NetworkInterpolation": true,
+      "PhysicsMode": "Physics3D",
+      "TimeScale": 1,
+      "WantsSystemScene": true,
+      "Metadata": {},
+      "NavMesh": {
+        "Enabled": false,
+        "IncludeStaticBodies": true,
+        "IncludeKeyframedBodies": true,
+        "EditorAutoUpdate": false,
+        "AgentHeight": 64,
+        "AgentRadius": 16,
+        "AgentStepSize": 18,
+        "AgentMaxSlope": 40,
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "nonav",
+        "IncludedBodies": "",
+        "DeferGeneration": false,
+        "CustomBounds": false
+      }
+    },
+    "__variables": []
   },
   "ResourceVersion": 2,
   "ShowInMenu": false,

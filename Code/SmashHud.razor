@@ -70,11 +70,14 @@
 	private SmashMatch Match => Scene?.GetAllComponents<SmashMatch>()?.FirstOrDefault();
 	private SmashPlayer LocalPlayer => Match?.LocalPlayer;
 
+	private string RoundLabel => Match.IsPracticeRound ? "PRACTICE" : $"ROUND {Match.Round}";
+
 	private string PhaseLabel => Match?.Phase switch
 	{
-		SmashPhase.Freeze => $"ROUND {Match.Round} · FREEZE",
-		SmashPhase.First => $"ROUND {Match.Round} · PHASE 1",
-		SmashPhase.Second => $"ROUND {Match.Round} · PHASE 2",
+		SmashPhase.Warmup => "WARMUP",
+		SmashPhase.Freeze => $"{RoundLabel} · FREEZE",
+		SmashPhase.First => $"{RoundLabel} · PHASE 1",
+		SmashPhase.Second => $"{RoundLabel} · PHASE 2",
 		SmashPhase.Break => "NEXT ROUND",
 		SmashPhase.Vote => "MAP VOTE",
 		_ => "WAITING"
@@ -98,6 +101,7 @@
 		hash.Add( Match.Phase );
 		hash.Add( Match.TimeLeft );
 		hash.Add( Match.Round );
+		hash.Add( Match.IsPracticeRound );
 		hash.Add( Match.AntWins );
 		hash.Add( Match.SmasherWins );
 		hash.Add( Match.Announcement );

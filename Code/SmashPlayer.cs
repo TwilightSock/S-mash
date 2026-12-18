@@ -14,6 +14,7 @@ public sealed class SmashPlayer : Component
 	[Sync( SyncFlags.FromHost )] public int RocketAmmo { get; set; }
 	[Sync( SyncFlags.FromHost )] public float Health { get; private set; } = 100f;
 	[Sync( SyncFlags.FromHost )] public GameObject DiveBody { get; private set; }
+	[Sync( SyncFlags.FromHost )] public GameObject DeathBody { get; internal set; }
 	[Sync] public Angles Aim { get; private set; }
 
 	public float MaxHealth => Team == SmashTeam.Smasher ? 300f : 100f;
@@ -27,6 +28,7 @@ public sealed class SmashPlayer : Component
 	private GameObject viewModelObj;
 	private GameObject worldModelObj;
 	private bool hadLauncher;
+	private TimeSince sinceLauncherFired = 10;
 
 	private Angles spectatorAngles;
 	private TimeUntil diveEnds;
@@ -41,7 +43,11 @@ public sealed class SmashPlayer : Component
 		prefabModel = renderer?.Model;
 		prefabTint = renderer?.Tint ?? Color.White;
 		spectatorAngles = WorldRotation.Angles();
-		if ( Controller.IsValid() ) Controller.EyeAngles = spectatorAngles;
+		if ( Controller.IsValid() )
+		{
+			Controller.EyeAngles = spectatorAngles;
+			Controller.HideBodyInFirstPerson = false;
+		}
 		if ( IsProxy ) return;
 
 		view = Scene.Camera?.GameObject;
@@ -98,35 +104,19 @@ public sealed class SmashPlayer : Component
 		if ( !renderer.GameObject.Enabled )
 			renderer.GameObject.Enabled = true;
 
-		Model desired = null;
-		var tint = prefabTint;
-
-		if ( Team == SmashTeam.Spectator )
+		Model desired = prefabModel;
+		if ( Team == SmashTeam.Smasher && match.SmasherModel.IsValid() && !match.SmasherModel.IsError )
 		{
-			if ( match.SpectatorModel.IsValid() && !match.SpectatorModel.IsError )
-			{
-				desired = match.SpectatorModel;
-				tint = Color.White;
-			}
-			else desired = prefabModel;
+			desired = match.SmasherModel;
 		}
-		else
+		else if ( Team == SmashTeam.Ant && match.PlayerModels is { Count: > 0 } )
 		{
-			if ( match.PlayerModels != null && match.PlayerModels.Count > 0 )
-			{
-				int idx = Math.Clamp( SelectedModelIndex, 0, match.PlayerModels.Count - 1 );
-				var m = match.PlayerModels[idx];
-				if ( m != null && m.IsValid() && !m.IsError )
-				{
-					desired = m;
-				}
-			}
-
-			desired ??= prefabModel;
+			var model = match.PlayerModels[Math.Clamp( SelectedModelIndex, 0, match.PlayerModels.Count - 1 )];
+			if ( model.IsValid() && !model.IsError ) desired = model;
 		}
 
-		if ( desired != null && (renderer.Model != desired || renderer.Tint != tint) )
-			ApplyModelToRenderer( renderer, desired, tint );
+		if ( desired != null && (renderer.Model != desired || renderer.Tint != prefabTint) )
+			ApplyModelToRenderer( renderer, desired, prefabTint );
 
 		UpdateLauncherVisuals( match, renderer );
 	}
@@ -159,7 +149,7 @@ public sealed class SmashPlayer : Component
 	{
 		if ( !playerRenderer.IsValid() || !playerRenderer.UseAnimGraph || playerRenderer.Animation is null ) return;
 
-		SafeSetParam( playerRenderer, "holdtype", hasRpg ? 3 : 0 );
+		playerRenderer.Set( "holdtype", hasRpg ? "rpg" : "none" );
 		SafeSetParam( playerRenderer, "holdtype_handedness", 0 );
 		SafeSetParam( playerRenderer, "holdtype_pose", 0 );
 		SafeSetParam( playerRenderer, "holdtype_pose_hand", 0f );
@@ -177,36 +167,40 @@ public sealed class SmashPlayer : Component
 
 	private GameObject CreateWorldLauncherObject( SmashMatch match, SkinnedModelRenderer targetRenderer )
 	{
-		if ( !match.LauncherWorldModelPrefab.IsValid() ) return null;
+		var launcherObj = CreateLauncherObject( match.LauncherModel, targetRenderer.GameObject, firstPerson: false );
+		if ( launcherObj.IsValid() ) PlaceWorldLauncher( launcherObj, targetRenderer );
+		return launcherObj;
+	}
 
-		targetRenderer.CreateBoneObjects = true;
-		var holdBone = targetRenderer.GetBoneObject( "hold_R" ) ?? targetRenderer.GameObject;
+	private static GameObject CreateLauncherObject( Model model, GameObject parent, bool firstPerson )
+	{
+		if ( !model.IsValid() || model.IsError ) return null;
+		var obj = new GameObject( parent, true, firstPerson ? "RPG ViewModel" : "RPG WorldModel" );
+		obj.NetworkMode = NetworkMode.Never;
+		var renderer = obj.Components.Create<ModelRenderer>();
+		renderer.Model = model;
+		renderer.RenderOptions.Game = !firstPerson;
+		renderer.RenderOptions.Overlay = firstPerson;
+		renderer.RenderType = firstPerson ? ModelRenderer.ShadowRenderType.Off : ModelRenderer.ShadowRenderType.On;
+		return obj;
+	}
 
-		var launcherObj = match.LauncherWorldModelPrefab.Clone( new CloneConfig { Parent = holdBone, Transform = holdBone.WorldTransform } );
-		launcherObj.Name = "RPG WorldModel";
-		launcherObj.LocalPosition = Vector3.Zero;
-		launcherObj.LocalRotation = Rotation.Identity;
-		launcherObj.NetworkMode = NetworkMode.Never;
-
-		foreach ( var child in launcherObj.Children.ToArray() )
+	private static void PlaceWorldLauncher( GameObject launcher, SkinnedModelRenderer renderer )
+	{
+		if ( renderer.TryGetBoneTransform( "hold_R", out var grip ) || renderer.TryGetBoneTransform( "hand_R", out grip ) )
 		{
-			if ( child.Name.Contains( "Hand", StringComparison.OrdinalIgnoreCase ) ||
-				 child.Name.Contains( "Arm", StringComparison.OrdinalIgnoreCase ) )
-			{
-				child.Destroy();
-			}
+			launcher.WorldPosition = grip.Position + grip.Rotation * new Vector3( 10, 0, 0 );
+			launcher.WorldRotation = grip.Rotation;
+			return;
 		}
 
-		var wmSkinned = launcherObj.Components.GetInDescendantsOrSelf<SkinnedModelRenderer>();
-		if ( wmSkinned.IsValid() )
-			wmSkinned.BoneMergeTarget = targetRenderer;
-
-		return launcherObj;
+		launcher.LocalPosition = new Vector3( 16, -12, 50 );
+		launcher.LocalRotation = Rotation.Identity;
 	}
 
 	private void UpdateLauncherVisuals( SmashMatch match, SkinnedModelRenderer playerRenderer )
 	{
-		var showLauncher = HasLauncher && Team == SmashTeam.Ant && !IsDiving;
+		var showLauncher = !IsDiving && (Team == SmashTeam.Smasher || Team == SmashTeam.Ant && HasLauncher);
 
 		if ( showLauncher != hadLauncher )
 		{
@@ -215,20 +209,8 @@ public sealed class SmashPlayer : Component
 
 			if ( showLauncher )
 			{
-				if ( !IsProxy && view.IsValid() && match.LauncherViewModelPrefab.IsValid() )
-				{
-					viewModelObj = match.LauncherViewModelPrefab.Clone( view.WorldTransform );
-					viewModelObj.SetParent( view, false );
-					viewModelObj.LocalPosition = Vector3.Zero;
-					viewModelObj.LocalRotation = Rotation.Identity;
-					viewModelObj.NetworkMode = NetworkMode.Never;
-
-					foreach ( var r in viewModelObj.Components.GetAll<ModelRenderer>( FindMode.EverythingInSelfAndDescendants ) )
-						r.RenderType = ModelRenderer.ShadowRenderType.Off;
-
-					var vmRenderer = viewModelObj.Components.GetInDescendantsOrSelf<SkinnedModelRenderer>();
-					SafeSetParam( vmRenderer, "b_deploy", true );
-				}
+				if ( !IsProxy && view.IsValid() )
+					viewModelObj = CreateLauncherObject( match.LauncherModel, view, firstPerson: true );
 
 				worldModelObj = CreateWorldLauncherObject( match, playerRenderer );
 			}
@@ -236,53 +218,29 @@ public sealed class SmashPlayer : Component
 
 		SyncAnimParams( playerRenderer, showLauncher );
 
-		if ( !IsProxy && Controller.IsValid() )
+		var firstPerson = !IsProxy && Team != SmashTeam.Spectator && !IsDiving && Controller.IsValid() && !Controller.ThirdPerson;
+		var bodyRender = firstPerson ? ModelRenderer.ShadowRenderType.ShadowsOnly : ModelRenderer.ShadowRenderType.On;
+		if ( playerRenderer.RenderType != bodyRender )
+			playerRenderer.RenderType = bodyRender;
+
+		if ( viewModelObj.IsValid() )
 		{
-			var isThirdPersonNow = Team == SmashTeam.Spectator || IsDiving || Controller.ThirdPerson;
-
-			if ( viewModelObj.IsValid() )
-			{
-				if ( viewModelObj.Enabled == isThirdPersonNow )
-					viewModelObj.Enabled = !isThirdPersonNow;
-
-				foreach ( var r in viewModelObj.Components.GetAll<ModelRenderer>( FindMode.EverythingInSelfAndDescendants ) )
-					if ( r.RenderType != ModelRenderer.ShadowRenderType.Off )
-						r.RenderType = ModelRenderer.ShadowRenderType.Off;
-			}
-
-			if ( playerRenderer.IsValid() )
-			{
-				var desiredBodyRender = isThirdPersonNow
-					? ModelRenderer.ShadowRenderType.On
-					: ModelRenderer.ShadowRenderType.ShadowsOnly;
-
-				if ( playerRenderer.RenderType != desiredBodyRender )
-					playerRenderer.RenderType = desiredBodyRender;
-			}
-
-			if ( worldModelObj.IsValid() )
-			{
-				var desiredWorldRender = isThirdPersonNow
-					? ModelRenderer.ShadowRenderType.On
-					: ModelRenderer.ShadowRenderType.ShadowsOnly;
-
-				foreach ( var r in worldModelObj.Components.GetAll<ModelRenderer>( FindMode.EverythingInSelfAndDescendants ) )
-					if ( r.RenderType != desiredWorldRender )
-						r.RenderType = desiredWorldRender;
-			}
+			viewModelObj.Enabled = firstPerson;
+			var recoil = MathF.Max( 0, 1f - (float)sinceLauncherFired * 8f ) * 4f;
+			viewModelObj.LocalPosition = match.LauncherViewOffset - Vector3.Forward * recoil;
+		}
+		if ( worldModelObj.IsValid() )
+		{
+			PlaceWorldLauncher( worldModelObj, playerRenderer );
+			foreach ( var renderer in worldModelObj.Components.GetAll<ModelRenderer>( FindMode.EverythingInSelfAndDescendants ) )
+				if ( renderer.RenderType != bodyRender ) renderer.RenderType = bodyRender;
 		}
 	}
 
 	[Rpc.Broadcast( NetFlags.HostOnly )]
 	internal void PlayLauncherFireAnimation()
 	{
-		if ( viewModelObj.IsValid() )
-		{
-			var vmRenderer = viewModelObj.Components.GetInDescendantsOrSelf<SkinnedModelRenderer>();
-			SafeSetParam( vmRenderer, "b_attack", true );
-			if ( RocketAmmo > 0 ) SafeSetParam( vmRenderer, "b_reload", true );
-		}
-
+		sinceLauncherFired = 0;
 		var playerRenderer = ResolveRenderer();
 		SafeSetParam( playerRenderer, "b_attack", true );
 	}
@@ -357,7 +315,7 @@ public sealed class SmashPlayer : Component
 			foreach ( var extra in ragdoll.GetAllObjects( false ).Where( o => o.Name.Contains( "RPG", StringComparison.OrdinalIgnoreCase ) || o.Name.Contains( "rpg_vm", StringComparison.OrdinalIgnoreCase ) || o.Name.Contains( "rpg_wm", StringComparison.OrdinalIgnoreCase ) ).ToArray() )
 				extra.Destroy();
 
-			if ( HasLauncher && Match is { } match )
+			if ( (HasLauncher || Team == SmashTeam.Smasher) && Match is { } match )
 			{
 				var ragRenderer = ragdoll.Components.GetInDescendantsOrSelf<SkinnedModelRenderer>();
 				if ( ragRenderer.IsValid() )
@@ -443,7 +401,7 @@ public sealed class SmashPlayer : Component
 		var frozen = match.Phase == SmashPhase.Freeze;
 
 		var renderer = ResolveRenderer();
-		if ( renderer.IsValid() ) renderer.Enabled = !diving;
+		if ( renderer.IsValid() ) renderer.Enabled = !diving && !isSpectating;
 
 		if ( Controller.IsValid() )
 		{
@@ -453,6 +411,7 @@ public sealed class SmashPlayer : Component
 				Controller.Body.MotionEnabled = !isSpectating && !diving && !frozen;
 
 			Controller.UseInputControls = !frozen;
+			Controller.HoldToJump = Team == SmashTeam.Ant && match.IsLive;
 			if ( frozen ) Controller.WishVelocity = Vector3.Zero;
 			Controller.UseCameraControls = !isSpectating && !diving;
 			Controller.WalkSpeed = Team == SmashTeam.Ant && match.Phase == SmashPhase.First ? 400 : 250;
@@ -483,20 +442,25 @@ public sealed class SmashPlayer : Component
 			spectatorAngles.roll = 0;
 
 			var lookRot = spectatorAngles.ToRotation();
-			var move = Input.AnalogMove;
-			var moveVel = (lookRot.Forward * move.x + lookRot.Left * move.y) * 450f;
-
-			WorldPosition += moveVel * Time.Delta;
-			WorldRotation = lookRot;
-
-			var eyePos = WorldPosition + Vector3.Up * 64;
-			var camPos = eyePos - lookRot.Forward * 180;
-
-			var trace = Scene.Trace.Ray( eyePos, camPos )
-				.IgnoreGameObjectHierarchy( GameObject )
-				.Run();
-
-			view.WorldPosition = trace.EndPosition;
+			if ( DeathBody.IsValid() && timeSinceSpawned < 3f )
+			{
+				var body = DeathBody.Components.Get<ModelPhysics>();
+				var target = body.IsValid() && body.Bodies.Count > 0 ? body.Bodies[0].Component.WorldPosition : DeathBody.WorldPosition;
+				target += Vector3.Up * 24;
+				var trace = Scene.Trace.Ray( target, target - lookRot.Forward * 120 )
+					.IgnoreGameObjectHierarchy( GameObject ).IgnoreGameObjectHierarchy( DeathBody )
+					.WithoutTags( "playerclip", "trigger" ).Run();
+				view.WorldPosition = trace.EndPosition;
+			}
+			else
+			{
+				var move = Input.AnalogMove;
+				var vertical = (Input.Down( "jump" ) ? 1f : 0f) - (Input.Down( "duck" ) ? 1f : 0f);
+				var direction = lookRot.Forward * move.x + lookRot.Left * move.y + Vector3.Up * vertical;
+				WorldPosition += direction.ClampLength( 1f ) * 450f * Time.Delta;
+				WorldRotation = lookRot;
+				view.WorldPosition = WorldPosition + Vector3.Up * 64;
+			}
 			view.WorldRotation = lookRot;
 		}
 		else if ( diving && view.IsValid() )
@@ -524,9 +488,10 @@ public sealed class SmashPlayer : Component
 
 		if ( !match.IsLive ) return;
 
-		if ( (Team == SmashTeam.Smasher || HasLauncher && RocketAmmo > 0) && ShotReady && Input.Down( "attack1" ) )
+		if ( !diving && (Team == SmashTeam.Smasher || HasLauncher && RocketAmmo > 0) && ShotReady && Input.Down( "attack1" ) )
 		{
-			RequestShot( Controller.EyeAngles );
+			if ( Networking.IsHost ) match.Fire( this, Controller.EyeAngles );
+			else RequestShot( Controller.EyeAngles );
 		}
 
 		if ( Team == SmashTeam.Ant && match.IsLive && !diving && Input.Pressed( "run" ) )
@@ -550,6 +515,7 @@ public sealed class SmashPlayer : Component
 	internal void PrepareSpawn( SmashTeam team, Transform spawn )
 	{
 		Team = team;
+		DeathBody = null;
 		NextShot = 0;
 		HasLauncher = false;
 		RocketAmmo = 0;
@@ -628,6 +594,7 @@ public sealed class SmashPlayer : Component
 	{
 		if ( !Networking.IsHost || Team == SmashTeam.Spectator ) return;
 		if ( Match is null || !Match.IsLive ) return;
+		if ( Team == SmashTeam.Smasher && !Match.IsSecondPhase ) return;
 		if ( amount <= 0f ) return;
 
 		Health = MathF.Max( 0f, Health - amount );

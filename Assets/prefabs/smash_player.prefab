@@ -39,7 +39,7 @@
         "BodyRadius": 16,
         "BrakePower": 1,
         "CameraCollisionIgnore": "",
-        "CameraOffset": "256,0,12",
+        "CameraOffset": "160,42,24",
         "CastShadowsInFirstPerson": true,
         "ColliderObject": {
           "_type": "gameobject",

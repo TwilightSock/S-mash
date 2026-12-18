@@ -8,7 +8,9 @@
   "IncludeSourceFiles": false,
   "Resources": null,
   "PublishUsedAssetsOnly": true,
-  "PackageReferences": [],
+  "PackageReferences": [
+    "facepunch.fridge"
+  ],
   "EditorReferences": null,
   "Mounts": [
     "deadlock"
@@ -28,6 +30,7 @@
     "PerMapRanking": false,
     "LeaderboardType": "None",
     "CsProjName": "",
-    "StartupScene": "scenes/nsmash_wood.scene"
+    "StartupScene": "scenes/bootstrap.scene",
+    "SystemScene": "scenes/bootstrap.scene"
   }
 }

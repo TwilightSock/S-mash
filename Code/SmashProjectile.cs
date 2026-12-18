@@ -82,7 +82,7 @@ public sealed class SmashProjectile : Component, Component.ICollisionListener
 			var aimRay = new Ray( eye, Owner.Aim.Forward );
 			var trace = Scene.Trace.Ray( aimRay, 16000f )
 				.IgnoreGameObjectHierarchy( Owner.GameObject )
-				.WithoutTags( "trigger", "smash_projectile" )
+				.WithoutTags( "trigger", "playerclip", "smash_projectile" )
 				.Run();
 
 			var target = trace.Hit ? trace.EndPosition - trace.Normal * 10f : trace.EndPosition;
@@ -125,7 +125,7 @@ public sealed class SmashProjectile : Component, Component.ICollisionListener
 			if ( dist > ExplosionRadius ) continue;
 
 			var trace = Scene.Trace.Ray( pos, targetCenter )
-				.WithoutTags( "player", "smash_projectile", "trigger" )
+				.WithoutTags( "player", "playerclip", "smash_projectile", "trigger" )
 				.Run();
 
 			if ( trace.Hit ) continue;

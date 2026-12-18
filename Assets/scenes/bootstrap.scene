@@ -1,0 +1,266 @@
+{
+  "__guid": "dfdac2a6-fcd7-4d4b-8fad-fd9d00189652",
+  "GameObjects": [
+    {
+      "__guid": "d489438e-3051-4dd7-93d3-51287727d491",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Neo-Smash Core",
+      "Position": "0,0,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Tags": "",
+      "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "NeoSmash.SmashMatch",
+          "__guid": "34e829de-341c-45ae-879f-ac7cdf98ee14",
+          "__enabled": true,
+          "Flags": 0,
+          "AlternateArena": {
+            "Id": "0d8ceeb8-6600-4223-b414-a3d7d46a9ff7",
+            "Path": "scenes/nsmash_ultimate.scene"
+          },
+          "AmmoPickupPrefab": {
+            "_type": "gameobject",
+            "prefab": "prefabs/smash_ammo_pickup.prefab"
+          },
+          "BreakSeconds": 10,
+          "FreezeSeconds": 3,
+          "LauncherModel": {
+            "Id": "d736ec02-2acf-4c49-967e-90bee2161a0a",
+            "Path": "weapons/rpg/w_recoillessrifle.vmdl"
+          },
+          "LauncherPickupPrefab": {
+            "_type": "gameobject",
+            "prefab": "prefabs/smash_rpg_pickup.prefab"
+          },
+          "LauncherViewOffset": "38,-11,-15",
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "PhaseTwoSound": null,
+          "PlayerModels": [
+            {
+              "Id": "1968e980-0043-0000-a8e9-681943000000",
+              "Path": "models/player/sbzombie/zombie_male.vmdl"
+            },
+            {
+              "Id": "2b1d7f12-4b7c-415a-81c0-1b3097571fdf",
+              "Path": "models/citizen/citizen.vmdl"
+            }
+          ],
+          "PlayerPrefab": {
+            "_type": "gameobject",
+            "prefab": "prefabs/smash_player.prefab"
+          },
+          "PropProjectilePrefab": {
+            "_type": "gameobject",
+            "prefab": "prefabs/smash_prop_projectile.prefab"
+          },
+          "RocketExplodeSound": {
+            "Id": "8ef5a4a5-3da4-40d9-a2fa-8cdea7c1e505",
+            "Path": "neosmash/sounds/rocket_impact.sound"
+          },
+          "RocketExplosionPrefab": {
+            "_type": "gameobject",
+            "prefab": "prefabs/explosion_med.prefab"
+          },
+          "RocketFireSound": {
+            "Id": "2449a70c-5a93-4616-9900-e20794a36026",
+            "Path": "neosmash/sounds/fire.sound"
+          },
+          "RocketProjectilePrefab": {
+            "_type": "gameobject",
+            "prefab": "prefabs/smash_rocket_projectile.prefab"
+          },
+          "RoundEndSound": {
+            "Id": "d813ef4e-3d2a-4764-a3dc-4e4959ce07ef",
+            "Path": "neosmash/sounds/victory.sound"
+          },
+          "RoundMusic": {
+            "Id": "8a365541-0ead-484e-8e10-fe78c94f2e68",
+            "Path": "neosmash/sounds/phase2.music.sound"
+          },
+          "RoundPrepareSound": {
+            "Id": "a6df7023-7832-4d86-9284-4dc9a34c334f",
+            "Path": "neosmash/sounds/prepare_to_fight.sound"
+          },
+          "RoundSeconds": 100,
+          "RoundsPerMap": 15,
+          "RoundStartSound": {
+            "Id": "28e6c264-7d8d-48da-a767-b886b5ca18ec",
+            "Path": "neosmash/sounds/play.sound"
+          },
+          "SmasherModel": {
+            "Id": "2b1d7f12-4b7c-415a-81c0-1b3097571fdf",
+            "Path": "models/citizen/citizen.vmdl"
+          },
+          "SoloPractice": true,
+          "StartingArena": {
+            "Id": "36c392f7-ba9b-4654-a421-088a2cc047e2",
+            "Path": "scenes/nsmash_wood.scene"
+          },
+          "VendingFireSound": {
+            "Id": "2449a70c-5a93-4616-9900-e20794a36026",
+            "Path": "neosmash/sounds/fire.sound"
+          },
+          "WarmupSeconds": 10
+        }
+      ],
+      "Children": [
+        {
+          "__guid": "4854ac3c-8bba-457c-b0b3-7f3616649c36",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "Main Camera",
+          "Position": "-300,0,100",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "",
+          "Enabled": true,
+          "NetworkMode": 2,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "Sandbox.CameraComponent",
+              "__guid": "c51b5b50-3819-463f-9d46-0f3a4003b620",
+              "__enabled": true,
+              "Flags": 0,
+              "BackgroundColor": "0.33333,0.46275,0.52157,1",
+              "ClearFlags": "All",
+              "DisableAntiAliasing": false,
+              "EnablePostProcessing": true,
+              "FieldOfView": 60,
+              "FovAxis": "Horizontal",
+              "IsMainCamera": true,
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "Orthographic": false,
+              "OrthographicHeight": 1204,
+              "PostProcessAnchor": null,
+              "Priority": 1,
+              "RenderExcludeTags": "",
+              "RenderTags": "",
+              "RenderTexture": null,
+              "TargetEye": "None",
+              "Viewport": "0,0,1,1",
+              "ZFar": 10000,
+              "ZNear": 10
+            }
+          ],
+          "Children": []
+        },
+        {
+          "__guid": "9b04f5f8-aff1-40e5-9ea4-c1a81f4843cf",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "Match HUD",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "",
+          "Enabled": true,
+          "NetworkMode": 2,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "Sandbox.ScreenPanel",
+              "__guid": "7015a4f9-3c61-43c8-8f9b-3395c4b36eb3",
+              "__enabled": true,
+              "Flags": 0,
+              "AutoScreenScale": true,
+              "HideInScreenshots": false,
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "Opacity": 1,
+              "Scale": 1,
+              "ScaleStrategy": "ConsistentHeight",
+              "TargetCamera": null,
+              "Timing": "AfterPostProcess",
+              "ZIndex": 100
+            },
+            {
+              "__type": "NeoSmash.SmashHud",
+              "__guid": "b38a7a07-f11a-46f0-82d1-f05d8f6b247f",
+              "__enabled": true,
+              "Flags": 0,
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null
+            }
+          ],
+          "Children": []
+        }
+      ]
+    }
+  ],
+  "SceneProperties": {
+    "NetworkInterpolation": true,
+    "PhysicsMode": "Physics3D",
+    "TimeScale": 1,
+    "WantsSystemScene": false,
+    "Metadata": {},
+    "NavMesh": {
+      "Enabled": false,
+      "IncludeStaticBodies": true,
+      "IncludeKeyframedBodies": true,
+      "EditorAutoUpdate": false,
+      "AgentHeight": 64,
+      "AgentRadius": 16,
+      "AgentStepSize": 18,
+      "AgentMaxSlope": 40,
+      "GenerateLinks": false,
+      "AgentMaxDrop": 192,
+      "AgentMaxJumpDistance": 250,
+      "AgentMaxJumpHeight": 80,
+      "ExcludedBodies": "nonav",
+      "IncludedBodies": "",
+      "DeferGeneration": false,
+      "CustomBounds": false
+    },
+    "GameObjectSystems": {
+      "Sandbox.Clutter.ClutterGridSystem": {
+        "Storage": {
+          "$blob": "91eee243-c65c-8086-a4bb-6778a76b101e",
+          "$refs": []
+        }
+      },
+      "Sandbox.SelectionSetsSystem": {
+        "Data": {
+          "SelectionSets": []
+        }
+      }
+    }
+  },
+  "ResourceVersion": 3,
+  "Title": null,
+  "Description": null,
+  "__references": [],
+  "__version": 3
+}
