@@ -167,21 +167,23 @@ public sealed class SmashPlayer : Component
 
 	private GameObject CreateWorldLauncherObject( SmashMatch match, SkinnedModelRenderer targetRenderer )
 	{
-		var launcherObj = CreateLauncherObject( match.LauncherModel, targetRenderer.GameObject, firstPerson: false );
+		var launcherObj = CreateLauncherObject( match.LauncherPrefab, targetRenderer.GameObject, firstPerson: false );
 		if ( launcherObj.IsValid() ) PlaceWorldLauncher( launcherObj, targetRenderer );
 		return launcherObj;
 	}
 
-	private static GameObject CreateLauncherObject( Model model, GameObject parent, bool firstPerson )
+	private static GameObject CreateLauncherObject( GameObject prefab, GameObject parent, bool firstPerson )
 	{
-		if ( !model.IsValid() || model.IsError ) return null;
-		var obj = new GameObject( parent, true, firstPerson ? "RPG ViewModel" : "RPG WorldModel" );
+		if ( !prefab.IsValid() ) return null;
+		var obj = prefab.Clone( new CloneConfig { Parent = parent, Transform = parent.WorldTransform } );
+		obj.Name = firstPerson ? "RPG · First Person" : "RPG · World";
 		obj.NetworkMode = NetworkMode.Never;
-		var renderer = obj.Components.Create<ModelRenderer>();
-		renderer.Model = model;
-		renderer.RenderOptions.Game = !firstPerson;
-		renderer.RenderOptions.Overlay = firstPerson;
-		renderer.RenderType = firstPerson ? ModelRenderer.ShadowRenderType.Off : ModelRenderer.ShadowRenderType.On;
+		foreach ( var renderer in obj.Components.GetAll<ModelRenderer>( FindMode.EverythingInSelfAndDescendants ) )
+		{
+			renderer.RenderOptions.Game = !firstPerson;
+			renderer.RenderOptions.Overlay = firstPerson;
+			renderer.RenderType = firstPerson ? ModelRenderer.ShadowRenderType.Off : ModelRenderer.ShadowRenderType.On;
+		}
 		return obj;
 	}
 
@@ -189,7 +191,8 @@ public sealed class SmashPlayer : Component
 	{
 		if ( renderer.TryGetBoneTransform( "hold_R", out var grip ) || renderer.TryGetBoneTransform( "hand_R", out grip ) )
 		{
-			launcher.WorldPosition = grip.Position + grip.Rotation * new Vector3( 10, 0, 0 );
+			var offset = launcher.Components.Get<SmashLauncherRig>()?.HandOffset ?? Vector3.Zero;
+			launcher.WorldPosition = grip.Position + grip.Rotation * offset;
 			launcher.WorldRotation = grip.Rotation;
 			return;
 		}
@@ -210,7 +213,7 @@ public sealed class SmashPlayer : Component
 			if ( showLauncher )
 			{
 				if ( !IsProxy && view.IsValid() )
-					viewModelObj = CreateLauncherObject( match.LauncherModel, view, firstPerson: true );
+					viewModelObj = CreateLauncherObject( match.LauncherPrefab, view, firstPerson: true );
 
 				worldModelObj = CreateWorldLauncherObject( match, playerRenderer );
 			}
@@ -227,7 +230,7 @@ public sealed class SmashPlayer : Component
 		{
 			viewModelObj.Enabled = firstPerson;
 			var recoil = MathF.Max( 0, 1f - (float)sinceLauncherFired * 8f ) * 4f;
-			viewModelObj.LocalPosition = match.LauncherViewOffset - Vector3.Forward * recoil;
+			viewModelObj.LocalPosition = (viewModelObj.Components.Get<SmashLauncherRig>()?.ViewOffset ?? Vector3.Zero) - Vector3.Forward * recoil;
 		}
 		if ( worldModelObj.IsValid() )
 		{
@@ -481,8 +484,8 @@ public sealed class SmashPlayer : Component
 
 		if ( match.Phase == SmashPhase.Vote )
 		{
-			if ( Input.Pressed( "use" ) ) SubmitVote( false );
-			if ( Input.Pressed( "reload" ) ) SubmitVote( true );
+			for ( var i = 0; i < Math.Min( 9, match.ArenaChoices.Count ); i++ )
+				if ( Input.Pressed( $"Slot{i + 1}" ) ) match.SelectArena( i );
 			return;
 		}
 
@@ -657,10 +660,4 @@ public sealed class SmashPlayer : Component
 		Match?.Fire( this, aim );
 	}
 
-	[Rpc.Host]
-	private void SubmitVote( bool switchArena )
-	{
-		if ( Rpc.Caller != Network.Owner || Rpc.Caller is null ) return;
-		Match?.RegisterVote( Rpc.Caller.Id, switchArena );
-	}
 }

@@ -3,7 +3,7 @@
     "__guid": "09d3f3dd-8dae-4259-a90c-213cdb47eb3c",
     "__version": 2,
     "Flags": 0,
-    "Name": "RPG Pickup",
+    "Name": "smash_rpg_pickup",
     "Position": "0,0,0",
     "Rotation": "0,0,0,1",
     "Scale": "1,1,1",
@@ -35,9 +35,9 @@
         "__guid": "e303a66b-c6b8-4868-b4bc-8a24dc57573c",
         "__version": 2,
         "Flags": 0,
-        "Name": "Pickup Model",
+        "Name": "RPG · Pickup Model",
         "Position": "0,0,12",
-        "Rotation": "0,0,0,1",
+        "Rotation": "0,0,-0.707106769,0.707106769",
         "Scale": "1,1,1",
         "Tags": "",
         "Enabled": true,
@@ -60,8 +60,8 @@
             "MaterialOverride": null,
             "Materials": null,
             "Model": {
-              "Id": "d736ec02-2acf-4c49-967e-90bee2161a0a",
-              "Path": "weapons/rpg/w_recoillessrifle.vmdl"
+              "Id": "9e6661ea-d46b-4092-a727-7066158db72e",
+              "Path": "models/weapons/w_rocket_launcher.vmdl"
             },
             "OnComponentDestroy": null,
             "OnComponentDisabled": null,
@@ -81,7 +81,33 @@
         ],
         "Children": []
       }
-    ]
+    ],
+    "__properties": {
+      "NetworkInterpolation": true,
+      "PhysicsMode": "Physics3D",
+      "TimeScale": 1,
+      "WantsSystemScene": true,
+      "Metadata": {},
+      "NavMesh": {
+        "Enabled": false,
+        "IncludeStaticBodies": true,
+        "IncludeKeyframedBodies": true,
+        "EditorAutoUpdate": false,
+        "AgentHeight": 64,
+        "AgentRadius": 16,
+        "AgentStepSize": 18,
+        "AgentMaxSlope": 40,
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "nonav",
+        "IncludedBodies": "",
+        "DeferGeneration": false,
+        "CustomBounds": false
+      }
+    },
+    "__variables": []
   },
   "ResourceVersion": 2,
   "ShowInMenu": false,

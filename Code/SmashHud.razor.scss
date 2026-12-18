@@ -121,8 +121,59 @@ SmashHud {
 		.options {
 			display: flex;
 			flex-direction: row;
-			gap: 18px;
-			font-size: 13px;
+			flex-wrap: wrap;
+			gap: 10px;
+		}
+	}
+
+	.arena {
+		pointer-events: all;
+		cursor: pointer;
+		display: flex;
+		flex-direction: column;
+		min-width: 128px;
+		padding: 10px 14px;
+		border-radius: 6px;
+		background: #25364b;
+		border: 1px solid #53677e;
+		color: #ffffff;
+		font-size: 16px;
+		font-weight: 700;
+
+		&:hover { background: #355876; }
+		small { font-size: 11px; color: #b7cde0; margin-top: 3px; }
+	}
+
+	.open-vote {
+		position: absolute;
+		top: 135px;
+		left: 50%;
+		transform: translateX(-50%);
+	}
+
+	.phase-settings {
+		margin: 6px 0;
+	}
+
+	.phase-setting {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		gap: 8px;
+		background: #1a2838;
+		border-radius: 6px;
+		padding: 6px 8px;
+		font-size: 13px;
+
+		.step {
+			min-width: 24px;
+			padding: 2px 6px;
+			align-items: center;
+		}
+
+		b {
+			min-width: 32px;
+			text-align: center;
 		}
 	}
 

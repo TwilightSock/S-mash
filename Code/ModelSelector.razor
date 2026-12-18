@@ -6,7 +6,7 @@
 @namespace NeoSmash
 
 <root>
-	@if ( LocalPlayer?.Team == SmashTeam.Spectator && Models.Count > 0 )
+	@if ( Match?.Phase != SmashPhase.Vote && LocalPlayer?.Team == SmashTeam.Spectator && Models.Count > 0 )
 	{
 		<div class="selector">
 			<div class="title">Выберите модель (1-@Math.Min( Models.Count, 9 ))</div>
@@ -40,6 +40,7 @@
 	protected override int BuildHash()
 	{
 		var hash = new HashCode();
+		hash.Add( Match?.Phase );
 		hash.Add( LocalPlayer?.Team );
 		hash.Add( LocalPlayer?.SelectedModelIndex );
 		hash.Add( Models.Count );

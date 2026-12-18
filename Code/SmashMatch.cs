@@ -5,19 +5,18 @@ using Sandbox.Network;
 namespace NeoSmash;
 
 public enum SmashTeam { Spectator, Ant, Smasher }
-public enum SmashPhase { Waiting, Freeze, First, Second, Break, Vote, Warmup }
+public enum SmashPhase { Waiting, Freeze, First, Second, Break, Vote, Warmup, MapSelection }
 
 public sealed class SmashMatch : Component, Component.INetworkListener, ISceneLoadingEvents
 {
-	[Property, Group( "Arenas" )] public SceneFile StartingArena { get; set; }
-	[Property, Group( "Arenas" )] public SceneFile AlternateArena { get; set; }
+	[Property, Group( "Arenas" )] public List<SceneFile> ArenaChoices { get; set; } = new();
+	[Property, Group( "Arenas" )] public int VoteSeconds { get; set; } = 15;
 
 	[Property, Group( "Prefabs" )] public GameObject PlayerPrefab { get; set; }
 	[Property, Group( "Prefabs" )] public GameObject PropProjectilePrefab { get; set; }
 	[Property, Group( "Prefabs" )] public GameObject LauncherPickupPrefab { get; set; }
 	[Property, Group( "Prefabs" )] public GameObject AmmoPickupPrefab { get; set; }
-	[Property, Group( "Models & Prefabs" )] public Model LauncherModel { get; set; }
-	[Property, Group( "Models & Prefabs" )] public Vector3 LauncherViewOffset { get; set; } = new( 38, -11, -15 );
+	[Property, Group( "Models & Prefabs" )] public GameObject LauncherPrefab { get; set; }
 	[Property, Group( "Models & Prefabs" )] public Model SmasherModel { get; set; }
 	[Property, Group( "Models & Prefabs" )] public GameObject RocketProjectilePrefab { get; set; }
 	[Property, Group( "Models & Prefabs" )] public GameObject RocketExplosionPrefab { get; set; }
@@ -32,7 +31,8 @@ public sealed class SmashMatch : Component, Component.INetworkListener, ISceneLo
 	[Property, Group( "Sounds & Music" )] public SoundEvent RocketFireSound { get; set; }
 	[Property, Group( "Sounds & Music" )] public SoundEvent RocketExplodeSound { get; set; }
 
-	[Property, Group( "Match Rules" )] public int RoundSeconds { get; set; } = 100;
+	[Property, Group( "Match Rules" )] public int FirstPhaseSeconds { get; set; } = 40;
+	[Property, Group( "Match Rules" )] public int SecondPhaseSeconds { get; set; } = 60;
 	[Property, Group( "Match Rules" )] public int WarmupSeconds { get; set; } = 10;
 	[Property, Group( "Match Rules" )] public int FreezeSeconds { get; set; } = 3;
 	[Property, Group( "Match Rules" )] public int BreakSeconds { get; set; } = 10;
@@ -45,9 +45,7 @@ public sealed class SmashMatch : Component, Component.INetworkListener, ISceneLo
 	[Sync( SyncFlags.FromHost )] public int AntWins { get; private set; }
 	[Sync( SyncFlags.FromHost )] public int SmasherWins { get; private set; }
 	[Sync( SyncFlags.FromHost )] public string Announcement { get; private set; }
-	[Sync( SyncFlags.FromHost )] public int StayVotes { get; private set; }
-	[Sync( SyncFlags.FromHost )] public int SwitchVotes { get; private set; }
-	[Sync( SyncFlags.FromHost )] public int VoteTarget { get; private set; }
+	[Sync( SyncFlags.FromHost )] public NetDictionary<int, int> ArenaVoteCounts { get; private set; } = new();
 	[Sync( SyncFlags.FromHost )] public bool IsPracticeRound { get; private set; }
 
 	public int AntScore => AntWins;
@@ -63,7 +61,7 @@ public sealed class SmashMatch : Component, Component.INetworkListener, ISceneLo
 	private readonly List<GameObject> projectiles = new();
 	private readonly List<GameObject> pickups = new();
 	private readonly List<GameObject> ragdolls = new();
-	private readonly Dictionary<Guid, bool> votes = new();
+	private readonly Dictionary<Guid, int> votes = new();
 	private readonly Dictionary<Guid, int> modelChoices = new();
 	private readonly HashSet<Guid> nextSmashers = new();
 	private readonly HashSet<Guid> playersChangingArena = new();
@@ -128,7 +126,19 @@ public sealed class SmashMatch : Component, Component.INetworkListener, ISceneLo
 		if ( !Networking.IsHost ) return;
 		var match = Game.ActiveScene?.GetAllComponents<SmashMatch>().FirstOrDefault();
 		if ( match is null ) return;
-		match.RoundSeconds = Math.Max( 5, seconds );
+		seconds = Math.Max( 5, seconds );
+		match.FirstPhaseSeconds = Math.Max( 1, seconds * 2 / 5 );
+		match.SecondPhaseSeconds = Math.Max( 1, seconds - match.FirstPhaseSeconds );
+	}
+
+	[ConCmd( "smash_phasetimes", Help = "Set the duration of Phase 1 and Phase 2 in seconds." )]
+	public static void CmdSetPhaseDurations( int first, int second )
+	{
+		if ( !Networking.IsHost ) return;
+		var match = Game.ActiveScene?.GetAllComponents<SmashMatch>().FirstOrDefault();
+		if ( match is null ) return;
+		match.FirstPhaseSeconds = Math.Max( 1, first );
+		match.SecondPhaseSeconds = Math.Max( 1, second );
 	}
 
 	[ConCmd( "smash_rpg", Help = "Выдать всем Ant гранатомёт Ashford R-7 с указанным числом ракет" )]
@@ -184,12 +194,10 @@ public sealed class SmashMatch : Component, Component.INetworkListener, ISceneLo
 			player.GameObject.Destroy();
 		}
 
-		votes.Remove( channel.Id );
+		if ( votes.Remove( channel.Id ) ) UpdateArenaVoteCounts();
 		playersChangingArena.Remove( channel.Id );
 		nextSmashers.Remove( channel.Id );
 		modelChoices.Remove( channel.Id );
-		StayVotes = votes.Values.Count( vote => !vote );
-		SwitchVotes = votes.Values.Count( vote => vote );
 	}
 
 	protected override void OnUpdate()
@@ -201,7 +209,7 @@ public sealed class SmashMatch : Component, Component.INetworkListener, ISceneLo
 			Arena = Scene.GetAllComponents<SmashArena>().FirstOrDefault();
 			if ( !Arena.IsValid() )
 			{
-				_ = LoadArena( StartingArena );
+				Phase = SmashPhase.MapSelection;
 				return;
 			}
 			roundsOnArena = 0;
@@ -249,7 +257,7 @@ public sealed class SmashMatch : Component, Component.INetworkListener, ISceneLo
 			return;
 		}
 
-		if ( Phase == SmashPhase.Waiting || IsPracticeRound && active.Length >= 2 )
+		if ( Phase == SmashPhase.Waiting || Phase != SmashPhase.Vote && IsPracticeRound && active.Length >= 2 )
 		{
 			WaitForPlayers( active );
 			Phase = SmashPhase.Warmup;
@@ -281,7 +289,7 @@ public sealed class SmashMatch : Component, Component.INetworkListener, ISceneLo
 		if ( Phase == SmashPhase.Freeze && PhaseEnds )
 		{
 			Phase = SmashPhase.First;
-			PhaseEnds = Math.Max( 1, RoundSeconds * 2 / 5 );
+			PhaseEnds = Math.Max( 1, FirstPhaseSeconds );
 			Announcement = "Phase 1 · Keep moving and use Shift to dive";
 			Play2DSound( RoundStartSound, "neosmash/sounds/play.sound" );
 		}
@@ -299,9 +307,14 @@ public sealed class SmashMatch : Component, Component.INetworkListener, ISceneLo
 		}
 		else if ( Phase == SmashPhase.Vote && PhaseEnds )
 		{
-			var otherArena = Scene.Source?.ResourcePath == StartingArena?.ResourcePath ? AlternateArena : StartingArena;
-			if ( SwitchVotes >= VoteTarget && otherArena.IsValid() )
-				_ = LoadArena( otherArena );
+			var winner = ArenaVoteCounts.Where( vote => vote.Value > 0 && GetArenaChoice( vote.Key ).IsValid() )
+				.OrderByDescending( vote => vote.Value )
+				.ThenByDescending( vote => IsCurrentArena( vote.Key ) )
+				.ThenBy( vote => vote.Key )
+				.Select( vote => GetArenaChoice( vote.Key ) )
+				.FirstOrDefault();
+			if ( winner.IsValid() && winner.ResourcePath != Scene.Source?.ResourcePath )
+				_ = LoadArena( winner );
 			else
 			{
 				roundsOnArena = 0;
@@ -388,7 +401,7 @@ public sealed class SmashMatch : Component, Component.INetworkListener, ISceneLo
 		foreach ( var (player, spot) in placements ) player.Relocate( spot );
 
 		Phase = SmashPhase.Second;
-		PhaseEnds = Math.Max( 1, RoundSeconds - RoundSeconds * 2 / 5 );
+		PhaseEnds = Math.Max( 1, SecondPhaseSeconds );
 		Announcement = "Phase 2 · Rockets are live";
 		SpawnPickups();
 		Play2DSound( PhaseTwoSound, null );
@@ -436,20 +449,32 @@ public sealed class SmashMatch : Component, Component.INetworkListener, ISceneLo
 
 		var prefab = rocket ? RocketProjectilePrefab : PropProjectilePrefab;
 		if ( !prefab.IsValid() ) return;
-		var offset = rocket
-			? prefab.Components.Get<SmashProjectile>( FindMode.EverythingInSelf )?.LaunchOffset ?? Vector3.Forward * 50
-			: Vector3.Forward * (prefab.Components.Get<SmashPropProjectile>( FindMode.EverythingInSelf )?.LaunchDistance ?? 54);
-		var direction = aim.Forward;
+		var gfx = LauncherPrefab?.Components.Get<SmashLauncherRig>( FindMode.EverythingInSelf );
+		if ( !gfx.IsValid() || !gfx.Muzzle.IsValid() ) return;
+		var propSettings = prefab.Components.Get<SmashPropProjectile>( FindMode.EverythingInSelf );
 		var eye = player.Controller.EyePosition;
-		var rotation = aim.ToRotation();
-		var targetStart = eye + rotation * offset;
+		var muzzle = eye + aim.ToRotation() * (gfx.ViewOffset + gfx.MuzzleOffset);
+		var direction = aim.Forward;
+		if ( rocket )
+		{
+			var onReticle = SmashLauncherRig.AimTarget( player, eye, direction );
+			direction = (onReticle - muzzle).Normal;
+			if ( direction.Dot( aim.Forward ) <= 0 ) return;
+		}
+		else if ( propSettings.IsValid() && IsSecondPhase )
+		{
+			direction = new Angles( Math.Max( aim.pitch, propSettings.ArenaMinimumPitch ), aim.yaw, 0 ).Forward;
+		}
+
+		var targetStart = rocket ? muzzle : muzzle + direction * (propSettings?.MuzzleClearance ?? 16);
 		var start = Scene.Trace.Ray( eye, targetStart )
-			.WithoutTags( "trigger", "player", "playerclip", "smash_projectile" )
+			.WithoutTags( "trigger", "player", "playerclip", "smash_projectile", "smash_prop_guide", "smash_prop_wall" )
 			.IgnoreGameObjectHierarchy( player.GameObject ).Run();
 		if ( start.Hit || start.StartedSolid ) return;
 
-		var obj = prefab.Clone( new CloneConfig { Transform = new Transform( targetStart, rotation ), StartEnabled = false } );
+		var obj = prefab.Clone( new CloneConfig { Transform = new Transform( targetStart, Rotation.LookAt( direction ) ), StartEnabled = false } );
 		obj.Tags.Add( "smash_projectile" );
+		if ( !rocket ) obj.Tags.Add( "smash_prop" );
 		var prop = obj.Components.Get<SmashPropProjectile>( FindMode.EverythingInSelf );
 		var missile = obj.Components.Get<SmashProjectile>( FindMode.EverythingInSelf );
 		if ( !obj.Components.Get<Rigidbody>( FindMode.EverythingInSelf ).IsValid() || rocket && !missile.IsValid() || !rocket && !prop.IsValid() )
@@ -463,7 +488,6 @@ public sealed class SmashMatch : Component, Component.INetworkListener, ISceneLo
 		{
 			missile.Owner = player;
 			missile.LaunchDirection = direction;
-			missile.BarrelDirection = (targetStart - eye).Normal;
 		}
 		else
 		{
@@ -484,13 +508,13 @@ public sealed class SmashMatch : Component, Component.INetworkListener, ISceneLo
 			player.RocketAmmo--;
 			missile.Launch();
 			player.PlayLauncherFireAnimation();
-			Play3DSound( RocketFireSound, "neosmash/sounds/fire.sound", eye );
+			Play3DSound( RocketFireSound, "neosmash/sounds/fire.sound", muzzle );
 		}
 		else
 		{
-			prop.Launch( direction );
+			prop.Launch( direction, IsSecondPhase );
 			player.PlayLauncherFireAnimation();
-			Play3DSound( VendingFireSound, "neosmash/sounds/fire.sound", eye );
+			Play3DSound( VendingFireSound, "neosmash/sounds/fire.sound", muzzle );
 		}
 	}
 
@@ -610,13 +634,63 @@ public sealed class SmashMatch : Component, Component.INetworkListener, ISceneLo
 		PlaySoundSafe( soundName, position, false );
 	}
 
-	internal void RegisterVote( Guid voter, bool switchArena )
-	{
-		if ( Phase != SmashPhase.Vote || !Players.Any( p => p.Network.Owner?.Id == voter ) ) return;
+	private SceneFile GetArenaChoice( int index ) => index >= 0 && index < ArenaChoices.Count ? ArenaChoices[index] : null;
 
-		votes[voter] = switchArena;
-		StayVotes = votes.Values.Count( v => !v );
-		SwitchVotes = votes.Values.Count( v => v );
+	public bool IsCurrentArena( int index ) => GetArenaChoice( index )?.ResourcePath == Scene.Source?.ResourcePath;
+
+	public string ArenaName( int index )
+	{
+		var name = System.IO.Path.GetFileNameWithoutExtension( GetArenaChoice( index )?.ResourcePath );
+		if ( string.IsNullOrWhiteSpace( name ) ) return string.Empty;
+		name = name.Replace( "nsmash_", "" ).Replace( '_', ' ' );
+		return char.ToUpperInvariant( name[0] ) + name[1..];
+	}
+
+	public void SelectArena( int index )
+	{
+		if ( Phase == SmashPhase.MapSelection )
+		{
+			if ( Networking.IsHost && !switchingArena && GetArenaChoice( index ).IsValid() )
+				_ = LoadArena( GetArenaChoice( index ) );
+			return;
+		}
+
+		if ( Phase != SmashPhase.Vote ) return;
+		if ( Networking.IsHost && Connection.Local is not null ) RegisterVote( Connection.Local.Id, index );
+		else RpcVoteForArena( index );
+	}
+
+	[Rpc.Host]
+	private void RpcVoteForArena( int index )
+	{
+		if ( Rpc.Caller is { } caller ) RegisterVote( caller.Id, index );
+	}
+
+	internal void RegisterVote( Guid voter, int index )
+	{
+		if ( Phase != SmashPhase.Vote || !GetArenaChoice( index ).IsValid() || !Players.Any( p => p.Network.Owner?.Id == voter ) ) return;
+		votes[voter] = index;
+		UpdateArenaVoteCounts();
+	}
+
+	private void UpdateArenaVoteCounts()
+	{
+		ArenaVoteCounts.Clear();
+		foreach ( var choice in votes.Values.GroupBy( index => index ) ) ArenaVoteCounts[choice.Key] = choice.Count();
+	}
+
+	public void OpenArenaVote()
+	{
+		if ( Networking.IsHost && Phase == SmashPhase.Break ) BeginArenaVote();
+	}
+
+	private void BeginArenaVote()
+	{
+		votes.Clear();
+		ArenaVoteCounts.Clear();
+		Phase = SmashPhase.Vote;
+		PhaseEnds = Math.Max( 5, VoteSeconds );
+		Announcement = "Choose the next arena";
 	}
 
 	internal SmashPlayer FindPlayer( GameObject obj )
@@ -736,9 +810,7 @@ public sealed class SmashMatch : Component, Component.INetworkListener, ISceneLo
 		roundMusicStarted = false;
 		if ( !IsPracticeRound ) Round++;
 		votes.Clear();
-		StayVotes = 0;
-		SwitchVotes = 0;
-		VoteTarget = 0;
+		ArenaVoteCounts.Clear();
 		livingPlayers.Clear();
 		foreach ( var player in smashers ) nextSmashers.Remove( player.Network.Owner.Id );
 		smasherIndex = (smasherIndex + needed) % active.Length;
@@ -820,12 +892,7 @@ public sealed class SmashMatch : Component, Component.INetworkListener, ISceneLo
 
 		if ( !IsPracticeRound && roundsOnArena >= RoundsPerMap )
 		{
-			Phase = SmashPhase.Vote;
-			PhaseEnds = 15;
-			StayVotes = 0;
-			SwitchVotes = 0;
-			VoteTarget = Math.Max( 1, Players.Count() / 2 + 1 );
-			Announcement = $"{reason} · Vote for next arena";
+			BeginArenaVote();
 			return;
 		}
 

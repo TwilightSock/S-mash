@@ -5,7 +5,7 @@
       "__guid": "d489438e-3051-4dd7-93d3-51287727d491",
       "__version": 2,
       "Flags": 0,
-      "Name": "Neo-Smash Core",
+      "Name": "Neo-Smash · Match Settings",
       "Position": "0,0,0",
       "Rotation": "0,0,0,1",
       "Scale": "1,1,1",
@@ -22,25 +22,31 @@
           "__guid": "34e829de-341c-45ae-879f-ac7cdf98ee14",
           "__enabled": true,
           "Flags": 0,
-          "AlternateArena": {
-            "Id": "0d8ceeb8-6600-4223-b414-a3d7d46a9ff7",
-            "Path": "scenes/nsmash_ultimate.scene"
-          },
           "AmmoPickupPrefab": {
             "_type": "gameobject",
             "prefab": "prefabs/smash_ammo_pickup.prefab"
           },
+          "ArenaChoices": [
+            {
+              "Id": "36c392f7-ba9b-4654-a421-088a2cc047e2",
+              "Path": "scenes/nsmash_wood.scene"
+            },
+            {
+              "Id": "0d8ceeb8-6600-4223-b414-a3d7d46a9ff7",
+              "Path": "scenes/nsmash_ultimate.scene"
+            }
+          ],
           "BreakSeconds": 10,
+          "FirstPhaseSeconds": 40,
           "FreezeSeconds": 3,
-          "LauncherModel": {
-            "Id": "d736ec02-2acf-4c49-967e-90bee2161a0a",
-            "Path": "weapons/rpg/w_recoillessrifle.vmdl"
-          },
           "LauncherPickupPrefab": {
             "_type": "gameobject",
             "prefab": "prefabs/smash_rpg_pickup.prefab"
           },
-          "LauncherViewOffset": "38,-11,-15",
+          "LauncherPrefab": {
+            "_type": "gameobject",
+            "prefab": "prefabs/smash_rpg_visual.prefab"
+          },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
           "OnComponentEnabled": null,
@@ -94,25 +100,22 @@
             "Id": "a6df7023-7832-4d86-9284-4dc9a34c334f",
             "Path": "neosmash/sounds/prepare_to_fight.sound"
           },
-          "RoundSeconds": 100,
           "RoundsPerMap": 15,
           "RoundStartSound": {
             "Id": "28e6c264-7d8d-48da-a767-b886b5ca18ec",
             "Path": "neosmash/sounds/play.sound"
           },
+          "SecondPhaseSeconds": 60,
           "SmasherModel": {
             "Id": "2b1d7f12-4b7c-415a-81c0-1b3097571fdf",
             "Path": "models/citizen/citizen.vmdl"
           },
           "SoloPractice": true,
-          "StartingArena": {
-            "Id": "36c392f7-ba9b-4654-a421-088a2cc047e2",
-            "Path": "scenes/nsmash_wood.scene"
-          },
           "VendingFireSound": {
             "Id": "2449a70c-5a93-4616-9900-e20794a36026",
             "Path": "neosmash/sounds/fire.sound"
           },
+          "VoteSeconds": 15,
           "WarmupSeconds": 10
         }
       ],

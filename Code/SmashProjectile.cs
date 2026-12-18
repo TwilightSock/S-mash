@@ -6,7 +6,6 @@ public sealed class SmashProjectile : Component, Component.ICollisionListener
 {
 	public SmashPlayer Owner { get; set; }
 	[Property] public float IgnitionDelay { get; set; } = 0.06f;
-	[Property] public Vector3 LaunchOffset { get; set; } = new( 50, -8, -8 );
 	[Property] public float InitialLaunchSpeed { get; set; } = 300;
 	[Property] public float CruiseRocketSpeed { get; set; } = 1500;
 	[Property] public float ExplosionRadius { get; set; } = 256;
@@ -18,7 +17,6 @@ public sealed class SmashProjectile : Component, Component.ICollisionListener
 
 	[Sync( SyncFlags.FromHost )] public bool Ignited { get; private set; }
 	[Sync( SyncFlags.FromHost )] public Vector3 LaunchDirection { get; set; }
-	[Sync( SyncFlags.FromHost )] public Vector3 BarrelDirection { get; set; }
 
 	private TimeUntil lifetime;
 	private TimeSince timeSinceCreated;
@@ -30,8 +28,7 @@ public sealed class SmashProjectile : Component, Component.ICollisionListener
 		timeSinceCreated = 0;
 		var body = Components.Get<Rigidbody>();
 		if ( body.IsValid() ) body.CollisionEventsEnabled = true;
-		var startDir = BarrelDirection != Vector3.Zero ? BarrelDirection : LaunchDirection;
-		UpdateDirection( startDir, InitialLaunchSpeed );
+		UpdateDirection( LaunchDirection, InitialLaunchSpeed );
 	}
 
 	private void UpdateDirection( Vector3 dir, float speed )
@@ -79,13 +76,7 @@ public sealed class SmashProjectile : Component, Component.ICollisionListener
 		if ( Owner.IsValid() && Owner.Controller.IsValid() && Owner.HasLauncher )
 		{
 			var eye = Owner.Controller.EyePosition;
-			var aimRay = new Ray( eye, Owner.Aim.Forward );
-			var trace = Scene.Trace.Ray( aimRay, 16000f )
-				.IgnoreGameObjectHierarchy( Owner.GameObject )
-				.WithoutTags( "trigger", "playerclip", "smash_projectile" )
-				.Run();
-
-			var target = trace.Hit ? trace.EndPosition - trace.Normal * 10f : trace.EndPosition;
+			var target = SmashLauncherRig.AimTarget( Owner, eye, Owner.Aim.Forward );
 			var body = Components.Get<Rigidbody>();
 			if ( body.IsValid() && body.Velocity.Length > 10f )
 			{
@@ -125,7 +116,7 @@ public sealed class SmashProjectile : Component, Component.ICollisionListener
 			if ( dist > ExplosionRadius ) continue;
 
 			var trace = Scene.Trace.Ray( pos, targetCenter )
-				.WithoutTags( "player", "playerclip", "smash_projectile", "trigger" )
+				.WithoutTags( "player", "playerclip", "smash_projectile", "trigger", "smash_prop_guide", "smash_prop_wall" )
 				.Run();
 
 			if ( trace.Hit ) continue;
@@ -138,7 +129,7 @@ public sealed class SmashProjectile : Component, Component.ICollisionListener
 			{
 				var killerName = Owner.IsValid() ? Owner.PlayerName : "a rocket";
 				targetPlayer.ApplyBlastImpulse( impulse );
-				targetPlayer.ApplyDamage( damage, $"was blown up by {killerName}'s Ashford R-7" );
+				targetPlayer.ApplyDamage( damage, $"was blown up by {killerName}'s RPG" );
 			}
 		}
 
@@ -148,13 +139,14 @@ public sealed class SmashProjectile : Component, Component.ICollisionListener
 			.Where( rb => rb.IsValid() && !rb.Tags.Has( "smash_projectile" ) )
 			.Distinct() )
 		{
-			if ( body.Tags.Has( "smash_platform" ) && !body.MotionEnabled )
-				body.MotionEnabled = true;
-
+			if ( body.Tags.Has( "player" ) ) continue;
 			var dir = (body.WorldPosition - pos).Normal;
 			var dist = body.WorldPosition.Distance( pos );
 			var falloff = Math.Clamp( 1f - (dist / ExplosionRadius), 0.1f, 1f );
-			body.ApplyImpulse( (dir + Vector3.Up * 0.35f).Normal * (ExplosionForce * 600f * falloff) );
+			var impulse = (dir + Vector3.Up * 0.35f).Normal * (ExplosionForce * 600f * falloff);
+			var platform = body.Components.Get<SmashPlatform>();
+			if ( platform.IsValid() ) platform.Push( impulse );
+			else body.ApplyImpulse( impulse );
 		}
 
 		// 3. Сетевой визуальный эффект взрыва и звук (видно всем игрокам)

@@ -3,7 +3,6 @@ namespace NeoSmash;
 [Title( "Neo-Smash Arena" )]
 public sealed class SmashArena : Component
 {
-	private readonly Dictionary<GameObject, Transform> platformHomes = new();
 	private bool hostInitialized;
 
 	protected override void OnStart()
@@ -18,15 +17,13 @@ public sealed class SmashArena : Component
 	{
 		if ( hostInitialized ) return;
 		hostInitialized = true;
-		foreach ( var obj in Scene.GetAllObjects( false ).Where( o => o.Tags.Has( "smash_platform" ) ) )
-			platformHomes[obj] = obj.WorldTransform;
-
 		// Publish the editable BSP meshes so guests rebuild collision after arena travel.
 		var mapMeshes = Scene.GetAllComponents<MeshComponent>()
 			.Where( mesh => mesh.Tags.Has( "world" ) || mesh.Tags.Has( "smash_hazard" ) || mesh.Tags.Has( "smash_push" ) )
 			.Select( mesh => mesh.GameObject );
-		var playerClips = Scene.GetAllObjects( false ).Where( obj => obj.Tags.Has( "playerclip" ) );
-		foreach ( var obj in platformHomes.Keys.Concat( mapMeshes ).Concat( playerClips ).Distinct().ToArray() )
+		var clips = Scene.GetAllObjects( false ).Where( obj => obj.Tags.Has( "playerclip" ) || obj.Tags.Has( "smash_prop_guide" ) || obj.Tags.Has( "smash_prop_wall" ) );
+		var platforms = Scene.GetAllComponents<SmashPlatform>().Select( platform => platform.GameObject );
+		foreach ( var obj in platforms.Concat( mapMeshes ).Concat( clips ).Distinct().ToArray() )
 		{
 			if ( obj.IsValid() && !obj.Network.Active ) obj.NetworkSpawn( true, null );
 		}
@@ -34,17 +31,7 @@ public sealed class SmashArena : Component
 
 	internal void ResetPlatforms()
 	{
-		foreach ( var (obj, home) in platformHomes )
-		{
-			if ( !obj.IsValid() ) continue;
-			var body = obj.Components.Get<Rigidbody>();
-			if ( !body.IsValid() ) continue;
-			body.MotionEnabled = false;
-			body.Velocity = Vector3.Zero;
-			body.AngularVelocity = Vector3.Zero;
-			obj.WorldTransform = home;
-			obj.Network.ClearInterpolation();
-		}
+		foreach ( var platform in Scene.GetAllComponents<SmashPlatform>() ) platform.ResetPlatform();
 	}
 
 	public IEnumerable<SmashSpawnPoint> Points( SmashSpawnKind kind )
@@ -69,12 +56,12 @@ public sealed class SmashArena : Component
 					if ( !spectator )
 					{
 						var floor = Scene.Trace.Ray( position + Vector3.Up * 24, position - Vector3.Up * point.GroundSearchDistance )
-							.WithoutTags( "player", "trigger", "smash_projectile" ).Run();
+							.WithoutTags( "player", "trigger", "smash_projectile", "smash_prop_wall" ).Run();
 						if ( !floor.Hit || floor.Normal.z < 0.65f ) continue;
 						position = floor.HitPosition + Vector3.Up * 2;
 						var clearance = new BBox( new Vector3( -radius, -radius, 0 ), new Vector3( radius, radius, height ) );
 						var trace = Scene.Trace.Box( clearance, position, position + Vector3.Up )
-							.WithoutTags( "player", "trigger", "smash_projectile" ).Run();
+							.WithoutTags( "player", "trigger", "smash_projectile", "smash_prop_wall" ).Run();
 						if ( trace.Hit || trace.StartedSolid ) continue;
 					}
 

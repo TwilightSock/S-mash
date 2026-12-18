@@ -8,9 +8,7 @@
   "IncludeSourceFiles": false,
   "Resources": null,
   "PublishUsedAssetsOnly": true,
-  "PackageReferences": [
-    "facepunch.fridge"
-  ],
+  "PackageReferences": [],
   "EditorReferences": null,
   "Mounts": [
     "deadlock"

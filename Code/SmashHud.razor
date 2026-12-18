@@ -14,7 +14,7 @@
 
 			<div class="clock">
 				<div class="phase">@PhaseLabel</div>
-				@if ( Match is not null && Match.Phase != SmashPhase.Waiting )
+				@if ( Match is not null && Match.Phase is not (SmashPhase.Waiting or SmashPhase.MapSelection) )
 				{
 					<div class="timer">@Match.TimeLeft</div>
 				}
@@ -31,15 +31,49 @@
 			<div class="banner">@Match.Announcement</div>
 		}
 
-		@if ( Match?.Phase == SmashPhase.Vote )
+		@if ( ShowArenaChoices )
 		{
 			<div class="vote">
-				<div class="title">Next arena?</div>
+				<div class="title">@(Match.Phase == SmashPhase.MapSelection ? "Choose an arena" : "Vote for the next arena")</div>
+				@if ( Match.Phase == SmashPhase.MapSelection )
+				{
+					<div class="options phase-settings">
+						<div class="phase-setting">
+							<span>Phase 1</span>
+							<button class="arena step" onclick=@(() => ChangePhaseTime(false, -5))>−</button>
+							<b>@(Match.FirstPhaseSeconds)s</b>
+							<button class="arena step" onclick=@(() => ChangePhaseTime(false, 5))>+</button>
+						</div>
+						<div class="phase-setting">
+							<span>Phase 2</span>
+							<button class="arena step" onclick=@(() => ChangePhaseTime(true, -5))>−</button>
+							<b>@(Match.SecondPhaseSeconds)s</b>
+							<button class="arena step" onclick=@(() => ChangePhaseTime(true, 5))>+</button>
+						</div>
+					</div>
+				}
 				<div class="options">
-					<div><b>[E]</b> Stay here · @Match.StayVotes</div>
-					<div><b>[R]</b> Switch arena · @Match.SwitchVotes / @Match.VoteTarget</div>
+					@for ( var i = 0; i < Match.ArenaChoices.Count; i++ )
+					{
+						var index = i;
+						var name = Match.ArenaName( index );
+						@if ( name.Length != 0 )
+						{
+							<button class="arena" onclick=@(() => Match.SelectArena( index ))>
+								<span>@name</span>
+								@if ( Match.Phase == SmashPhase.Vote )
+								{
+									<small>@(Match.IsCurrentArena( index ) ? "Current · " : "")@(Match.ArenaVoteCounts.TryGetValue( index, out var votes ) ? votes : 0) votes</small>
+								}
+							</button>
+						}
+					}
 				</div>
 			</div>
+		}
+		else if ( CanOpenVote )
+		{
+			<button class="arena open-vote" onclick=@(() => Match.OpenArenaVote())>Vote for an arena</button>
 		}
 
 		@if ( LocalPlayer is { } player )
@@ -58,9 +92,9 @@
 			}
 		}
 
-		@if ( (Match?.IsSecondPhase == true && LocalPlayer?.Team == SmashTeam.Ant) || LocalPlayer?.Team == SmashTeam.Smasher )
+		@if ( Match?.IsLive == true && (LocalPlayer?.Team == SmashTeam.Smasher || Match.IsSecondPhase && LocalPlayer?.HasLauncher == true) )
 		{
-			<div class="crosshair"></div>
+			<div class="crosshair" style=@ReticleStyle></div>
 		}
 	</div>
 </root>
@@ -69,6 +103,46 @@
 {
 	private SmashMatch Match => Scene?.GetAllComponents<SmashMatch>()?.FirstOrDefault();
 	private SmashPlayer LocalPlayer => Match?.LocalPlayer;
+	private bool ShowArenaChoices => Match?.Phase == SmashPhase.Vote || Match?.Phase == SmashPhase.MapSelection && Networking.IsHost;
+	private bool CanOpenVote => Networking.IsHost && Match?.Phase == SmashPhase.Break;
+	private bool ownsCursor;
+	private Vector2 reticle = new( 50, 50 );
+	private string ReticleStyle => FormattableString.Invariant( $"left: {reticle.x:0.00}%; top: {reticle.y:0.00}%;" );
+
+	private void ChangePhaseTime( bool second, int delta )
+	{
+		if ( Match?.Phase != SmashPhase.MapSelection || !Networking.IsHost ) return;
+		if ( second ) Match.SecondPhaseSeconds = Math.Max( 1, Match.SecondPhaseSeconds + delta );
+		else Match.FirstPhaseSeconds = Math.Max( 1, Match.FirstPhaseSeconds + delta );
+	}
+
+	protected override void OnUpdate()
+	{
+		reticle = new( 50, 50 );
+		if ( Match?.IsSecondPhase == true && LocalPlayer is { Team: SmashTeam.Ant, HasLauncher: true } player
+			&& player.Controller.IsValid() && player.Controller.ThirdPerson && Scene.Camera.IsValid() )
+		{
+			var target = SmashLauncherRig.AimTarget( player, player.Controller.EyePosition, player.Controller.EyeAngles.Forward );
+			var screen = Scene.Camera.PointToScreenNormal( target, out var behind );
+			if ( !behind ) reticle = screen * 100;
+		}
+
+		var interactive = ShowArenaChoices || CanOpenVote;
+		if ( Match?.Phase == SmashPhase.MapSelection && Networking.IsHost )
+		{
+			for ( var i = 0; i < Math.Min( 9, Match.ArenaChoices.Count ); i++ )
+				if ( Input.Pressed( $"Slot{i + 1}" ) ) Match.SelectArena( i );
+		}
+		if ( interactive == ownsCursor ) return;
+		ownsCursor = interactive;
+		Mouse.Visibility = interactive ? MouseVisibility.Visible : MouseVisibility.Auto;
+	}
+
+	protected override void OnDestroy()
+	{
+		if ( ownsCursor ) Mouse.Visibility = MouseVisibility.Auto;
+		base.OnDestroy();
+	}
 
 	private string RoundLabel => Match.IsPracticeRound ? "PRACTICE" : $"ROUND {Match.Round}";
 
@@ -80,6 +154,7 @@
 		SmashPhase.Second => $"{RoundLabel} · PHASE 2",
 		SmashPhase.Break => "NEXT ROUND",
 		SmashPhase.Vote => "MAP VOTE",
+		SmashPhase.MapSelection => "NEO-SMASH",
 		_ => "WAITING"
 	};
 
@@ -87,7 +162,7 @@
 	{
 		if ( Match?.Phase == SmashPhase.Freeze ) return "Get ready";
 		if ( player.Team == SmashTeam.Smasher ) return "Left click to launch props";
-		if ( player.Team == SmashTeam.Ant && player.HasLauncher ) return "Left click to fire Ashford R-7";
+		if ( player.Team == SmashTeam.Ant && player.HasLauncher ) return "Left click to fire the RPG";
 		if ( player.Team == SmashTeam.Ant && Match?.IsSecondPhase == true ) return "Find a launcher and rocket ammo";
 		if ( player.Team == SmashTeam.Ant ) return "Keep moving · Shift to dive";
 		return "WASD · Fly";
@@ -105,8 +180,10 @@
 		hash.Add( Match.AntWins );
 		hash.Add( Match.SmasherWins );
 		hash.Add( Match.Announcement );
-		hash.Add( Match.StayVotes );
-		hash.Add( Match.SwitchVotes );
+		hash.Add( Match.FirstPhaseSeconds );
+		hash.Add( Match.SecondPhaseSeconds );
+		hash.Add( reticle );
+		foreach ( var choice in Match.ArenaVoteCounts ) hash.Add( choice );
 		hash.Add( LocalPlayer?.Team );
 		hash.Add( LocalPlayer?.HasLauncher );
 		hash.Add( LocalPlayer?.RocketAmmo );

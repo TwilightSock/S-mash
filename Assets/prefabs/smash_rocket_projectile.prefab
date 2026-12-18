@@ -3,7 +3,7 @@
     "__guid": "2689f9e9-79b0-4569-b121-e2b5868c3443",
     "__version": 2,
     "Flags": 0,
-    "Name": "Smash RPG Projectile",
+    "Name": "smash_rocket_projectile",
     "Position": "0,0,0",
     "Rotation": "0,0,0,1",
     "Scale": "1,1,1",
@@ -94,6 +94,7 @@
           "go": "82ecbe20-4eb7-47d6-bb99-f7732390576d"
         },
         "InitialLaunchSpeed": 300,
+        "LifetimeSeconds": 10,
         "OnComponentDestroy": null,
         "OnComponentDisabled": null,
         "OnComponentEnabled": null,
@@ -107,9 +108,9 @@
         "__guid": "6a0342ab-c8d5-44f8-b151-01f7d925b795",
         "__version": 2,
         "Flags": 0,
-        "Name": "Rocket",
+        "Name": "Rocket · Flight Model",
         "Position": "0,0,0",
-        "Rotation": "0,0,0,1",
+        "Rotation": "0,0,-0.707106769,0.707106769",
         "Scale": "1,1,1",
         "Tags": "",
         "Enabled": true,
@@ -124,7 +125,7 @@
             "__guid": "eac4a569-0729-4480-b000-b8555828ef1b",
             "__enabled": true,
             "Flags": 0,
-            "BodyGroups": 1,
+            "BodyGroups": 18446744073709551615,
             "CreateAttachments": false,
             "LightmapOffset": null,
             "LodOverride": null,
@@ -132,8 +133,8 @@
             "MaterialOverride": null,
             "Materials": null,
             "Model": {
-              "Id": "c5581291-d3e5-4e12-9803-f88b5993aaaf",
-              "Path": "weapons/ammo/missile/missile.vmdl"
+              "Id": "31c99558-5559-40b9-b79e-5a386d40618a",
+              "Path": "models/weapons/w_missile_closed.vmdl"
             },
             "OnComponentDestroy": null,
             "OnComponentDisabled": null,
@@ -738,7 +739,33 @@
           }
         ]
       }
-    ]
+    ],
+    "__properties": {
+      "NetworkInterpolation": true,
+      "PhysicsMode": "Physics3D",
+      "TimeScale": 1,
+      "WantsSystemScene": true,
+      "Metadata": {},
+      "NavMesh": {
+        "Enabled": false,
+        "IncludeStaticBodies": true,
+        "IncludeKeyframedBodies": true,
+        "EditorAutoUpdate": false,
+        "AgentHeight": 64,
+        "AgentRadius": 16,
+        "AgentStepSize": 18,
+        "AgentMaxSlope": 40,
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "nonav",
+        "IncludedBodies": "",
+        "DeferGeneration": false,
+        "CustomBounds": false
+      }
+    },
+    "__variables": []
   },
   "ResourceVersion": 2,
   "ShowInMenu": false,

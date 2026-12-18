@@ -5,26 +5,41 @@ namespace NeoSmash;
 [Title( "Smasher Prop Projectile" )]
 public sealed class SmashPropProjectile : Component, Component.ICollisionListener
 {
-	[Property] public float LaunchSpeed { get; set; } = 4000;
-	[Property] public float LaunchDistance { get; set; } = 54;
-	[Property] public float RollOnLaunch { get; set; } = 90;
-	[Property] public Vector3 Spin { get; set; } = new( 2, 1, 0 );
-	[Property] public float MinimumHitSpeed { get; set; } = 400;
-	[Property] public float DirectHitDamage { get; set; } = 100;
-	[Property] public float PlatformPushScale { get; set; } = 0.15f;
-	[Property] public float MaxPlatformPush { get; set; } = 600;
+	[Property, Group( "Phase 1" )] public float LaunchSpeed { get; set; } = 4000;
+	[Property, Group( "Phase 2" )] public float ArenaLaunchSpeed { get; set; } = 1200;
+	[Property, Group( "Phase 2" )] public float ArenaMinimumPitch { get; set; } = 4;
+	[Property, Group( "Phase 2" )] public float ArenaRollingSpeed { get; set; } = 900;
+	[Property, Group( "Phase 2" )] public float ArenaFriction { get; set; } = 0.025f;
+	[Property, Group( "Phase 2" )] public float ArenaRollingResistance { get; set; } = 0.002f;
+	[Property, Group( "Launch" )] public float MuzzleClearance { get; set; } = 16;
+	[Property, Group( "Launch" )] public float RollOnLaunch { get; set; } = 90;
+	[Property, Group( "Launch" )] public Vector3 Spin { get; set; } = new( 2, 1, 0 );
+	[Property, Group( "Impact" )] public float MinimumHitSpeed { get; set; } = 400;
+	[Property, Group( "Impact" )] public float DirectHitDamage { get; set; } = 100;
 	[Property] public float Cooldown { get; set; } = 4;
+	[Property] public float LifetimeSeconds { get; set; } = 24;
 
 	internal SmashPlayer Owner { get; set; }
 	private readonly HashSet<SmashPlayer> hitPlayers = new();
 	private Vector3 incomingVelocity;
+	private bool rolling;
+	private bool arenaShot;
+	private TimeSince age;
 
-	internal void Launch( Vector3 direction )
+	internal void Launch( Vector3 direction, bool inArena )
 	{
 		var body = Components.Get<Rigidbody>();
 		if ( !body.IsValid() ) return;
 		body.CollisionEventsEnabled = true;
-		incomingVelocity = direction * LaunchSpeed;
+		arenaShot = inArena;
+		var collider = Components.Get<BoxCollider>();
+		if ( inArena && collider.IsValid() )
+		{
+			collider.Friction = ArenaFriction;
+			collider.RollingResistance = ArenaRollingResistance;
+		}
+		age = 0;
+		incomingVelocity = direction * (inArena ? ArenaLaunchSpeed : LaunchSpeed);
 		body.Velocity = incomingVelocity;
 		body.AngularVelocity = WorldRotation * Spin;
 	}
@@ -32,8 +47,16 @@ public sealed class SmashPropProjectile : Component, Component.ICollisionListene
 	protected override void OnFixedUpdate()
 	{
 		if ( !Networking.IsHost ) return;
+		if ( LifetimeSeconds > 0 && age >= LifetimeSeconds )
+		{
+			GameObject.Destroy();
+			return;
+		}
 		var body = Components.Get<Rigidbody>();
-		if ( body.IsValid() ) incomingVelocity = body.Velocity;
+		if ( !body.IsValid() ) return;
+		if ( rolling && ArenaRollingSpeed > 0 )
+			body.Velocity = body.Velocity.ClampLength( ArenaRollingSpeed );
+		incomingVelocity = body.Velocity;
 	}
 
 	public void OnCollisionStart( Collision collision )
@@ -43,6 +66,7 @@ public sealed class SmashPropProjectile : Component, Component.ICollisionListene
 		if ( match?.IsLive != true ) return;
 
 		var target = collision.Other.GameObject;
+		if ( arenaShot && (target.Tags.Has( "world" ) || target.Tags.Has( "smash_prop_guide" ) || target.Tags.Has( "smash_prop_wall" )) ) rolling = true;
 		var player = match.FindPlayer( target );
 		var impactSpeed = MathF.Max( incomingVelocity.Length, MathF.Abs( collision.Contact.NormalSpeed ) );
 		if ( player.IsValid() && player.Team == SmashTeam.Ant && impactSpeed >= MinimumHitSpeed && hitPlayers.Add( player ) )
@@ -52,9 +76,9 @@ public sealed class SmashPropProjectile : Component, Component.ICollisionListene
 			if ( player.Team == SmashTeam.Ant ) player.Knockdown( incomingVelocity.Normal * MathF.Min( 800, impactSpeed * 0.2f ) + Vector3.Up * 80 );
 		}
 
-		var platform = target.Components.GetInAncestorsOrSelf<Rigidbody>();
-		if ( !platform.IsValid() || !platform.Tags.Has( "smash_platform" ) || platform.MotionEnabled ) return;
-		platform.MotionEnabled = true;
-		platform.Velocity = incomingVelocity.Normal * MathF.Min( MaxPlatformPush, impactSpeed * PlatformPushScale ) + Vector3.Up * 60;
+		var platform = target.Components.GetInAncestorsOrSelf<SmashPlatform>();
+		if ( !platform.IsValid() || impactSpeed < platform.MinimumPropImpactSpeed ) return;
+		var body = Components.Get<Rigidbody>();
+		if ( body.IsValid() ) platform.Push( incomingVelocity * body.Mass );
 	}
 }
