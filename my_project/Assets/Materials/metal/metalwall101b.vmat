@@ -1,6 +1,0 @@
-Layer0
-{
-    shader "shaders/complex.shader"
-    
-    TextureColor "materials/metal/metalwall101b.tga"
-}

@@ -10,7 +10,9 @@
   "PublishUsedAssetsOnly": true,
   "PackageReferences": [],
   "EditorReferences": null,
-  "Mounts": null,
+  "Mounts": [
+    "deadlock"
+  ],
   "IsStandaloneOnly": false,
   "AI": {
     "EnableMcpCommunication": true

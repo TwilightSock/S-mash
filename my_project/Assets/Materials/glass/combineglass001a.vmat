@@ -1,6 +1,0 @@
-Layer0
-{
-    shader "shaders/complex.shader"
-    F_TRANSLUCENT 1
-    TextureColor "materials/glass/combineglass001a.tga"
-}

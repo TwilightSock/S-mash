@@ -16639,7 +16639,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "a85966fe-3308-42b5-921a-a09d001e57b3",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "AntStart",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -16657,7 +16672,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "0e67fedf-889b-4e06-be75-4d2cb73b47e4",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "SpectatorStart",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -16675,7 +16705,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "b714ff00-edd7-4451-b639-75d74abfb164",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "AntStart",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -16693,7 +16738,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "242b25ac-ea07-4c72-aeb8-21cb3867ea80",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "AntStart",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -16711,7 +16771,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "3f5cb2b6-a1a0-432c-a63c-d2b66dbd77c1",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "AntStart",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -16729,7 +16804,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "03769662-b70b-4392-9eb0-6c0879bf99ee",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "AntStart",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -16747,7 +16837,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "c69f5a9f-401e-4ef5-982d-cac84bb439c5",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "AntStart",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -16765,7 +16870,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "9122e555-f650-424b-af33-e7e6ce6cb7bd",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "AntStart",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -16783,7 +16903,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "e6639321-c30b-4fcb-8954-1ad0477fbab9",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "AntStart",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -16801,7 +16936,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "3c462967-a4c6-48e1-a66a-cab86363629a",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "AntStart",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -16819,7 +16969,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "35c873f8-47a9-4d78-a6d3-628118d143e9",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "AntStart",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -16837,7 +17002,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "71db27b0-c750-4ab9-9918-752ee9e0d8ac",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "SmasherStart",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -16855,7 +17035,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "0514f280-a444-4b14-90d8-28bd845f8fe3",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "SmasherStart",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -16873,7 +17068,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "50218490-b279-4000-9463-3216a97c5b84",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "SmasherArena",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -16891,7 +17101,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "5772aa39-f5ea-4da5-a8c5-04689ec7d8e8",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "AntArena",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -16909,7 +17134,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "4f03b1fd-8b3d-4148-81b3-d1f5b5794117",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "SpectatorArena",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -16927,7 +17167,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "56a1c2ff-dea5-4715-90b2-0ea9853915b1",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Ammo",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -16945,7 +17200,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "3f82db09-3b8d-4bd1-ac5a-f783d10b8296",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Ammo",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -16963,7 +17233,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "37b2369b-30e6-4ad4-87d2-e2b0d939a241",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Ammo",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -16981,7 +17266,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "b7380bb4-7e6c-4caa-9b48-3f38bd2142bb",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Ammo",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -16999,7 +17299,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "5899de21-6598-472b-aee2-b3991af55702",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Ammo",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -17017,7 +17332,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "2b2e5c7b-3e4f-4cf4-9da2-01780e4eb1cf",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Ammo",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -17035,7 +17365,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "d8e2956c-814d-4b23-9549-b9380a350da8",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Ammo",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -17053,7 +17398,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "7a9314b0-d646-44a1-be48-367e3ef7a3e1",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Ammo",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -17071,7 +17431,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "4ffe0572-0c11-4725-85fa-db70099da12a",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Ammo",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -17089,7 +17464,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "0bd39599-0d08-4084-a5fe-512b4ccdb58c",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Ammo",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -17107,7 +17497,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "26177a6a-cc4b-406c-9620-48ac34b686e1",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Ammo",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -17125,7 +17530,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "31886f3e-f5e6-4fbf-9115-f0eb98b7c031",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Ammo",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -17143,7 +17563,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "375ec62c-290a-42cb-a689-33eb3a5ba5d1",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Ammo",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -17161,7 +17596,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "787b0d6b-7284-4dda-9bcd-e4bdfdb20139",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Ammo",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -17179,7 +17629,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "b89301e2-9787-4462-81bf-15dff683604d",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Ammo",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -17197,7 +17662,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "ef56810a-0855-41d8-a132-e860e0235535",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Ammo",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -17215,7 +17695,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "4bdb260c-211e-488d-a5c8-4ebf839eb74c",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Ammo",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -17233,7 +17728,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "ad2b3c10-b942-484f-9eeb-ec2ca784178a",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Ammo",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -17251,7 +17761,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "d966824b-8d66-4041-8a8d-0b1810f13df9",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Ammo",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -17269,7 +17794,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "e48d65d5-94d0-46c3-a4c4-4a4eb346a308",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Ammo",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -17287,7 +17827,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "3057ea90-69df-4e02-b3f1-b7ba630520da",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Ammo",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -17305,7 +17860,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "6ac06d04-9a32-4c01-8bf8-58de9a01f877",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Ammo",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -17323,7 +17893,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "ad3860f8-9098-4adc-958f-1f3814ab1430",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Ammo",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -17341,7 +17926,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "fa1320e9-1c11-4312-8787-5a443726ae6a",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Launcher",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -17359,7 +17959,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "e8d233f2-82fc-4654-a2de-5583cc5dec8c",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Launcher",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -17377,7 +17992,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "0817c670-3c57-406f-8f68-d0d68b476cf0",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Launcher",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 },
                 {
@@ -17395,7 +18025,22 @@
                   "NetworkOrphaned": 0,
                   "NetworkTransmit": true,
                   "OwnerTransfer": 1,
-                  "Components": [],
+                  "Components": [
+                    {
+                      "__type": "NeoSmash.SmashSpawnPoint",
+                      "__guid": "e4d32cc1-c26c-4bd0-8079-220f1c49451f",
+                      "__enabled": true,
+                      "Flags": 0,
+                      "GroundSearchDistance": 128,
+                      "Kind": "Launcher",
+                      "OnComponentDestroy": null,
+                      "OnComponentDisabled": null,
+                      "OnComponentEnabled": null,
+                      "OnComponentFixedUpdate": null,
+                      "OnComponentStart": null,
+                      "OnComponentUpdate": null
+                    }
+                  ],
                   "Children": []
                 }
               ]
@@ -17425,11 +18070,23 @@
           "__guid": "34e829de-341c-45ae-879f-ac7cdf98ee14",
           "__enabled": true,
           "Flags": 0,
+          "AmmoPickupPrefab": {
+            "_type": "gameobject",
+            "prefab": "prefabs/smash_ammo_pickup.prefab"
+          },
           "BreakSeconds": 10,
           "FreezeSeconds": 3,
-          "LauncherModel": {
-            "Id": "9e6661ea-d46b-4092-a727-7066158db72e",
-            "Path": "models/weapons/w_rocket_launcher.vmdl"
+          "LauncherPickupPrefab": {
+            "_type": "gameobject",
+            "prefab": "prefabs/smash_rpg_pickup.prefab"
+          },
+          "LauncherViewModelPrefab": {
+            "_type": "gameobject",
+            "prefab": "weapons/rpg/rpg_vm.prefab"
+          },
+          "LauncherWorldModelPrefab": {
+            "_type": "gameobject",
+            "prefab": "weapons/rpg/rpg_wm.prefab"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -17441,17 +18098,76 @@
             "Id": "0d8ceeb8-6600-4223-b414-a3d7d46a9ff7",
             "Path": "scenes/nsmash_ultimate.scene"
           },
-          "ProjectileModel": {
-            "Id": "67d2b3bd-e868-4580-90c9-bfc7f4b95265",
-            "Path": "models/props_interiors/vendingmachinesoda01a.vmdl"
+          "PhaseTwoSound": null,
+          "PlayerModels": [
+            {
+              "Id": "1968e980-0043-0000-a8e9-681943000000",
+              "Path": "models/player/sbzombie/zombie_male.vmdl"
+            },
+            {
+              "Id": "2b1d7f12-4b7c-415a-81c0-1b3097571fdf",
+              "Path": "models/citizen/citizen.vmdl"
+            }
+          ],
+          "PlayerPrefab": {
+            "_type": "gameobject",
+            "prefab": "prefabs/smash_player.prefab"
           },
-          "RocketModel": {
-            "Id": "31c99558-5559-40b9-b79e-5a386d40618a",
-            "Path": "models/weapons/w_missile_closed.vmdl"
+          "PropProjectilePrefab": {
+            "_type": "gameobject",
+            "prefab": "prefabs/smash_prop_projectile.prefab"
+          },
+          "RocketExplodeSound": {
+            "Id": "8ef5a4a5-3da4-40d9-a2fa-8cdea7c1e505",
+            "Path": "neosmash/sounds/rocket_impact.sound"
+          },
+          "RocketExplosionPrefab": {
+            "_type": "gameobject",
+            "prefab": "prefabs/explosion_med.prefab"
+          },
+          "RocketFireSound": {
+            "Id": "ca8f5547-fb6a-445b-a524-ad07634f8a74",
+            "Path": "weapons/rpg/sounds/rpg_shoot.sound"
+          },
+          "RocketProjectilePrefab": {
+            "_type": "gameobject",
+            "prefab": "prefabs/smash_rocket_projectile.prefab"
+          },
+          "RoundEndSound": {
+            "Id": "d813ef4e-3d2a-4764-a3dc-4e4959ce07ef",
+            "Path": "neosmash/sounds/victory.sound"
+          },
+          "RoundMusic": {
+            "Id": "8a365541-0ead-484e-8e10-fe78c94f2e68",
+            "Path": "neosmash/sounds/phase2.music.sound"
           },
           "RoundSeconds": 100,
           "RoundsPerMap": 15,
-          "SoloPractice": true
+          "RoundStartSound": {
+            "Id": "28e6c264-7d8d-48da-a767-b886b5ca18ec",
+            "Path": "neosmash/sounds/play.sound"
+          },
+          "SoloPractice": true,
+          "SpectatorModel": {
+            "Id": "2e564a11-2859-4dbb-983d-84879893fd20",
+            "Path": "models/sbox/home/watermelon/watermelon.vmdl"
+          },
+          "VendingFireSound": {
+            "Id": "2449a70c-5a93-4616-9900-e20794a36026",
+            "Path": "neosmash/sounds/fire.sound"
+          }
+        },
+        {
+          "__type": "NeoSmash.SmashArena",
+          "__guid": "61241310-b272-40ec-beba-aa8ddbe300d8",
+          "__enabled": true,
+          "Flags": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null
         }
       ],
       "Children": []

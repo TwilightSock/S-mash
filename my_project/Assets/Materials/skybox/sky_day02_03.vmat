@@ -1,6 +1,0 @@
-Layer0
-{
-    shader "shaders/sky.shader"
-    F_TEXTURE_FORMAT2 6
-    SkyTexture "materials/skybox/sky_day02_03.exr"
-}

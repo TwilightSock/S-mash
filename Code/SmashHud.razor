@@ -1,89 +1,112 @@
-@using System
-@using Sandbox.UI
+@using System;
+@using Sandbox;
+@using Sandbox.UI;
 @inherits PanelComponent
 @namespace NeoSmash
 
 <root>
-	<div class="score">
-		<div class="ants">ANTS <b>@(Match?.AntWins ?? 0)</b></div>
-		<div class="clock">@(Match?.Phase == SmashPhase.Waiting ? "—" : Seconds.ToString())</div>
-		<div class="smashers"><b>@(Match?.SmasherWins ?? 0)</b> SMASHERS</div>
-	</div>
-	@if ( !string.IsNullOrEmpty( Match?.Announcement ) )
-	{
-		<div class="announcement">@Match.Announcement</div>
-	}
-	@if ( Match?.Phase == SmashPhase.Vote )
-	{
-		<div class="vote">E · Stay here     R · Switch arena</div>
-	}
-	@if ( LocalPlayer is { } player )
-	{
-		<div class="role">
-			<b>@player.Team</b>
-			<span>@Hint( player )</span>
+	<div class="hud">
+		<div class="top">
+			<div class="team ants">
+				<span class="label">ANTS</span>
+				<span class="value">@(Match?.AntWins ?? 0)</span>
+			</div>
+
+			<div class="clock">
+				<div class="phase">@PhaseLabel</div>
+				@if ( Match is not null && Match.Phase != SmashPhase.Waiting )
+				{
+					<div class="timer">@Match.TimeLeft</div>
+				}
+			</div>
+
+			<div class="team smashers">
+				<span class="value">@(Match?.SmasherWins ?? 0)</span>
+				<span class="label">SMASHERS</span>
+			</div>
 		</div>
-		@if ( Match?.IsLive == true && (player.Team == SmashTeam.Smasher || player.HasLauncher) )
+
+		@if ( !string.IsNullOrWhiteSpace( Match?.Announcement ) )
 		{
-			<div class="reticle @(player.ShotReady ? "ready" : "cooldown")"></div>
+			<div class="banner">@Match.Announcement</div>
 		}
-	}
+
+		@if ( Match?.Phase == SmashPhase.Vote )
+		{
+			<div class="vote">
+				<div class="title">Next arena?</div>
+				<div class="options">
+					<div><b>[E]</b> Stay here · @Match.StayVotes</div>
+					<div><b>[R]</b> Switch arena · @Match.SwitchVotes / @Match.VoteTarget</div>
+				</div>
+			</div>
+		}
+
+		@if ( LocalPlayer is { } player )
+		{
+			<div class="role">
+				<b>@player.Team @(player.Team == SmashTeam.Smasher ? $"· {Math.Ceiling( player.Health )} HP" : "")</b>
+				<span>@Hint( player )</span>
+			</div>
+
+			@if ( player.Team == SmashTeam.Ant && player.HasLauncher )
+			{
+				<div class="ammo">
+					<span>ROCKETS</span>
+					<b>@player.RocketAmmo</b>
+				</div>
+			}
+		}
+
+		@if ( (Match?.IsSecondPhase == true && LocalPlayer?.Team == SmashTeam.Ant) || LocalPlayer?.Team == SmashTeam.Smasher )
+		{
+			<div class="crosshair"></div>
+		}
+	</div>
 </root>
 
 @code
 {
-	private SmashMatch Match => Scene.GetAllComponents<SmashMatch>().FirstOrDefault();
-	private SmashPlayer LocalPlayer => Scene.GetAllComponents<SmashPlayer>().FirstOrDefault( p => !p.IsProxy );
-	private int Seconds
-	{
-		get
-		{
-			var match = Match;
-			if ( match is null ) return 0;
-			var remaining = (float)match.PhaseEnds;
-			if ( match.Phase == SmashPhase.First ) remaining += match.RoundSeconds * 0.6f;
-			return Math.Max( 0, (int)Math.Ceiling( remaining ) );
-		}
-	}
-	private SmashPhase lastPhase = SmashPhase.Waiting;
-	private string lastAnnouncement = "";
-	private SoundHandle music;
+	private SmashMatch Match => Scene?.GetAllComponents<SmashMatch>()?.FirstOrDefault();
+	private SmashPlayer LocalPlayer => Match?.LocalPlayer;
 
-	protected override void OnUpdate()
+	private string PhaseLabel => Match?.Phase switch
 	{
-		var match = Match;
-		if ( match is null ) return;
-		if ( match.Phase != lastPhase )
-		{
-			if ( lastPhase == SmashPhase.Second ) music?.Stop( 0.3f );
-			lastPhase = match.Phase;
-			switch ( lastPhase )
-			{
-				case SmashPhase.Freeze: Sound.Play( "neosmash/sounds/prepare_to_fight.sound" ); break;
-				case SmashPhase.First: Sound.Play( "neosmash/sounds/play.sound" ); break;
-				case SmashPhase.Second: music = Sound.Play( "neosmash/sounds/phase2.music.sound" ); break;
-				case SmashPhase.Break:
-				case SmashPhase.Vote: Sound.Play( "neosmash/sounds/victory.sound" ); break;
-			}
-		}
-		if ( lastAnnouncement == match.Announcement ) return;
-		lastAnnouncement = match.Announcement;
-		if ( lastAnnouncement.EndsWith( "is last ant standing!" ) )
-			Sound.Play( "neosmash/sounds/nya.sound" );
-	}
-
-	protected override void OnDestroy() => music?.Stop();
-
-	private string Hint( SmashPlayer player ) => player.Team switch
-	{
-		SmashTeam.Ant when Match?.Phase == SmashPhase.First => "Keep moving · Shift to dive",
-		SmashTeam.Ant => player.HasLauncher ? $"Rockets: {player.RocketAmmo} · Mouse 1" : "Survive · Find an RPG",
-		SmashTeam.Smasher => player.ShotReady ? "Fire · Mouse 1" : $"Reloading {Math.Ceiling( (float)player.NextShot )} s",
-		_ => "WASD · Fly"
+		SmashPhase.Freeze => $"ROUND {Match.Round} · FREEZE",
+		SmashPhase.First => $"ROUND {Match.Round} · PHASE 1",
+		SmashPhase.Second => $"ROUND {Match.Round} · PHASE 2",
+		SmashPhase.Break => "NEXT ROUND",
+		SmashPhase.Vote => "MAP VOTE",
+		_ => "WAITING"
 	};
 
-	protected override int BuildHash() => HashCode.Combine( Match?.Phase, Seconds, Match?.AntWins,
-		Match?.SmasherWins, Match?.Announcement, LocalPlayer?.Team, LocalPlayer?.ShotReady,
-		HashCode.Combine( LocalPlayer?.HasLauncher, LocalPlayer?.RocketAmmo,
-			LocalPlayer is null ? 0 : (int)Math.Ceiling( (float)LocalPlayer.NextShot ) ) );
+	private string Hint( SmashPlayer player )
+	{
+		if ( Match?.Phase == SmashPhase.Freeze ) return "Get ready";
+		if ( player.Team == SmashTeam.Smasher ) return "Left click to launch props";
+		if ( player.Team == SmashTeam.Ant && player.HasLauncher ) return "Left click to fire Ashford R-7";
+		if ( player.Team == SmashTeam.Ant && Match?.IsSecondPhase == true ) return "Find a launcher and rocket ammo";
+		if ( player.Team == SmashTeam.Ant ) return "Keep moving · Shift to dive";
+		return "WASD · Fly";
+	}
+
+	protected override int BuildHash()
+	{
+		if ( Match is null ) return 0;
+
+		var hash = new HashCode();
+		hash.Add( Match.Phase );
+		hash.Add( Match.TimeLeft );
+		hash.Add( Match.Round );
+		hash.Add( Match.AntWins );
+		hash.Add( Match.SmasherWins );
+		hash.Add( Match.Announcement );
+		hash.Add( Match.StayVotes );
+		hash.Add( Match.SwitchVotes );
+		hash.Add( LocalPlayer?.Team );
+		hash.Add( LocalPlayer?.HasLauncher );
+		hash.Add( LocalPlayer?.RocketAmmo );
+		hash.Add( LocalPlayer is not null ? (int)Math.Ceiling( LocalPlayer.Health ) : 0 );
+		return hash.ToHashCode();
+	}
 }
