@@ -1,0 +1,3351 @@
+{
+  "version": 1,
+  "savedAt": "2026-12-20T00:26:00.8980311Z",
+  "objects": {
+    "b_814423ba": {
+      "name": "Mesh 0",
+      "vertexCount": 1128,
+      "faceCount": 247,
+      "position": {
+        "x": 2387,
+        "y": 239.28003,
+        "z": 932.0005
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_0b979e41": {
+      "name": "Mesh 1",
+      "vertexCount": 1188,
+      "faceCount": 255,
+      "position": {
+        "x": 2068,
+        "y": 512,
+        "z": 56.17545
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_c50c3ad1": {
+      "name": "Mesh 2",
+      "vertexCount": 1223,
+      "faceCount": 255,
+      "position": {
+        "x": 2048,
+        "y": 0,
+        "z": 56.17545
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_529d644b": {
+      "name": "Mesh 3",
+      "vertexCount": 1171,
+      "faceCount": 255,
+      "position": {
+        "x": 2014.5,
+        "y": -512,
+        "z": 56.17545
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_a34e9812": {
+      "name": "Mesh 4",
+      "vertexCount": 1118,
+      "faceCount": 247,
+      "position": {
+        "x": -41.27002,
+        "y": 748.4651,
+        "z": 932.0005
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_4b9876a5": {
+      "name": "Mesh 5",
+      "vertexCount": 1192,
+      "faceCount": 253,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 932.0005
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_d1180d5d": {
+      "name": "Mesh 6",
+      "vertexCount": 1167,
+      "faceCount": 247,
+      "position": {
+        "x": 1128.23,
+        "y": 0,
+        "z": 932.0005
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_cb0f4944": {
+      "name": "Mesh 7",
+      "vertexCount": 1104,
+      "faceCount": 247,
+      "position": {
+        "x": 2387,
+        "y": -2671.24,
+        "z": 932.0005
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_c7f8c3f9": {
+      "name": "Mesh 8",
+      "vertexCount": 1144,
+      "faceCount": 248,
+      "position": {
+        "x": 991,
+        "y": -2671.24,
+        "z": 932.0005
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_55224850": {
+      "name": "Mesh 9",
+      "vertexCount": 1138,
+      "faceCount": 245,
+      "position": {
+        "x": -240.79721,
+        "y": -2771,
+        "z": 932.0005
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_a8d16129": {
+      "name": "Mesh 10",
+      "vertexCount": 483,
+      "faceCount": 103,
+      "position": {
+        "x": -978.77,
+        "y": -3795,
+        "z": 776
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_d5fd4763": {
+      "name": "Water Mesh",
+      "vertexCount": 4570,
+      "faceCount": 770,
+      "position": {
+        "x": 1128.23,
+        "y": -961.5349,
+        "z": 72.175446
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_ffc01bdf": {
+      "name": "Water fluid volume",
+      "vertexCount": 0,
+      "faceCount": 0,
+      "position": {
+        "x": 1128.23,
+        "y": -961.5349,
+        "z": 128
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_cd6cbd95": {
+      "name": "Water caustics",
+      "vertexCount": 0,
+      "faceCount": 0,
+      "position": {
+        "x": 1128.23,
+        "y": -961.5349,
+        "z": 128
+      },
+      "rotation": {
+        "pitch": 90,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_d90b08bb": {
+      "name": "Water underwater volume",
+      "vertexCount": 0,
+      "faceCount": 0,
+      "position": {
+        "x": 1128.23,
+        "y": -961.5349,
+        "z": 128
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_b6340659": {
+      "name": "Water surface",
+      "vertexCount": 0,
+      "faceCount": 0,
+      "position": {
+        "x": 1128.23,
+        "y": -961.5349,
+        "z": 128
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_3d2273b8": {
+      "name": "Clip Brush 0",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 1909.44,
+        "y": -4257.5,
+        "z": 1676.5
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_3e41b1d7": {
+      "name": "Clip Brush 1",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 1912.0007,
+        "y": -4287.865,
+        "z": 1512
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_5b353077": {
+      "name": "Clip Brush 2",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": -830,
+        "y": -4344,
+        "z": 824
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_ffdb3d84": {
+      "name": "Clip Brush 3",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_b3e0dca2": {
+      "name": "Clip Brush 4",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_b9df78dd": {
+      "name": "Clip Brush 5",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_c3a9cbc5": {
+      "name": "Clip Brush 6",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_b7dc8059": {
+      "name": "Clip Brush 7",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_f842d465": {
+      "name": "Clip Brush 8",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_ff26c514": {
+      "name": "Clip Brush 9",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_6fb9ce1e": {
+      "name": "Clip Brush 10",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_2bbb8afc": {
+      "name": "Clip Brush 11",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_40c2fccd": {
+      "name": "Clip Brush 12",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_67fef8f2": {
+      "name": "Clip Brush 13",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_cbf1deda": {
+      "name": "Clip Brush 14",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": -1,
+        "y": 3,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_9bce7b78": {
+      "name": "Clip Brush 15",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": -1,
+        "y": -80.5,
+        "z": 48
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_6e313a04": {
+      "name": "Clip Brush 16",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": -1,
+        "y": 95.5,
+        "z": 48
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_3193f5e2": {
+      "name": "Clip Brush 17",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_592cfec9": {
+      "name": "Clip Brush 18",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_8efa1cb7": {
+      "name": "Clip Brush 19",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_76726790": {
+      "name": "Clip Brush 20",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_60b5721f": {
+      "name": "Clip Brush 21",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_7624bed1": {
+      "name": "Clip Brush 22",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_13585448": {
+      "name": "Clip Brush 23",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_06a9b713": {
+      "name": "Clip Brush 24",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_ba2901f1": {
+      "name": "Clip Brush 25",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_e73b151b": {
+      "name": "Clip Brush 26",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_de9a9f7f": {
+      "name": "Clip Brush 27",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_5542fafc": {
+      "name": "Clip Brush 28",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": -3,
+        "y": -1,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_92fc53b9": {
+      "name": "Clip Brush 29",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 87,
+        "y": -1,
+        "z": 47
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_579a4c6c": {
+      "name": "Clip Brush 30",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": -97,
+        "y": -1,
+        "z": 47
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_198a07db": {
+      "name": "Clip Brush 31",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_675c7b3d": {
+      "name": "Clip Brush 32",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_4562f864": {
+      "name": "Clip Brush 33",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_17e94ecb": {
+      "name": "Clip Brush 34",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": -1,
+        "y": 3,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_2fe59df0": {
+      "name": "Clip Brush 35",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": -1,
+        "y": -88.5,
+        "z": -1534.4384
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_8bd69eac": {
+      "name": "Clip Brush 36",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": -1,
+        "y": 87.5,
+        "z": 48
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_fc44b536": {
+      "name": "Clip Brush 37",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_c59ec9f8": {
+      "name": "Clip Brush 38",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_8946e39a": {
+      "name": "Clip Brush 39",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_1a4522cf": {
+      "name": "Clip Brush 40",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_f75e11a9": {
+      "name": "Clip Brush 41",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_e371dd04": {
+      "name": "Clip Brush 42",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_e3e7915f": {
+      "name": "Clip Brush 43",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": -3,
+        "y": -1,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_aadb9222": {
+      "name": "Clip Brush 44",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": -95,
+        "y": -1,
+        "z": 47
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_5b522340": {
+      "name": "Clip Brush 45",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 89,
+        "y": -1,
+        "z": 47
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_82804049": {
+      "name": "Clip Brush 46",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_f5fc6486": {
+      "name": "Clip Brush 47",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_83acef22": {
+      "name": "Clip Brush 48",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_8fc38483": {
+      "name": "Clip Brush 49",
+      "vertexCount": 34,
+      "faceCount": 8,
+      "position": {
+        "x": -0.001083374,
+        "y": -0.002456665,
+        "z": 7.9995117
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_14709d54": {
+      "name": "Clip Brush 50",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_0090c8e4": {
+      "name": "Clip Brush 51",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_bcbddc28": {
+      "name": "Clip Brush 52",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": -1,
+        "y": 3,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_3e9949b1": {
+      "name": "Clip Brush 53",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": -1,
+        "y": -80.5,
+        "z": 48
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_bed4f5e2": {
+      "name": "Clip Brush 54",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": -1,
+        "y": 95.5,
+        "z": 48
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_9ff4e378": {
+      "name": "Clip Brush 55",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_cfba8c6a": {
+      "name": "Clip Brush 56",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_2fd9a05e": {
+      "name": "Clip Brush 57",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_622f25f4": {
+      "name": "Clip Brush 58",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_ec4a5cb4": {
+      "name": "Clip Brush 59",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": -3,
+        "y": -1,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_8e236f45": {
+      "name": "Clip Brush 60",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 87,
+        "y": -1,
+        "z": 47
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_f28af8c6": {
+      "name": "Clip Brush 61",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": -97,
+        "y": -1,
+        "z": 47
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_1c0515f0": {
+      "name": "Clip Brush 62",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_acf0d8e9": {
+      "name": "Clip Brush 63",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_631cac8b": {
+      "name": "Clip Brush 64",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_30c93404": {
+      "name": "Clip Brush 65",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_8c6dde42": {
+      "name": "Clip Brush 66",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_302234a5": {
+      "name": "Clip Brush 67",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_2fb4d9e5": {
+      "name": "Clip Brush 68",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_92ef3578": {
+      "name": "Clip Brush 69",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": -1,
+        "y": 3,
+        "z": 8
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_d914e359": {
+      "name": "Clip Brush 70",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": -1,
+        "y": -80.5,
+        "z": 48
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_2754b829": {
+      "name": "Clip Brush 71",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": -1,
+        "y": 95.5,
+        "z": 48
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_dd69860e": {
+      "name": "Moving Platform 001",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1088,
+        "y": 962.4979,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_7da4e175": {
+      "name": "Moving Platform 002",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1088,
+        "y": -525.5021,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_264717a9": {
+      "name": "Moving Platform 003",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1984,
+        "y": -1117.5021,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_87da6105": {
+      "name": "Moving Platform 004",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2252,
+        "y": 22.497906,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_402144f0": {
+      "name": "Moving Platform 005",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 1664,
+        "y": 1248,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_f8579a0d": {
+      "name": "Moving Platform 006",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1664,
+        "y": 1250.4979,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_bc1676c0": {
+      "name": "Moving Platform 007",
+      "vertexCount": 140,
+      "faceCount": 32,
+      "position": {
+        "x": 1640,
+        "y": -304,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_d019346d": {
+      "name": "Moving Platform 008",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1409,
+        "y": -301.50208,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_18a95f91": {
+      "name": "Moving Platform 009",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1873,
+        "y": -301.50208,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_5dd40304": {
+      "name": "Moving Platform 010",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 1864,
+        "y": -156,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_297ba1f5": {
+      "name": "Moving Platform 011",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1865,
+        "y": -157.49998,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_5f29dd55": {
+      "name": "Moving Platform 012",
+      "vertexCount": 140,
+      "faceCount": 32,
+      "position": {
+        "x": 1776,
+        "y": 520,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_d1eead27": {
+      "name": "Moving Platform 013",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1773.5,
+        "y": 753,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_0e61da74": {
+      "name": "Moving Platform 014",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1773.5,
+        "y": 289,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_4407f39d": {
+      "name": "Moving Platform 015",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 1088,
+        "y": 960,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_7761262c": {
+      "name": "Moving Platform 016",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 1088,
+        "y": -528,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_fcd00ba5": {
+      "name": "Moving Platform 017",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 1184,
+        "y": -888,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_a0f597f7": {
+      "name": "Moving Platform 018",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1181.5,
+        "y": -903,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_a03ba11d": {
+      "name": "Moving Platform 019",
+      "vertexCount": 140,
+      "faceCount": 32,
+      "position": {
+        "x": 1432,
+        "y": -1120,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_77a56448": {
+      "name": "Moving Platform 020",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1665,
+        "y": -1117.5021,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_f5f3c818": {
+      "name": "Moving Platform 021",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1201,
+        "y": -1117.5021,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_54a22e14": {
+      "name": "Moving Platform 022",
+      "vertexCount": 140,
+      "faceCount": 32,
+      "position": {
+        "x": 1552,
+        "y": -712,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_648bb429": {
+      "name": "Moving Platform 023",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1549.5,
+        "y": -479,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_b5ecd675": {
+      "name": "Moving Platform 024",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1549.5,
+        "y": -943,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_dce9f8a4": {
+      "name": "Moving Platform 025",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 1392,
+        "y": -528,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_a1b55c72": {
+      "name": "Moving Platform 026",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1389.5,
+        "y": -535,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_b39a9dc9": {
+      "name": "Moving Platform 027",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 1712,
+        "y": -528,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_08a752cc": {
+      "name": "Moving Platform 028",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1709.5,
+        "y": -535,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_3be65d45": {
+      "name": "Moving Platform 029",
+      "vertexCount": 381,
+      "faceCount": 80,
+      "position": {
+        "x": 2000,
+        "y": -528,
+        "z": 684
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_f599ffeb": {
+      "name": "Moving Platform 030",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1881,
+        "y": -529.5021,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_02fe4d55": {
+      "name": "Moving Platform 031",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2121,
+        "y": -530.5021,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_5180d094": {
+      "name": "Moving Platform 032",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 1864,
+        "y": 0,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_4b8445ba": {
+      "name": "Moving Platform 033",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1865,
+        "y": 2.500023,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_1fd3ccd6": {
+      "name": "Moving Platform 034",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 2288,
+        "y": -296,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_20c8ea50": {
+      "name": "Moving Platform 035",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2285.5,
+        "y": -294.99994,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_0e638b9d": {
+      "name": "Moving Platform 036",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2285.5,
+        "y": -959,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_489b1285": {
+      "name": "Moving Platform 037",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2285.5,
+        "y": -495,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_cac249fc": {
+      "name": "Moving Platform 038",
+      "vertexCount": 140,
+      "faceCount": 32,
+      "position": {
+        "x": 2288,
+        "y": -728,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_a3ddf511": {
+      "name": "Moving Platform 039",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 2008,
+        "y": -784,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_6b38c136": {
+      "name": "Moving Platform 040",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2000,
+        "y": -781.5021,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_640e4429": {
+      "name": "Moving Platform 041",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 1984,
+        "y": -1120,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_02daac09": {
+      "name": "Moving Platform 042",
+      "vertexCount": 140,
+      "faceCount": 32,
+      "position": {
+        "x": 2208,
+        "y": 552,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_b19f2a6e": {
+      "name": "Moving Platform 043",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2205.5,
+        "y": 785,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_c1dccd42": {
+      "name": "Moving Platform 044",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2205.5,
+        "y": 321,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_78de3d6b": {
+      "name": "Moving Platform 045",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 2016,
+        "y": 496,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_9ddc3c2b": {
+      "name": "Moving Platform 046",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2025,
+        "y": 498.50003,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_823c17c8": {
+      "name": "Moving Platform 047",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 2208,
+        "y": 960,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_175bf4e9": {
+      "name": "Moving Platform 048",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2208,
+        "y": 962.4979,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_f8dd733f": {
+      "name": "Moving Platform 049",
+      "vertexCount": 140,
+      "faceCount": 32,
+      "position": {
+        "x": 1800,
+        "y": 960,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_90d8d1de": {
+      "name": "Moving Platform 050",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2033,
+        "y": 962.4979,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_3b79caf1": {
+      "name": "Moving Platform 051",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1569,
+        "y": 962.4979,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_b5f88d90": {
+      "name": "Moving Platform 052",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 1392,
+        "y": 960,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_1d5114d5": {
+      "name": "Moving Platform 053",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1392,
+        "y": 962.4979,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_70699cf0": {
+      "name": "Moving Platform 054",
+      "vertexCount": 140,
+      "faceCount": 32,
+      "position": {
+        "x": 1112,
+        "y": 1248,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_7cde436f": {
+      "name": "Moving Platform 055",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 881,
+        "y": 1250.4979,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_1087bb96": {
+      "name": "Moving Platform 056",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1345,
+        "y": 1250.4979,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_1ad46a41": {
+      "name": "Moving Platform 057",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1090.5,
+        "y": 665,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_44732db7": {
+      "name": "Moving Platform 058",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1089.5,
+        "y": 425,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_70643c1e": {
+      "name": "Moving Platform 059",
+      "vertexCount": 385,
+      "faceCount": 82,
+      "position": {
+        "x": 1088,
+        "y": 544,
+        "z": 684
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_31bce73f": {
+      "name": "Moving Platform 060",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 744,
+        "y": 960,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_541302d5": {
+      "name": "Moving Platform 061",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 745.00006,
+        "y": 962.5,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_55b76ed7": {
+      "name": "Moving Platform 062",
+      "vertexCount": 140,
+      "faceCount": 32,
+      "position": {
+        "x": 544,
+        "y": 760,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_68e67ad3": {
+      "name": "Moving Platform 063",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 541.5,
+        "y": 993,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_bbf17940": {
+      "name": "Moving Platform 064",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 541.5,
+        "y": 529,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_00a529ef": {
+      "name": "Moving Platform 065",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 544,
+        "y": 160,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_e3123ea6": {
+      "name": "Moving Platform 066",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 541.4999,
+        "y": 153.00003,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_dc477a2a": {
+      "name": "Moving Platform 067",
+      "vertexCount": 390,
+      "faceCount": 81,
+      "position": {
+        "x": 1536,
+        "y": 0,
+        "z": 684
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_0203ec61": {
+      "name": "Moving Platform 068",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1417,
+        "y": -1.5020943,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_cad96918": {
+      "name": "Moving Platform 069",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1657,
+        "y": -2.5020943,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_82267a6f": {
+      "name": "Moving Platform 070",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 1248,
+        "y": 0,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_def5388b": {
+      "name": "Moving Platform 071",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1248,
+        "y": 2.4979057,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_a9a681d6": {
+      "name": "Moving Platform 072",
+      "vertexCount": 140,
+      "faceCount": 32,
+      "position": {
+        "x": 1088,
+        "y": 8,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_b1084e7b": {
+      "name": "Moving Platform 073",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1085.5,
+        "y": 241,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_933f0ce7": {
+      "name": "Moving Platform 074",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1085.5,
+        "y": -223,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_001e7556": {
+      "name": "Moving Platform 075",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 928,
+        "y": -32,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_6bbdecd3": {
+      "name": "Moving Platform 076",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 928,
+        "y": -29.502094,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_399b708d": {
+      "name": "Moving Platform 077",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 736,
+        "y": -32,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_dda89584": {
+      "name": "Moving Platform 078",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 729.00006,
+        "y": -29.499977,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_4450493d": {
+      "name": "Moving Platform 079",
+      "vertexCount": 140,
+      "faceCount": 32,
+      "position": {
+        "x": 544,
+        "y": -280,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_e2598e72": {
+      "name": "Moving Platform 080",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 541.5,
+        "y": -47,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_54833473": {
+      "name": "Moving Platform 081",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 541.5,
+        "y": -511,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_e899437a": {
+      "name": "Moving Platform 082",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 744,
+        "y": -528,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_49f5d545": {
+      "name": "Moving Platform 083",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 745.00006,
+        "y": -525.5,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_3618da34": {
+      "name": "Moving Platform 084",
+      "vertexCount": 436,
+      "faceCount": 92,
+      "position": {
+        "x": 544,
+        "y": -816,
+        "z": 684
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_93c1a093": {
+      "name": "Moving Platform 085",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 545.5,
+        "y": -935,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_9aade0d1": {
+      "name": "Moving Platform 086",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 546.5,
+        "y": -695,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_2eb25c8c": {
+      "name": "Moving Platform 087",
+      "vertexCount": 140,
+      "faceCount": 32,
+      "position": {
+        "x": 776,
+        "y": -1104,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_1102ad94": {
+      "name": "Moving Platform 088",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1009,
+        "y": -1101.5021,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_74fc1fc6": {
+      "name": "Moving Platform 089",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 545,
+        "y": -1101.5021,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_f6d449b1": {
+      "name": "Moving Platform 090",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 1584,
+        "y": 496,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_f4cd5178": {
+      "name": "Moving Platform 091",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1584,
+        "y": 498.4979,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_2dba619d": {
+      "name": "Moving Platform 092",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 544,
+        "y": 352,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_515b6b25": {
+      "name": "Moving Platform 093",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 537.00006,
+        "y": 354.50003,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_094f372a": {
+      "name": "Moving Platform 094",
+      "vertexCount": 110,
+      "faceCount": 25,
+      "position": {
+        "x": 1402.5879,
+        "y": 657.1666,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_44a39187": {
+      "name": "Moving Platform 095",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 1408.6753,
+        "y": 652.8445,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_1ec4ecff": {
+      "name": "Moving Platform 096",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 2252,
+        "y": 20,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_7d2ecacf": {
+      "name": "Moving Platform 097",
+      "vertexCount": 140,
+      "faceCount": 32,
+      "position": {
+        "x": 2536,
+        "y": -1140,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_ebb97571": {
+      "name": "Moving Platform 098",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2769,
+        "y": -1137.5021,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_6b83a0e4": {
+      "name": "Moving Platform 099",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2305,
+        "y": -1137.5021,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_bbcb6cb1": {
+      "name": "Moving Platform 100",
+      "vertexCount": 374,
+      "faceCount": 78,
+      "position": {
+        "x": 2700,
+        "y": 34,
+        "z": 684
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_fb49596c": {
+      "name": "Moving Platform 101",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2821,
+        "y": 31.497906,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_d9200520": {
+      "name": "Moving Platform 102",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2581,
+        "y": 32.497906,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_605df63f": {
+      "name": "Moving Platform 103",
+      "vertexCount": 140,
+      "faceCount": 32,
+      "position": {
+        "x": 2986,
+        "y": 34,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_71560d1f": {
+      "name": "Moving Platform 104",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2983.5,
+        "y": 267,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_d7a87aea": {
+      "name": "Moving Platform 105",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2983.5,
+        "y": -197,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_b9c31388": {
+      "name": "Moving Platform 106",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 2982,
+        "y": -512,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_2c7bea33": {
+      "name": "Moving Platform 107",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2982,
+        "y": -509.50208,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_b9ad64d7": {
+      "name": "Moving Platform 108",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 2578,
+        "y": -538,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_36b4773c": {
+      "name": "Moving Platform 109",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2579,
+        "y": -539.5,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_fca94afa": {
+      "name": "Moving Platform 110",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 2806,
+        "y": -886,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_4d00d853": {
+      "name": "Moving Platform 111",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2803.5,
+        "y": -889,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_4d58c25b": {
+      "name": "Moving Platform 112",
+      "vertexCount": 395,
+      "faceCount": 83,
+      "position": {
+        "x": 2984,
+        "y": 582,
+        "z": 684
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_424b5039": {
+      "name": "Moving Platform 113",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2985.5,
+        "y": 463,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_8795c032": {
+      "name": "Moving Platform 114",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2986.5,
+        "y": 703,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_0c9ac38e": {
+      "name": "Moving Platform 115",
+      "vertexCount": 140,
+      "faceCount": 32,
+      "position": {
+        "x": 2778,
+        "y": 890,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_4ea50d6d": {
+      "name": "Moving Platform 116",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2547,
+        "y": 892.4979,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_c1981fb5": {
+      "name": "Moving Platform 117",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 3011,
+        "y": 892.4979,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_1047219f": {
+      "name": "Moving Platform 118",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 2378,
+        "y": 1070,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_89f69a14": {
+      "name": "Moving Platform 119",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2378,
+        "y": 1072.4979,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_1e25e2aa": {
+      "name": "Moving Platform 120",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 2408,
+        "y": 540,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_9886a1c3": {
+      "name": "Moving Platform 121",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2417,
+        "y": 542.5,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_09681c19": {
+      "name": "Moving Platform 122",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 2642,
+        "y": 390,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_87a80940": {
+      "name": "Moving Platform 123",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2651,
+        "y": 392.50003,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_875208a1": {
+      "name": "Moving Platform 124",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 2756,
+        "y": 238,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_ef7b5a60": {
+      "name": "Moving Platform 125",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2765,
+        "y": 240.50002,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_b84fce75": {
+      "name": "Moving Platform 126",
+      "vertexCount": 96,
+      "faceCount": 22,
+      "position": {
+        "x": 2996,
+        "y": -1134,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_def9374d": {
+      "name": "Moving Platform 127",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 2997,
+        "y": -1135.5,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_f175856b": {
+      "name": "Moving Platform 128",
+      "vertexCount": 140,
+      "faceCount": 32,
+      "position": {
+        "x": 3220,
+        "y": -1074,
+        "z": 609
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_89fcc1cb": {
+      "name": "Moving Platform 129",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 3217.5,
+        "y": -1305,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_523f50fd": {
+      "name": "Moving Platform 130",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 3217.5,
+        "y": -841,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_b767bb65": {
+      "name": "Moving Platform 131",
+      "vertexCount": 382,
+      "faceCount": 79,
+      "position": {
+        "x": 3278,
+        "y": 36,
+        "z": 684
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_0006f6c9": {
+      "name": "Moving Platform 132",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 3159,
+        "y": 34.497906,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_8bdf3d71": {
+      "name": "Moving Platform 133",
+      "vertexCount": 30,
+      "faceCount": 7,
+      "position": {
+        "x": 3399,
+        "y": 33.497906,
+        "z": 348
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_e83c81b3": {
+      "name": "Kill Volume 01",
+      "vertexCount": 24,
+      "faceCount": 6,
+      "position": {
+        "x": 1904.6606,
+        "y": -1412.9202,
+        "z": 52.5
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_95735711": {
+      "name": "Kill Volume 02",
+      "vertexCount": 92,
+      "faceCount": 22,
+      "position": {
+        "x": -832,
+        "y": -954.0051,
+        "z": 98
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    }
+  }
+}

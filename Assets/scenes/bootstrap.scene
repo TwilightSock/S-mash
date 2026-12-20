@@ -34,6 +34,10 @@
             {
               "Id": "0d8ceeb8-6600-4223-b414-a3d7d46a9ff7",
               "Path": "scenes/nsmash_ultimate.scene"
+            },
+            {
+              "Id": "046ace6c-88aa-4df9-ab8a-ef8123ed1234",
+              "Path": "scenes/untitled.scene"
             }
           ],
           "BreakSeconds": 10,
