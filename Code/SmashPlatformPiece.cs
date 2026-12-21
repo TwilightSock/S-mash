@@ -66,6 +66,131 @@ public sealed class SmashPlatformPiece : Component
 		InitialLocalBounds = found ? box : BBox.FromPositionAndSize( platformTx.PointToLocal( WorldPosition ), 16f );
 	}
 
+	/// <summary>
+	/// Генерирует плотное облако точек по реальной поверхности меша/коллайдера,
+	/// используя трассировку/проекцию на коллайдеры и вершины PolygonMesh.
+	/// </summary>
+	internal List<Vector3> GetDenseSurfacePoints()
+	{
+		var points = new List<Vector3>();
+
+		// 1. Вершины PolygonMesh + все отрезки между вершинами одной грани/меша
+		foreach ( var meshComp in Components.GetAll<MeshComponent>( FindMode.EverythingInSelfAndDescendants ) )
+		{
+			if ( meshComp.Components.GetInAncestorsOrSelf<SmashPlatformPiece>() != this )
+				continue;
+
+			var poly = meshComp.Mesh;
+			if ( poly is not null )
+			{
+				var tx = meshComp.WorldTransform;
+				var worldVerts = poly.GetVertexPositions()
+					.Select( v => tx.PointToWorld( v ) )
+					.ToList();
+
+				points.AddRange( worldVerts );
+
+				for ( int i = 0; i < worldVerts.Count; i++ )
+				{
+					for ( int j = i + 1; j < worldVerts.Count; j++ )
+					{
+						AddEdgeSamples( points, worldVerts[i], worldVerts[j] );
+					}
+				}
+			}
+		}
+
+		// 2. Плотная 3D-сетка по реальной поверхности коллайдеров через FindClosestPoint
+		var bounds = GetWorldPieceBounds();
+		var colliders = Components.GetAll<Collider>( FindMode.EverythingInSelfAndDescendants )
+			.Where( c => c.Components.GetInAncestorsOrSelf<SmashPlatformPiece>() == this )
+			.ToList();
+
+		if ( colliders.Count > 0 )
+		{
+			int steps = 10;
+			for ( int ix = 0; ix <= steps; ix++ )
+			for ( int iy = 0; iy <= steps; iy++ )
+			for ( int iz = 0; iz <= steps; iz++ )
+			{
+				var pt = new Vector3(
+					MathX.Lerp( bounds.Mins.x, bounds.Maxs.x, ix / (float)steps ),
+					MathX.Lerp( bounds.Mins.y, bounds.Maxs.y, iy / (float)steps ),
+					MathX.Lerp( bounds.Mins.z, bounds.Maxs.z, iz / (float)steps )
+				);
+
+				foreach ( var col in colliders )
+				{
+					var closest = col.FindClosestPoint( pt );
+					if ( closest.DistanceSquared( pt ) <= 16f )
+					{
+						points.Add( closest );
+						break;
+					}
+				}
+			}
+		}
+
+		if ( points.Count == 0 )
+		{
+			points.Add( bounds.Center );
+		}
+
+		return points;
+	}
+
+	private static void AddEdgeSamples( List<Vector3> list, Vector3 a, Vector3 b )
+	{
+		float len = a.Distance( b );
+		int subdivisions = Math.Clamp( (int)(len / 12f), 2, 16 );
+		for ( int s = 1; s < subdivisions; s++ )
+		{
+			list.Add( Vector3.Lerp( a, b, s / (float)subdivisions ) );
+		}
+	}
+
+	internal BBox GetWorldPieceBounds()
+	{
+		var box = BBox.FromPositionAndSize( WorldPosition, 1f );
+		bool found = false;
+
+		foreach ( var col in Components.GetAll<Collider>( FindMode.EverythingInSelfAndDescendants ) )
+		{
+			if ( col.Components.GetInAncestorsOrSelf<SmashPlatformPiece>() != this )
+				continue;
+
+			var b = col.GetWorldBounds();
+			box = found ? box.AddBBox( b ) : b;
+			found = true;
+		}
+
+		if ( found ) return box;
+
+		foreach ( var ren in Components.GetAll<ModelRenderer>( FindMode.EverythingInSelfAndDescendants ) )
+		{
+			if ( ren.Components.GetInAncestorsOrSelf<SmashPlatformPiece>() != this )
+				continue;
+
+			var b = ren.Bounds;
+			box = found ? box.AddBBox( b ) : b;
+			found = true;
+		}
+
+		if ( found ) return box;
+
+		foreach ( var mesh in Components.GetAll<MeshComponent>( FindMode.EverythingInSelfAndDescendants ) )
+		{
+			if ( mesh.Components.GetInAncestorsOrSelf<SmashPlatformPiece>() != this )
+				continue;
+
+			var b = mesh.Model is not null ? mesh.Model.Bounds.Transform( mesh.WorldTransform ) : mesh.GameObject.GetBounds();
+			box = found ? box.AddBBox( b ) : b;
+			found = true;
+		}
+
+		return found ? box : BBox.FromPositionAndSize( WorldPosition, 32f );
+	}
+
 	private static BBox TransformWorldBBoxToPlatformLocal( BBox worldBox, Transform platformTx )
 	{
 		var mins = new Vector3( float.MaxValue, float.MaxValue, float.MaxValue );

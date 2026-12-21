@@ -16,11 +16,11 @@ public sealed class SmashPlatform : Component
 	[Property, Range( 0f, 1f ), Title( "Chain Break Chance (0..1)" )]
 	public float ChainBreakChance { get; set; } = 0.45f;
 
-	[Property, Title( "Neighbor Search Padding" )]
-	public float NeighborPadding { get; set; } = 8f;
+	[Property, Title( "Contact Tolerance (units)" )]
+	public float NeighborPadding { get; set; } = 4f;
 
-	[Property, Title( "Minimum Shared Edge Contact" )]
-	public float MinSharedEdgeLength { get; set; } = 4f;
+	[Property, Title( "Minimum Shared Edge Span" )]
+	public float MinSharedEdgeLength { get; set; } = 6f;
 
 	[Property, Title( "Split Cooldown (sec)" )]
 	public float SplitCooldown { get; set; } = 0.15f;
@@ -62,23 +62,58 @@ public sealed class SmashPlatform : Component
 	private void BuildFaceAdjacencyGraph()
 	{
 		faceAdjacency.Clear();
+		var sampleCache = new Dictionary<SmashPlatformPiece, List<Vector3>>();
+
 		foreach ( var p in allPieces )
 		{
 			if ( p.IsValid() )
+			{
 				faceAdjacency[p] = new HashSet<SmashPlatformPiece>();
+				sampleCache[p] = p.GetDenseSurfacePoints();
+			}
 		}
+
+		float maxGapSq = MathF.Pow( Math.Max( 1.5f, NeighborPadding ), 2f );
+		float minSpanSq = MathF.Pow( Math.Max( 3f, MinSharedEdgeLength ), 2f );
 
 		for ( int i = 0; i < allPieces.Count; i++ )
 		{
 			var a = allPieces[i];
 			if ( !a.IsValid() ) continue;
 
+			var ptsA = sampleCache[a];
+			var colsA = a.Components.GetAll<Collider>( FindMode.EverythingInSelfAndDescendants )
+				.Where( c => c.Components.GetInAncestorsOrSelf<SmashPlatformPiece>() == a )
+				.ToList();
+
 			for ( int j = i + 1; j < allPieces.Count; j++ )
 			{
 				var b = allPieces[j];
 				if ( !b.IsValid() ) continue;
 
-				if ( AreInitialFaceNeighbors( a.InitialLocalBounds, b.InitialLocalBounds ) )
+				if ( !a.InitialLocalBounds.Grow( NeighborPadding + 2f ).Overlaps( b.InitialLocalBounds ) )
+					continue;
+
+				var ptsB = sampleCache[b];
+				var colsB = b.Components.GetAll<Collider>( FindMode.EverythingInSelfAndDescendants )
+					.Where( c => c.Components.GetInAncestorsOrSelf<SmashPlatformPiece>() == b )
+					.ToList();
+
+				var contactPoints = new List<Vector3>();
+
+				foreach ( var pt in ptsA )
+				{
+					if ( IsPointTouchingPiece( pt, colsB, ptsB, maxGapSq ) )
+						contactPoints.Add( pt );
+				}
+
+				foreach ( var pt in ptsB )
+				{
+					if ( IsPointTouchingPiece( pt, colsA, ptsA, maxGapSq ) )
+						contactPoints.Add( pt );
+				}
+
+				if ( HasRealFaceContact( contactPoints, minSpanSq ) )
 				{
 					faceAdjacency[a].Add( b );
 					faceAdjacency[b].Add( a );
@@ -87,34 +122,65 @@ public sealed class SmashPlatform : Component
 		}
 	}
 
-	private bool AreInitialFaceNeighbors( BBox localA, BBox localB )
+	private static bool IsPointTouchingPiece( Vector3 pt, List<Collider> targetCols, List<Vector3> targetPts, float maxGapSq )
 	{
-		var pad = Math.Max( 1f, NeighborPadding );
-		var minContact = Math.Max( 1f, MinSharedEdgeLength );
-
-		if ( !localA.Grow( pad ).Overlaps( localB ) )
+		if ( targetCols.Count > 0 )
+		{
+			foreach ( var col in targetCols )
+			{
+				if ( col.FindClosestPoint( pt ).DistanceSquared( pt ) <= maxGapSq )
+					return true;
+			}
 			return false;
+		}
 
-		float overlapX = MathF.Min( localA.Maxs.x, localB.Maxs.x ) - MathF.Max( localA.Mins.x, localB.Mins.x );
-		float overlapY = MathF.Min( localA.Maxs.y, localB.Maxs.y ) - MathF.Max( localA.Mins.y, localB.Mins.y );
-		float overlapZ = MathF.Min( localA.Maxs.z, localB.Maxs.z ) - MathF.Max( localA.Mins.z, localB.Mins.z );
+		foreach ( var t in targetPts )
+		{
+			if ( t.DistanceSquared( pt ) <= maxGapSq )
+				return true;
+		}
+		return false;
+	}
 
-		// Динамически адаптируем порог перекрытия к реальным размерам кусков,
-		// чтобы тонкие платформы (высота меньше 12 юнитов) не считались несвязанными!
-		float minSizeX = MathF.Min( localA.Size.x, localB.Size.x );
-		float minSizeY = MathF.Min( localA.Size.y, localB.Size.y );
-		float minSizeZ = MathF.Min( localA.Size.z, localB.Size.z );
+	private static bool HasRealFaceContact( List<Vector3> pts, float minSpanSq )
+	{
+		if ( pts.Count < 3 ) return false;
 
-		float reqX = MathF.Min( minContact, MathF.Max( 0.5f, minSizeX * 0.4f ) );
-		float reqY = MathF.Min( minContact, MathF.Max( 0.5f, minSizeY * 0.4f ) );
-		float reqZ = MathF.Min( minContact, MathF.Max( 0.5f, minSizeZ * 0.4f ) );
+		Vector3 p1 = pts[0];
+		Vector3 p2 = pts[0];
+		float bestDistSq = 0f;
 
-		int significantAxes = 0;
-		if ( overlapX >= reqX ) significantAxes++;
-		if ( overlapY >= reqY ) significantAxes++;
-		if ( overlapZ >= reqZ ) significantAxes++;
+		for ( int i = 0; i < pts.Count; i++ )
+		{
+			for ( int j = i + 1; j < pts.Count; j++ )
+			{
+				float dSq = pts[i].DistanceSquared( pts[j] );
+				if ( dSq > bestDistSq )
+				{
+					bestDistSq = dSq;
+					p1 = pts[i];
+					p2 = pts[j];
+				}
+			}
+		}
 
-		return significantAxes >= 2;
+		if ( bestDistSq < minSpanSq ) return false;
+
+		var lineDir = (p2 - p1).Normal;
+
+		float maxPerpSq = 0f;
+		foreach ( var pt in pts )
+		{
+			var v = pt - p1;
+			var proj = lineDir * Vector3.Dot( v, lineDir );
+			float perpSq = (v - proj).LengthSquared;
+			if ( perpSq > maxPerpSq )
+			{
+				maxPerpSq = perpSq;
+			}
+		}
+
+		return maxPerpSq >= minSpanSq;
 	}
 
 	private bool AreFaceNeighbors( SmashPlatformPiece a, SmashPlatformPiece b )
@@ -203,7 +269,7 @@ public sealed class SmashPlatform : Component
 		{
 			if ( !piece.IsValid() ) continue;
 
-			var bounds = GetRawPieceBounds( piece );
+			var bounds = piece.GetWorldPieceBounds();
 			var closestPoint = bounds.ClosestPoint( point );
 			float distSq = closestPoint.DistanceSquared( point );
 
@@ -378,48 +444,6 @@ public sealed class SmashPlatform : Component
 		}
 
 		return clusters;
-	}
-
-	private BBox GetRawPieceBounds( SmashPlatformPiece piece )
-	{
-		var box = BBox.FromPositionAndSize( piece.WorldPosition, 1f );
-		bool found = false;
-
-		foreach ( var col in piece.Components.GetAll<Collider>( FindMode.EverythingInSelfAndDescendants ) )
-		{
-			if ( col.Components.GetInAncestorsOrSelf<SmashPlatformPiece>() != piece )
-				continue;
-
-			var b = col.GetWorldBounds();
-			box = found ? box.AddBBox( b ) : b;
-			found = true;
-		}
-
-		if ( found ) return box;
-
-		foreach ( var ren in piece.Components.GetAll<ModelRenderer>( FindMode.EverythingInSelfAndDescendants ) )
-		{
-			if ( ren.Components.GetInAncestorsOrSelf<SmashPlatformPiece>() != piece )
-				continue;
-
-			var b = ren.Bounds;
-			box = found ? box.AddBBox( b ) : b;
-			found = true;
-		}
-
-		if ( found ) return box;
-
-		foreach ( var mesh in piece.Components.GetAll<MeshComponent>( FindMode.EverythingInSelfAndDescendants ) )
-		{
-			if ( mesh.Components.GetInAncestorsOrSelf<SmashPlatformPiece>() != piece )
-				continue;
-
-			var b = mesh.Model is not null ? mesh.Model.Bounds.Transform( mesh.WorldTransform ) : mesh.GameObject.GetBounds();
-			box = found ? box.AddBBox( b ) : b;
-			found = true;
-		}
-
-		return found ? box : BBox.FromPositionAndSize( piece.WorldPosition, 32f );
 	}
 
 	internal void Push( Vector3 impulse ) => OnHit( impulse, null, true );
