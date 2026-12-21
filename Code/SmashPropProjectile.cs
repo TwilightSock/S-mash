@@ -65,7 +65,12 @@ public sealed class SmashPropProjectile : Component, Component.ICollisionListene
 		var match = Scene.GetAllComponents<SmashMatch>().FirstOrDefault();
 		if ( match?.IsLive != true ) return;
 
-		var target = collision.Other.GameObject;
+		// В s&box при составном Rigidbody collision.Other.GameObject указывает на родителя (владельца Rigidbody),
+		// а конкретный дочерний коллайдер, в который попал удар, лежит в collision.Other.Collider!
+		var target = collision.Other.Collider.IsValid()
+			? collision.Other.Collider.GameObject
+			: collision.Other.GameObject;
+
 		if ( arenaShot && (target.Tags.Has( "world" ) || target.Tags.Has( "smash_prop_guide" ) || target.Tags.Has( "smash_prop_wall" )) ) rolling = true;
 		var player = match.FindPlayer( target );
 		var impactSpeed = MathF.Max( incomingVelocity.Length, MathF.Abs( collision.Contact.NormalSpeed ) );
@@ -76,9 +81,13 @@ public sealed class SmashPropProjectile : Component, Component.ICollisionListene
 			if ( player.Team == SmashTeam.Ant ) player.Knockdown( incomingVelocity.Normal * MathF.Min( 800, impactSpeed * 0.2f ) + Vector3.Up * 80 );
 		}
 
-		var platform = target.Components.GetInAncestorsOrSelf<SmashPlatform>();
+		var piece = target.Components.GetInAncestorsOrSelf<SmashPlatformPiece>();
+		var platform = piece.IsValid() && piece.ParentPlatform.IsValid()
+			? piece.ParentPlatform
+			: target.Components.GetInAncestorsOrSelf<SmashPlatform>();
+
 		if ( !platform.IsValid() || impactSpeed < platform.MinimumPropImpactSpeed ) return;
 		var body = Components.Get<Rigidbody>();
-		if ( body.IsValid() ) platform.OnHit( incomingVelocity * body.Mass, target, true );
+		if ( body.IsValid() ) platform.OnHit( incomingVelocity * body.Mass, target, true, collision.Contact.Point );
 	}
 }

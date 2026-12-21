@@ -145,11 +145,15 @@ public sealed class SmashProjectile : Component, Component.ICollisionListener
 			var falloff = Math.Clamp( 1f - (dist / ExplosionRadius), 0.1f, 1f );
 			var impulse = (dir + Vector3.Up * 0.35f).Normal * (ExplosionForce * 600f * falloff);
 
-			var platform = hitObj.Components.GetInAncestorsOrSelf<SmashPlatform>();
+			var piece = hitObj.Components.GetInAncestorsOrSelf<SmashPlatformPiece>();
+			var platform = piece.IsValid() && piece.ParentPlatform.IsValid()
+				? piece.ParentPlatform
+				: hitObj.Components.GetInAncestorsOrSelf<SmashPlatform>();
+
 			if ( platform.IsValid() )
 			{
 				bool firstTime = pushedPlatforms.Add( platform );
-				platform.OnHit( impulse, hitObj, firstTime );
+				platform.OnHit( impulse, hitObj, firstTime, pos );
 			}
 			else if ( pushedBodies.Add( body ) )
 			{
