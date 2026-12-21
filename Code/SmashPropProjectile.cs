@@ -79,6 +79,6 @@ public sealed class SmashPropProjectile : Component, Component.ICollisionListene
 		var platform = target.Components.GetInAncestorsOrSelf<SmashPlatform>();
 		if ( !platform.IsValid() || impactSpeed < platform.MinimumPropImpactSpeed ) return;
 		var body = Components.Get<Rigidbody>();
-		if ( body.IsValid() ) platform.Push( incomingVelocity * body.Mass );
+		if ( body.IsValid() ) platform.OnHit( incomingVelocity * body.Mass, target, true );
 	}
 }

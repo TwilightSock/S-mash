@@ -22,6 +22,7 @@ public sealed class SmashProjectile : Component, Component.ICollisionListener
 	private TimeSince timeSinceCreated;
 	private bool exploded;
 	private bool fxStarted;
+
 	internal void Launch()
 	{
 		lifetime = LifetimeSeconds;
@@ -72,7 +73,6 @@ public sealed class SmashProjectile : Component, Component.ICollisionListener
 			return;
 		}
 
-		// Лазерное наведение на прицел владельца (как в RpgWeapon / RpgProjectile)
 		if ( Owner.IsValid() && Owner.Controller.IsValid() && Owner.HasLauncher )
 		{
 			var eye = Owner.Controller.EyePosition;
@@ -103,7 +103,6 @@ public sealed class SmashProjectile : Component, Component.ICollisionListener
 		var match = Scene.GetAllComponents<SmashMatch>().FirstOrDefault();
 		var pos = WorldPosition;
 
-		// 1. Взрывной урон по игрокам (падение урона с расстоянием + проверка стен)
 		foreach ( var targetPlayer in Scene.GetAllComponents<SmashPlayer>().ToArray() )
 		{
 			if ( targetPlayer.Team == SmashTeam.Spectator ) continue;
@@ -133,25 +132,32 @@ public sealed class SmashProjectile : Component, Component.ICollisionListener
 			}
 		}
 
-		// 2. Взрывная волна по физическим объектам и платформам
-		foreach ( var body in Scene.FindInPhysics( new Sphere( pos, ExplosionRadius ) )
-			.Select( go => go.Components.GetInAncestorsOrSelf<Rigidbody>() )
-			.Where( rb => rb.IsValid() && !rb.Tags.Has( "smash_projectile" ) )
-			.Distinct() )
+		var pushedPlatforms = new HashSet<SmashPlatform>();
+		var pushedBodies = new HashSet<Rigidbody>();
+
+		foreach ( var hitObj in Scene.FindInPhysics( new Sphere( pos, ExplosionRadius ) ) )
 		{
-			if ( body.Tags.Has( "player" ) ) continue;
-			var dir = (body.WorldPosition - pos).Normal;
-			var dist = body.WorldPosition.Distance( pos );
+			var body = hitObj.Components.GetInAncestorsOrSelf<Rigidbody>();
+			if ( !body.IsValid() || body.Tags.Has( "smash_projectile" ) || body.Tags.Has( "player" ) ) continue;
+
+			var dir = (hitObj.WorldPosition - pos).Normal;
+			var dist = hitObj.WorldPosition.Distance( pos );
 			var falloff = Math.Clamp( 1f - (dist / ExplosionRadius), 0.1f, 1f );
 			var impulse = (dir + Vector3.Up * 0.35f).Normal * (ExplosionForce * 600f * falloff);
-			var platform = body.Components.Get<SmashPlatform>();
-			if ( platform.IsValid() ) platform.Push( impulse );
-			else body.ApplyImpulse( impulse );
+
+			var platform = hitObj.Components.GetInAncestorsOrSelf<SmashPlatform>();
+			if ( platform.IsValid() )
+			{
+				bool firstTime = pushedPlatforms.Add( platform );
+				platform.OnHit( impulse, hitObj, firstTime );
+			}
+			else if ( pushedBodies.Add( body ) )
+			{
+				body.ApplyImpulse( impulse );
+			}
 		}
 
-		// 3. Сетевой визуальный эффект взрыва и звук (видно всем игрокам)
 		match?.PlayExplosionEffects( pos );
 		GameObject.Destroy();
 	}
-
 }
