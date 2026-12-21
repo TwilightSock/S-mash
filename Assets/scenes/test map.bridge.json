@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-21T11:03:13.3668992Z",
+  "savedAt": "2026-12-21T11:51:03.4108010Z",
   "objects": {
     "b_2bef4236": {
       "name": "Kill Trigger",
@@ -814,7 +814,7 @@
     },
     "b_213b58c0": {
       "name": "da_p18",
-      "vertexCount": 12,
+      "vertexCount": 8,
       "faceCount": 9,
       "position": {
         "x": 137.38861,
@@ -910,6 +910,51 @@
         "x": 137.38861,
         "y": 1088.0508,
         "z": 1055.1134
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_65e5fc58": {
+      "name": "Cylinder.002",
+      "vertexCount": 64,
+      "faceCount": 92,
+      "position": {
+        "x": 170.61551,
+        "y": 869.99414,
+        "z": 1016.9865
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_d1d887b4": {
+      "name": "Cylinder.001",
+      "vertexCount": 64,
+      "faceCount": 58,
+      "position": {
+        "x": 170.61554,
+        "y": 869.99414,
+        "z": 1016.9865
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_dcf98d16": {
+      "name": "Cylinder",
+      "vertexCount": 64,
+      "faceCount": 62,
+      "position": {
+        "x": 170.61551,
+        "y": 869.99414,
+        "z": 1016.9865
       },
       "rotation": {
         "pitch": -0,
