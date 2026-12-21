@@ -31,6 +31,18 @@ public sealed class SmashPlatform : Component
 	[Property, Title( "Split Cooldown (sec)" )]
 	public float SplitCooldown { get; set; } = 0.15f;
 
+	[Property, Group( "Baked Connections" ), Title( "Use Only Manual / Baked Links" )]
+	public bool UseBakedLinksOnly { get; set; } = false;
+
+	[Property, Group( "Baked Connections" ), Title( "Filter 1: Source Piece Name" )]
+	public string SearchPieceName { get; set; } = "";
+
+	[Property, Group( "Baked Connections" ), Title( "Filter 2: Target Piece Names List" )]
+	public List<string> SearchTargetNames { get; set; } = new();
+
+	[Property, Group( "Baked Connections" ), Title( "Search Results (Matching Links)" )]
+	public List<PieceLink> FilteredLinks { get; set; } = new();
+
 	[Property, Group( "Baked Connections" ), Title( "Baked Links (Prefab Safe)" )]
 	public List<PieceLink> BakedLinks { get; set; } = new();
 
@@ -48,6 +60,7 @@ public sealed class SmashPlatform : Component
 	private readonly Dictionary<SmashPlatformPiece, TimeSince> lastSplitTime = new();
 	private readonly Dictionary<SmashPlatformPiece, HashSet<SmashPlatformPiece>> faceAdjacency = new();
 	private bool adjacencyBuilt;
+	private string lastFilterSignature;
 
 	protected override void OnAwake()
 	{
@@ -56,11 +69,287 @@ public sealed class SmashPlatform : Component
 
 		allPieces.Clear();
 		allPieces.AddRange( Components.GetAll<SmashPlatformPiece>( FindMode.EverythingInDescendants ) );
+		UpdateRemainingMass();
 	}
 
 	protected override void OnStart()
 	{
 		EnsureAdjacencyBuilt();
+		UpdateRemainingMass();
+	}
+
+	internal void UpdateRemainingMass()
+	{
+		if ( !Body.IsValid() ) return;
+		float remainingMass = allPieces
+			.Where( p => p.IsValid() && !p.IsDetached )
+			.Sum( p => MathF.Max( 10f, p.PieceMass ) );
+
+		if ( remainingMass > 0f )
+		{
+			Body.MassOverride = remainingMass;
+			Body.LinearDamping = 0.25f;
+			Body.AngularDamping = 0.5f;
+		}
+	}
+
+	private List<SmashPlatformPiece> FindPiecesByQuery( string rawQuery )
+	{
+		var query = (rawQuery ?? "").Trim();
+		if ( string.IsNullOrEmpty( query ) ) return new List<SmashPlatformPiece>();
+
+		var exact = allPieces
+			.Where( p => p.IsValid() && p.GameObject.Name.Equals( query, StringComparison.OrdinalIgnoreCase ) )
+			.ToList();
+
+		if ( exact.Count > 0 ) return exact;
+
+		return allPieces
+			.Where( p => p.IsValid() && p.GameObject.Name.Contains( query, StringComparison.OrdinalIgnoreCase ) )
+			.ToList();
+	}
+
+	private List<SmashPlatformPiece> GetFilter2Targets()
+	{
+		if ( SearchTargetNames is null || SearchTargetNames.Count == 0 )
+			return new List<SmashPlatformPiece>();
+
+		var targets = new HashSet<SmashPlatformPiece>();
+		foreach ( var nameEntry in SearchTargetNames )
+		{
+			foreach ( var p in FindPiecesByQuery( nameEntry ) )
+			{
+				if ( p.IsValid() ) targets.Add( p );
+			}
+		}
+
+		return targets.ToList();
+	}
+
+	private string BuildFilterSignature()
+	{
+		var q1 = (SearchPieceName ?? "").Trim();
+		var listStr = SearchTargetNames is null
+			? ""
+			: string.Join( ",", SearchTargetNames.Select( s => (s ?? "").Trim() ) );
+		return $"{q1}|{listStr}";
+	}
+
+	[Button( "Find Links For Filters", Icon = "search" )]
+	public void UpdateSearchFilter()
+	{
+		RefreshEditorAdjacency();
+		FilteredLinks ??= new List<PieceLink>();
+		FilteredLinks.Clear();
+
+		lastFilterSignature = BuildFilterSignature();
+
+		var filter1Pieces = FindPiecesByQuery( SearchPieceName );
+		var filter2Pieces = GetFilter2Targets();
+
+		bool hasFilter1 = filter1Pieces.Count > 0;
+		bool hasFilter2 = filter2Pieces.Count > 0;
+
+		if ( !hasFilter1 && !hasFilter2 )
+		{
+			return;
+		}
+
+		var set1 = new HashSet<SmashPlatformPiece>( filter1Pieces );
+		var set2 = new HashSet<SmashPlatformPiece>( filter2Pieces );
+
+		foreach ( var kvp in faceAdjacency )
+		{
+			var a = kvp.Key;
+			if ( !a.IsValid() ) continue;
+
+			foreach ( var b in kvp.Value )
+			{
+				if ( !b.IsValid() || a.GameObject.Id.CompareTo( b.GameObject.Id ) >= 0 ) continue;
+
+				bool matches;
+				if ( hasFilter1 && hasFilter2 )
+				{
+					matches = (set1.Contains( a ) && set2.Contains( b )) ||
+							  (set1.Contains( b ) && set2.Contains( a ));
+				}
+				else if ( hasFilter1 )
+				{
+					matches = set1.Contains( a ) || set1.Contains( b );
+				}
+				else
+				{
+					matches = set2.Contains( a ) || set2.Contains( b );
+				}
+
+				if ( matches )
+				{
+					FilteredLinks.Add( new PieceLink { PieceA = a, PieceB = b } );
+				}
+			}
+		}
+
+		Log.Info( $"[SmashPlatform] Found {FilteredLinks.Count} link(s) for active filters." );
+	}
+
+	[Button( "Link Filter 1 -> All Filter 2", Icon = "add_link" )]
+	public void LinkFilter1ToFilter2()
+	{
+		RefreshEditorAdjacency();
+		var filter1Pieces = FindPiecesByQuery( SearchPieceName );
+		var filter2Pieces = GetFilter2Targets();
+
+		if ( filter1Pieces.Count == 0 || filter2Pieces.Count == 0 )
+		{
+			Log.Warning( "[SmashPlatform] Fill Filter 1 (Name) and Filter 2 (Names List) first." );
+			return;
+		}
+
+		BakedLinks ??= new List<PieceLink>();
+		UseBakedLinksOnly = true;
+
+		int added = 0;
+		foreach ( var a in filter1Pieces )
+		{
+			foreach ( var b in filter2Pieces )
+			{
+				if ( !a.IsValid() || !b.IsValid() || a == b ) continue;
+
+				bool exists = BakedLinks.Any( l =>
+					l is not null &&
+					((l.PieceA == a && l.PieceB == b) ||
+					 (l.PieceA == b && l.PieceB == a)) );
+
+				if ( !exists )
+				{
+					BakedLinks.Add( new PieceLink { PieceA = a, PieceB = b } );
+					added++;
+				}
+			}
+		}
+
+		adjacencyBuilt = false;
+		EnsureAdjacencyBuilt();
+		UpdateSearchFilter();
+		Log.Info( $"[SmashPlatform] Added {added} link(s) between Filter 1 and Filter 2." );
+	}
+
+	[Button( "Keep Only Filter 1 -> Filter 2 (Isolate)", Icon = "filter_alt" )]
+	public void KeepOnlyFilteredLinksForSource()
+	{
+		RefreshEditorAdjacency();
+		var filter1Pieces = FindPiecesByQuery( SearchPieceName );
+		var filter2Pieces = GetFilter2Targets();
+
+		if ( filter1Pieces.Count == 0 )
+		{
+			Log.Warning( "[SmashPlatform] Fill Filter 1 (Source Piece Name) first." );
+			return;
+		}
+
+		if ( !UseBakedLinksOnly && (BakedLinks is null || BakedLinks.Count == 0) )
+		{
+			BakeAutoConnections();
+		}
+
+		BakedLinks ??= new List<PieceLink>();
+		UseBakedLinksOnly = true;
+
+		var set1 = new HashSet<SmashPlatformPiece>( filter1Pieces );
+		var set2 = new HashSet<SmashPlatformPiece>( filter2Pieces );
+
+		int removed = BakedLinks.RemoveAll( l =>
+		{
+			if ( l is null || !l.PieceA.IsValid() || !l.PieceB.IsValid() ) return true;
+
+			bool aIn1 = set1.Contains( l.PieceA );
+			bool bIn1 = set1.Contains( l.PieceB );
+
+			if ( aIn1 && !bIn1 )
+				return !set2.Contains( l.PieceB );
+
+			if ( bIn1 && !aIn1 )
+				return !set2.Contains( l.PieceA );
+
+			if ( aIn1 && bIn1 )
+				return !(set2.Contains( l.PieceA ) || set2.Contains( l.PieceB ));
+
+			return false;
+		} );
+
+		foreach ( var a in set1 )
+		{
+			if ( !a.IsValid() ) continue;
+			a.ManualNeighbors?.RemoveAll( n => !n.IsValid() || !set2.Contains( n ) );
+		}
+
+		foreach ( var other in allPieces )
+		{
+			if ( !other.IsValid() || set1.Contains( other ) || set2.Contains( other ) ) continue;
+			other.ManualNeighbors?.RemoveAll( n => set1.Contains( n ) );
+		}
+
+		int added = 0;
+		foreach ( var a in set1 )
+		{
+			foreach ( var b in set2 )
+			{
+				if ( !a.IsValid() || !b.IsValid() || a == b ) continue;
+
+				bool exists = BakedLinks.Any( l =>
+					l is not null &&
+					((l.PieceA == a && l.PieceB == b) ||
+					 (l.PieceA == b && l.PieceB == a)) );
+
+				if ( !exists )
+				{
+					BakedLinks.Add( new PieceLink { PieceA = a, PieceB = b } );
+					added++;
+				}
+			}
+		}
+
+		adjacencyBuilt = false;
+		EnsureAdjacencyBuilt();
+		UpdateSearchFilter();
+		Log.Info( $"[SmashPlatform] Isolated Filter 1 -> Filter 2: removed {removed} extra link(s), added {added} link(s)." );
+	}
+
+	[Button( "Remove Found Links", Icon = "link_off" )]
+	public void RemoveFilteredLinks()
+	{
+		if ( FilteredLinks is null || FilteredLinks.Count == 0 )
+		{
+			Log.Warning( "[SmashPlatform] Search Results list is empty." );
+			return;
+		}
+
+		if ( !UseBakedLinksOnly && (BakedLinks is null || BakedLinks.Count == 0) )
+		{
+			BakeAutoConnections();
+		}
+
+		BakedLinks ??= new List<PieceLink>();
+		UseBakedLinksOnly = true;
+
+		int removedCount = 0;
+		foreach ( var target in FilteredLinks )
+		{
+			if ( target is null || !target.PieceA.IsValid() || !target.PieceB.IsValid() ) continue;
+
+			removedCount += BakedLinks.RemoveAll( l =>
+				l is not null &&
+				((l.PieceA == target.PieceA && l.PieceB == target.PieceB) ||
+				 (l.PieceA == target.PieceB && l.PieceB == target.PieceA)) );
+
+			target.PieceA.ManualNeighbors?.Remove( target.PieceB );
+			target.PieceB.ManualNeighbors?.Remove( target.PieceA );
+		}
+
+		FilteredLinks.Clear();
+		adjacencyBuilt = false;
+		EnsureAdjacencyBuilt();
+		Log.Info( $"[SmashPlatform] Removed {removedCount} link(s)." );
 	}
 
 	[Button( "Bake Auto Connections", Icon = "auto_fix_high" )]
@@ -92,7 +381,9 @@ public sealed class SmashPlatform : Component
 			}
 		}
 
+		UseBakedLinksOnly = true;
 		adjacencyBuilt = true;
+		UpdateSearchFilter();
 		Log.Info( $"[SmashPlatform] Baked {BakedLinks.Count} links for {GameObject.Name}" );
 	}
 
@@ -105,10 +396,8 @@ public sealed class SmashPlatform : Component
 			return;
 		}
 
-		if ( BakedLinks is null || BakedLinks.Count == 0 )
-		{
-			BakeAutoConnections();
-		}
+		BakedLinks ??= new List<PieceLink>();
+		UseBakedLinksOnly = true;
 
 		var existing = BakedLinks.FirstOrDefault( l =>
 			l is not null &&
@@ -128,14 +417,19 @@ public sealed class SmashPlatform : Component
 
 		adjacencyBuilt = false;
 		EnsureAdjacencyBuilt();
+		UpdateSearchFilter();
 	}
 
-	[Button( "Clear Baked Links", Icon = "delete_sweep" )]
+	[Button( "Clear All Links (Start Fresh)", Icon = "delete_sweep" )]
 	public void ClearBakedLinks()
 	{
-		BakedLinks?.Clear();
+		BakedLinks ??= new List<PieceLink>();
+		BakedLinks.Clear();
+		FilteredLinks?.Clear();
+		UseBakedLinksOnly = true;
 		adjacencyBuilt = false;
-		Log.Info( $"[SmashPlatform] Cleared baked links on {GameObject.Name}" );
+		EnsureAdjacencyBuilt();
+		Log.Info( $"[SmashPlatform] Cleared all links on {GameObject.Name}. Switched to manual mode." );
 	}
 
 	private void RefreshEditorAdjacency()
@@ -152,14 +446,101 @@ public sealed class SmashPlatform : Component
 		EnsureAdjacencyBuilt();
 	}
 
+	private static void DrawPieceMeshHighlight( SmashPlatformPiece piece, Color outlineColor, float lineThickness, float fillAlpha )
+	{
+		if ( !piece.IsValid() ) return;
+
+		bool drewMesh = false;
+
+		foreach ( var meshComp in piece.Components.GetAll<MeshComponent>( FindMode.EverythingInSelfAndDescendants ) )
+		{
+			if ( meshComp.Components.GetInAncestorsOrSelf<SmashPlatformPiece>() != piece )
+				continue;
+
+			if ( meshComp.Model.IsValid() )
+			{
+				Gizmo.Transform = meshComp.WorldTransform;
+				DrawModelWireframe( meshComp.Model, outlineColor, lineThickness, fillAlpha );
+				drewMesh = true;
+			}
+		}
+
+		foreach ( var renderer in piece.Components.GetAll<ModelRenderer>( FindMode.EverythingInSelfAndDescendants ) )
+		{
+			if ( renderer.Components.GetInAncestorsOrSelf<SmashPlatformPiece>() != piece )
+				continue;
+
+			if ( renderer.Model.IsValid() )
+			{
+				Gizmo.Transform = renderer.WorldTransform;
+				DrawModelWireframe( renderer.Model, outlineColor, lineThickness, fillAlpha );
+				drewMesh = true;
+			}
+		}
+
+		Gizmo.Transform = global::Transform.Zero;
+
+		if ( !drewMesh )
+		{
+			var bounds = piece.GetWorldPieceBounds();
+			Gizmo.Draw.Color = outlineColor;
+			Gizmo.Draw.LineThickness = lineThickness;
+			Gizmo.Draw.LineBBox( bounds );
+
+			if ( fillAlpha > 0.001f )
+			{
+				Gizmo.Draw.Color = outlineColor.WithAlpha( fillAlpha );
+				Gizmo.Draw.SolidBox( bounds );
+			}
+		}
+	}
+
+	private static void DrawModelWireframe( Model model, Color outlineColor, float lineThickness, float fillAlpha )
+	{
+		var verts = model.GetVertices();
+		var indices = model.GetIndices();
+
+		if ( verts is null || indices is null || verts.Length == 0 || indices.Length < 3 )
+			return;
+
+		Gizmo.Draw.Color = outlineColor;
+		Gizmo.Draw.LineThickness = lineThickness;
+
+		for ( int i = 0; i + 2 < indices.Length; i += 3 )
+		{
+			var v0 = verts[indices[i]].Position;
+			var v1 = verts[indices[i + 1]].Position;
+			var v2 = verts[indices[i + 2]].Position;
+
+			Gizmo.Draw.Line( v0, v1 );
+			Gizmo.Draw.Line( v1, v2 );
+			Gizmo.Draw.Line( v2, v0 );
+		}
+
+		if ( fillAlpha > 0.001f )
+		{
+			Gizmo.Draw.Color = outlineColor.WithAlpha( fillAlpha );
+			for ( int i = 0; i + 2 < indices.Length; i += 3 )
+			{
+				var v0 = verts[indices[i]].Position;
+				var v1 = verts[indices[i + 1]].Position;
+				var v2 = verts[indices[i + 2]].Position;
+
+				Gizmo.Draw.SolidTriangle( new Triangle( v0, v1, v2 ) );
+			}
+		}
+	}
+
 	internal void DrawPieceNeighborhoodGizmos( SmashPlatformPiece selectedPiece )
 	{
 		if ( !selectedPiece.IsValid() ) return;
 
 		RefreshEditorAdjacency();
-		Gizmo.Transform = global::Transform.Zero;
+
+		DrawPieceMeshHighlight( selectedPiece, Color.Yellow, 2.5f, 0.14f );
 
 		var centerA = selectedPiece.GetWorldPieceBounds().Center;
+		Gizmo.Transform = global::Transform.Zero;
 		Gizmo.Draw.Color = Color.Yellow;
 		Gizmo.Draw.SolidSphere( centerA, 5f );
 
@@ -169,17 +550,14 @@ public sealed class SmashPlatform : Component
 		{
 			if ( !neighbor.IsValid() ) continue;
 
-			var nBounds = neighbor.GetWorldPieceBounds();
-			var centerB = nBounds.Center;
+			DrawPieceMeshHighlight( neighbor, Color.Cyan, 2f, 0.10f );
 
+			var centerB = neighbor.GetWorldPieceBounds().Center;
+			Gizmo.Transform = global::Transform.Zero;
 			Gizmo.Draw.Color = Color.Cyan;
 			Gizmo.Draw.LineThickness = 3f;
 			Gizmo.Draw.Line( centerA, centerB );
 			Gizmo.Draw.SolidSphere( centerB, 4f );
-
-			Gizmo.Draw.Color = Color.Cyan.WithAlpha( 0.7f );
-			Gizmo.Draw.LineThickness = 1.5f;
-			Gizmo.Draw.LineBBox( nBounds );
 		}
 	}
 
@@ -192,38 +570,136 @@ public sealed class SmashPlatform : Component
 
 		RefreshEditorAdjacency();
 
-		Gizmo.Transform = global::Transform.Zero;
-		bool usingBaked = BakedLinks is not null && BakedLinks.Count > 0;
-
-		foreach ( var kvp in faceAdjacency )
+		var sig = BuildFilterSignature();
+		if ( !Game.IsPlaying && sig != lastFilterSignature )
 		{
-			var a = kvp.Key;
-			if ( !a.IsValid() ) continue;
+			UpdateSearchFilter();
+		}
 
-			var centerA = a.GetWorldPieceBounds().Center;
-			int neighborCount = kvp.Value.Count( n => n.IsValid() );
+		var filter1Pieces = FindPiecesByQuery( SearchPieceName );
+		var filter2Pieces = GetFilter2Targets();
 
-			Gizmo.Draw.Color = neighborCount > 0 ? Color.Green : Color.Red;
-			Gizmo.Draw.SolidSphere( centerA, 3.5f );
+		bool hasFilter1 = filter1Pieces.Count > 0;
+		bool hasFilter2 = filter2Pieces.Count > 0;
+		bool hasAnyFilter = hasFilter1 || hasFilter2 ||
+			!string.IsNullOrWhiteSpace( SearchPieceName ) ||
+			(SearchTargetNames is not null && SearchTargetNames.Any( s => !string.IsNullOrWhiteSpace( s ) ));
 
-			foreach ( var b in kvp.Value )
+		if ( hasAnyFilter )
+		{
+			var set1 = new HashSet<SmashPlatformPiece>( filter1Pieces );
+			var set2 = new HashSet<SmashPlatformPiece>( filter2Pieces );
+
+			foreach ( var a in set1 )
 			{
-				if ( !b.IsValid() || a.GameObject.Id.CompareTo( b.GameObject.Id ) >= 0 ) continue;
+				if ( !a.IsValid() ) continue;
+				DrawPieceMeshHighlight( a, Color.Yellow, 2.5f, 0.14f );
+				Gizmo.Transform = global::Transform.Zero;
+				Gizmo.Draw.Color = Color.Yellow;
+				Gizmo.Draw.SolidSphere( a.GetWorldPieceBounds().Center, 5.5f );
+			}
 
-				var centerB = b.GetWorldPieceBounds().Center;
-				Gizmo.Draw.Color = usingBaked ? Color.Cyan : Color.Green;
-				Gizmo.Draw.LineThickness = 2.5f;
-				Gizmo.Draw.Line( centerA, centerB );
+			foreach ( var b in set2 )
+			{
+				if ( !b.IsValid() ) continue;
+				DrawPieceMeshHighlight( b, Color.Orange, 2f, 0.12f );
+				Gizmo.Transform = global::Transform.Zero;
+				Gizmo.Draw.Color = Color.Orange;
+				Gizmo.Draw.SolidSphere( b.GetWorldPieceBounds().Center, 5f );
+			}
+
+			foreach ( var kvp in faceAdjacency )
+			{
+				var a = kvp.Key;
+				if ( !a.IsValid() ) continue;
+
+				foreach ( var b in kvp.Value )
+				{
+					if ( !b.IsValid() || a.GameObject.Id.CompareTo( b.GameObject.Id ) >= 0 ) continue;
+
+					bool isMatch;
+					if ( hasFilter1 && hasFilter2 )
+					{
+						isMatch = (set1.Contains( a ) && set2.Contains( b )) ||
+								  (set1.Contains( b ) && set2.Contains( a ));
+					}
+					else if ( hasFilter1 )
+					{
+						isMatch = set1.Contains( a ) || set1.Contains( b );
+					}
+					else if ( hasFilter2 )
+					{
+						isMatch = set2.Contains( a ) || set2.Contains( b );
+					}
+					else
+					{
+						isMatch = false;
+					}
+
+					if ( !isMatch ) continue;
+
+					var centerA = a.GetWorldPieceBounds().Center;
+					var centerB = b.GetWorldPieceBounds().Center;
+
+					Gizmo.Transform = global::Transform.Zero;
+					Gizmo.Draw.Color = Color.Yellow;
+					Gizmo.Draw.LineThickness = 4f;
+					Gizmo.Draw.Line( centerA, centerB );
+
+					if ( !set1.Contains( a ) && !set2.Contains( a ) )
+					{
+						DrawPieceMeshHighlight( a, Color.Cyan, 1.8f, 0.09f );
+						Gizmo.Transform = global::Transform.Zero;
+						Gizmo.Draw.Color = Color.Cyan;
+						Gizmo.Draw.SolidSphere( centerA, 4f );
+					}
+					if ( !set1.Contains( b ) && !set2.Contains( b ) )
+					{
+						DrawPieceMeshHighlight( b, Color.Cyan, 1.8f, 0.09f );
+						Gizmo.Transform = global::Transform.Zero;
+						Gizmo.Draw.Color = Color.Cyan;
+						Gizmo.Draw.SolidSphere( centerB, 4f );
+					}
+				}
+			}
+		}
+		else
+		{
+			Gizmo.Transform = global::Transform.Zero;
+			foreach ( var kvp in faceAdjacency )
+			{
+				var a = kvp.Key;
+				if ( !a.IsValid() ) continue;
+
+				var centerA = a.GetWorldPieceBounds().Center;
+				int neighborCount = kvp.Value.Count( n => n.IsValid() );
+
+				Gizmo.Draw.Color = neighborCount > 0 ? Color.Green : Color.Red;
+				Gizmo.Draw.SolidSphere( centerA, 3.5f );
+
+				foreach ( var b in kvp.Value )
+				{
+					if ( !b.IsValid() || a.GameObject.Id.CompareTo( b.GameObject.Id ) >= 0 ) continue;
+
+					var centerB = b.GetWorldPieceBounds().Center;
+					Gizmo.Draw.Color = UseBakedLinksOnly ? Color.Cyan : Color.Green;
+					Gizmo.Draw.LineThickness = 2.5f;
+					Gizmo.Draw.Line( centerA, centerB );
+				}
 			}
 		}
 
 		if ( EditPieceA.IsValid() )
 		{
+			DrawPieceMeshHighlight( EditPieceA, Color.Yellow, 2.5f, 0.14f );
+			Gizmo.Transform = global::Transform.Zero;
 			Gizmo.Draw.Color = Color.Yellow;
 			Gizmo.Draw.SolidSphere( EditPieceA.GetWorldPieceBounds().Center, 5f );
 		}
 		if ( EditPieceB.IsValid() )
 		{
+			DrawPieceMeshHighlight( EditPieceB, Color.Orange, 2.5f, 0.14f );
+			Gizmo.Transform = global::Transform.Zero;
 			Gizmo.Draw.Color = Color.Orange;
 			Gizmo.Draw.SolidSphere( EditPieceB.GetWorldPieceBounds().Center, 5f );
 		}
@@ -240,7 +716,9 @@ public sealed class SmashPlatform : Component
 				piece.CacheInitialBounds();
 		}
 
-		if ( BakedLinks is not null && BakedLinks.Count > 0 )
+		bool hasManualPieceNeighbors = allPieces.Any( p => p.IsValid() && p.ManualNeighbors is not null && p.ManualNeighbors.Count > 0 );
+
+		if ( UseBakedLinksOnly || (BakedLinks is not null && BakedLinks.Count > 0) || hasManualPieceNeighbors )
 		{
 			LoadBakedAdjacencyGraph();
 		}
@@ -259,15 +737,31 @@ public sealed class SmashPlatform : Component
 				faceAdjacency[p] = new HashSet<SmashPlatformPiece>();
 		}
 
-		foreach ( var link in BakedLinks )
+		if ( BakedLinks is not null )
 		{
-			if ( link is null || !link.PieceA.IsValid() || !link.PieceB.IsValid() || link.PieceA == link.PieceB )
-				continue;
-
-			if ( faceAdjacency.ContainsKey( link.PieceA ) && faceAdjacency.ContainsKey( link.PieceB ) )
+			foreach ( var link in BakedLinks )
 			{
-				faceAdjacency[link.PieceA].Add( link.PieceB );
-				faceAdjacency[link.PieceB].Add( link.PieceA );
+				if ( link is null || !link.PieceA.IsValid() || !link.PieceB.IsValid() || link.PieceA == link.PieceB )
+					continue;
+
+				if ( faceAdjacency.ContainsKey( link.PieceA ) && faceAdjacency.ContainsKey( link.PieceB ) )
+				{
+					faceAdjacency[link.PieceA].Add( link.PieceB );
+					faceAdjacency[link.PieceB].Add( link.PieceA );
+				}
+			}
+		}
+
+		foreach ( var p in allPieces )
+		{
+			if ( !p.IsValid() || p.ManualNeighbors is null ) continue;
+			foreach ( var m in p.ManualNeighbors )
+			{
+				if ( m.IsValid() && m != p && faceAdjacency.ContainsKey( m ) )
+				{
+					faceAdjacency[p].Add( m );
+					faceAdjacency[m].Add( p );
+				}
 			}
 		}
 	}
@@ -491,6 +985,8 @@ public sealed class SmashPlatform : Component
 			if ( piece.IsValid() )
 				piece.ResetPiece();
 		}
+
+		UpdateRemainingMass();
 
 		if ( !Body.IsValid() ) return;
 		Body.MotionEnabled = false;

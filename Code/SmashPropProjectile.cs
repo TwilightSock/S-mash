@@ -31,6 +31,11 @@ public sealed class SmashPropProjectile : Component, Component.ICollisionListene
 		var body = Components.Get<Rigidbody>();
 		if ( !body.IsValid() ) return;
 		body.CollisionEventsEnabled = true;
+
+		// Включаем непрерывное обнаружение столкновений (CCD), чтобы быстрый проп
+		// не пролетал сквозь тонкие платформы и игроков за ней на скорости 4000
+		body.EnhancedCcd = true;
+
 		arenaShot = inArena;
 		var collider = Components.Get<BoxCollider>();
 		if ( inArena && collider.IsValid() )
@@ -65,13 +70,12 @@ public sealed class SmashPropProjectile : Component, Component.ICollisionListene
 		var match = Scene.GetAllComponents<SmashMatch>().FirstOrDefault();
 		if ( match?.IsLive != true ) return;
 
-		// В s&box при составном Rigidbody collision.Other.GameObject указывает на родителя (владельца Rigidbody),
-		// а конкретный дочерний коллайдер, в который попал удар, лежит в collision.Other.Collider!
 		var target = collision.Other.Collider.IsValid()
 			? collision.Other.Collider.GameObject
 			: collision.Other.GameObject;
 
 		if ( arenaShot && (target.Tags.Has( "world" ) || target.Tags.Has( "smash_prop_guide" ) || target.Tags.Has( "smash_prop_wall" )) ) rolling = true;
+
 		var player = match.FindPlayer( target );
 		var impactSpeed = MathF.Max( incomingVelocity.Length, MathF.Abs( collision.Contact.NormalSpeed ) );
 		if ( player.IsValid() && player.Team == SmashTeam.Ant && impactSpeed >= MinimumHitSpeed && hitPlayers.Add( player ) )
@@ -87,7 +91,30 @@ public sealed class SmashPropProjectile : Component, Component.ICollisionListene
 			: target.Components.GetInAncestorsOrSelf<SmashPlatform>();
 
 		if ( !platform.IsValid() || impactSpeed < platform.MinimumPropImpactSpeed ) return;
+
 		var body = Components.Get<Rigidbody>();
-		if ( body.IsValid() ) platform.OnHit( incomingVelocity * body.Mass, target, true, collision.Contact.Point );
+		if ( !body.IsValid() ) return;
+
+		var contactNormal = collision.Contact.Normal;
+		var contactPoint = collision.Contact.Point;
+
+		// Если проп влетел глубоко в стык раскалывающейся конструкции — выталкиваем его слегка
+		// назад по нормали удара и гасим чрезмерную скорость пробития, чтобы он не застревал внутри обломков
+		if ( contactNormal.LengthSquared > 0.01f )
+		{
+			WorldPosition += contactNormal.Normal * 4f;
+			if ( Network.Active )
+			{
+				GameObject.Network.ClearInterpolation();
+			}
+		}
+
+		// Ограничиваем скорость самого пропа сразу после удара о платформу, чтобы он не пробивал её насквозь в момент SetParent
+		if ( body.Velocity.Length > 950f )
+		{
+			body.Velocity = body.Velocity.Normal * 650f;
+		}
+
+		platform.OnHit( incomingVelocity * body.Mass, target, true, contactPoint );
 	}
 }
