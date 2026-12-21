@@ -744,7 +744,7 @@
               "IsStatic": false,
               "MaterialGroup": null,
               "Model": {
-                "Id": "ac831259-502d-4fb4-b96f-4fa4ec49c31f",
+                "Id": "cf2e52e3-1ca6-481d-ba6b-514161a047ef",
                 "Path": "library/citizen_human/citizen_human_male.vmdl"
               },
               "OnComponentDestroy": null,
@@ -781,7 +781,7 @@
               "MaterialOverride": null,
               "Materials": null,
               "Model": {
-                "Id": "ac831259-502d-4fb4-b96f-4fa4ec49c31f",
+                "Id": "cf2e52e3-1ca6-481d-ba6b-514161a047ef",
                 "Path": "library/citizen_human/citizen_human_male.vmdl"
               },
               "Morphs": {},
@@ -826,7 +826,7 @@
                 "Roll": false
               },
               "Model": {
-                "Id": "ac831259-502d-4fb4-b96f-4fa4ec49c31f",
+                "Id": "cf2e52e3-1ca6-481d-ba6b-514161a047ef",
                 "Path": "library/citizen_human/citizen_human_male.vmdl"
               },
               "MotionEnabled": true,
@@ -967,6 +967,7 @@
           "__guid": "b1ca0c13-88b3-4c87-b693-d3989faa0dfc",
           "__enabled": true,
           "Flags": 0,
+          "BakedLinks": [],
           "Body": {
             "_type": "component",
             "component_id": "c92b5ab8-bd87-4cfe-a721-702efb6fe278",
@@ -975,6 +976,8 @@
           },
           "BreakChance": 0.5,
           "ChainBreakChance": 0.45,
+          "EditPieceA": null,
+          "EditPieceB": null,
           "ImpulseMultiplier": 0.15,
           "MaximumKickSpeed": 420,
           "MinimumPropImpactSpeed": 300,
@@ -986,6 +989,7 @@
           "OnComponentFixedUpdate": null,
           "OnComponentStart": null,
           "OnComponentUpdate": null,
+          "ShowDebugGizmos": true,
           "SplitCooldown": 0.15
         }
       ],
@@ -1361,6 +1365,7 @@
               "__guid": "5887755d-8552-4ac5-b826-490ab932100e",
               "__enabled": true,
               "Flags": 0,
+              "BakedLinks": [],
               "Body": {
                 "_type": "component",
                 "component_id": "0cadd27f-3bfc-4c85-9fcc-03b393406560",
@@ -1369,6 +1374,8 @@
               },
               "BreakChance": 0.5,
               "ChainBreakChance": 0.45,
+              "EditPieceA": null,
+              "EditPieceB": null,
               "ImpulseMultiplier": 0.15,
               "MaximumKickSpeed": 420,
               "MinimumPropImpactSpeed": 300,
@@ -1380,6 +1387,7 @@
               "OnComponentFixedUpdate": null,
               "OnComponentStart": null,
               "OnComponentUpdate": null,
+              "ShowDebugGizmos": true,
               "SplitCooldown": 0.15
             }
           ],
@@ -1955,6 +1963,7 @@
               "__guid": "9c2d901a-0739-4648-8783-f7966aa8c971",
               "__enabled": true,
               "Flags": 0,
+              "BakedLinks": [],
               "Body": {
                 "_type": "component",
                 "component_id": "1c705392-bee7-41c5-8d93-634f657f7ca4",
@@ -1963,6 +1972,8 @@
               },
               "BreakChance": 0.5,
               "ChainBreakChance": 0.45,
+              "EditPieceA": null,
+              "EditPieceB": null,
               "ImpulseMultiplier": 0.15,
               "MaximumKickSpeed": 420,
               "MinimumPropImpactSpeed": 300,
@@ -1974,6 +1985,7 @@
               "OnComponentFixedUpdate": null,
               "OnComponentStart": null,
               "OnComponentUpdate": null,
+              "ShowDebugGizmos": true,
               "SplitCooldown": 0.15
             }
           ],
@@ -2509,6 +2521,7 @@
               "__guid": "c55fd317-bdf9-42d5-86f2-048fe7b19255",
               "__enabled": true,
               "Flags": 0,
+              "BakedLinks": [],
               "Body": {
                 "_type": "component",
                 "component_id": "59d906d8-e03d-4270-befb-d95d87e33742",
@@ -2517,6 +2530,8 @@
               },
               "BreakChance": 0.5,
               "ChainBreakChance": 0.45,
+              "EditPieceA": null,
+              "EditPieceB": null,
               "ImpulseMultiplier": 0.15,
               "MaximumKickSpeed": 420,
               "MinimumPropImpactSpeed": 300,
@@ -2528,6 +2543,7 @@
               "OnComponentFixedUpdate": null,
               "OnComponentStart": null,
               "OnComponentUpdate": null,
+              "ShowDebugGizmos": true,
               "SplitCooldown": 0.15
             }
           ],
@@ -2630,6 +2646,7 @@
               "__guid": "062026dc-75fc-4264-8f2f-64f8571f34b4",
               "__enabled": true,
               "Flags": 0,
+              "BakedLinks": [],
               "Body": {
                 "_type": "component",
                 "component_id": "0ee4e26d-497d-4051-b72e-2477b2c55b13",
@@ -2638,6 +2655,8 @@
               },
               "BreakChance": 0.5,
               "ChainBreakChance": 0.45,
+              "EditPieceA": null,
+              "EditPieceB": null,
               "ImpulseMultiplier": 0.15,
               "MaximumKickSpeed": 420,
               "MinimumPropImpactSpeed": 300,
@@ -2649,6 +2668,7 @@
               "OnComponentFixedUpdate": null,
               "OnComponentStart": null,
               "OnComponentUpdate": null,
+              "ShowDebugGizmos": true,
               "SplitCooldown": 0.15
             }
           ],
@@ -2713,6 +2733,7 @@
           "__guid": "3a883ee9-9df7-47ba-b8f0-5ec92848c25f",
           "__enabled": true,
           "Flags": 0,
+          "BakedLinks": [],
           "Body": {
             "_type": "component",
             "component_id": "040d8727-62b8-47b4-86d4-97b81b1b6538",
@@ -2721,6 +2742,8 @@
           },
           "BreakChance": 0.5,
           "ChainBreakChance": 0.45,
+          "EditPieceA": null,
+          "EditPieceB": null,
           "ImpulseMultiplier": 0.15,
           "MaximumKickSpeed": 420,
           "MinimumPropImpactSpeed": 300,
@@ -2732,6 +2755,7 @@
           "OnComponentFixedUpdate": null,
           "OnComponentStart": null,
           "OnComponentUpdate": null,
+          "ShowDebugGizmos": true,
           "SplitCooldown": 0.15
         }
       ],
@@ -3090,6 +3114,7 @@
           "__guid": "cfe90fe1-44ef-47a8-8757-d3064db5b25e",
           "__enabled": true,
           "Flags": 0,
+          "BakedLinks": [],
           "Body": {
             "_type": "component",
             "component_id": "35cd6ca9-3f3c-4624-923c-855418aeae3a",
@@ -3098,6 +3123,8 @@
           },
           "BreakChance": 1,
           "ChainBreakChance": 1,
+          "EditPieceA": null,
+          "EditPieceB": null,
           "ImpulseMultiplier": 0.15,
           "MaximumKickSpeed": 420,
           "MinimumPropImpactSpeed": 300,
@@ -3109,6 +3136,7 @@
           "OnComponentFixedUpdate": null,
           "OnComponentStart": null,
           "OnComponentUpdate": null,
+          "ShowDebugGizmos": true,
           "SplitCooldown": 0.15
         }
       ],
@@ -3174,6 +3202,7 @@
               "__guid": "a82910a2-44ed-4880-a9c1-500841f515ea",
               "__enabled": true,
               "Flags": 0,
+              "ManualNeighbors": [],
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
               "OnComponentEnabled": null,
@@ -3245,6 +3274,7 @@
               "__guid": "2d0a55b4-3787-445e-af1b-d178f80fc1ed",
               "__enabled": true,
               "Flags": 0,
+              "ManualNeighbors": [],
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
               "OnComponentEnabled": null,
@@ -3316,6 +3346,7 @@
               "__guid": "be449ebc-d5cb-4f9a-8a61-afed26ef48e1",
               "__enabled": true,
               "Flags": 0,
+              "ManualNeighbors": [],
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
               "OnComponentEnabled": null,
@@ -3387,6 +3418,7 @@
               "__guid": "72c04b31-b09f-4d79-b106-9a2a89fb5cb5",
               "__enabled": true,
               "Flags": 0,
+              "ManualNeighbors": [],
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
               "OnComponentEnabled": null,
@@ -3456,6 +3488,7 @@
           "__guid": "fac56ecf-d1e1-43ee-bd6f-3cce7d55c580",
           "__enabled": true,
           "Flags": 0,
+          "BakedLinks": [],
           "Body": {
             "_type": "component",
             "component_id": "e952a816-2f01-49f0-8d27-48fa0513e8a1",
@@ -3464,6 +3497,8 @@
           },
           "BreakChance": 0.5,
           "ChainBreakChance": 0.45,
+          "EditPieceA": null,
+          "EditPieceB": null,
           "ImpulseMultiplier": 0.15,
           "MaximumKickSpeed": 420,
           "MinimumPropImpactSpeed": 300,
@@ -3475,6 +3510,7 @@
           "OnComponentFixedUpdate": null,
           "OnComponentStart": null,
           "OnComponentUpdate": null,
+          "ShowDebugGizmos": true,
           "SplitCooldown": 0.15
         }
       ],
@@ -3487,7 +3523,7 @@
           "Position": "56.5995789,1557.64624,-1241.9281",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
-          "Tags": "world",
+          "Tags": "world,bridge_b_941919b4",
           "Enabled": true,
           "NetworkMode": 1,
           "NetworkFlags": 0,
@@ -3511,7 +3547,7 @@
               "LightmapOffset": null,
               "Mesh": {
                 "Data": {
-                  "$blob": "d60006af-9d05-8536-9b42-35d02f392978"
+                  "$blob": "eb899ce4-c0b4-85b8-9ae7-861ef34077d4"
                 },
                 "Materials": [
                   "materials/dev/reflectivity_30.vmat"
@@ -3540,6 +3576,7 @@
               "__guid": "637ed267-29b4-4e82-9180-a1b069af6604",
               "__enabled": true,
               "Flags": 0,
+              "ManualNeighbors": [],
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
               "OnComponentEnabled": null,
@@ -3558,7 +3595,7 @@
           "Position": "56.5995789,1557.64624,-1241.9281",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
-          "Tags": "world",
+          "Tags": "world,bridge_b_a34b1132",
           "Enabled": true,
           "NetworkMode": 1,
           "NetworkFlags": 0,
@@ -3582,7 +3619,7 @@
               "LightmapOffset": null,
               "Mesh": {
                 "Data": {
-                  "$blob": "3a3a8eb5-8aed-83e4-b1cb-fed27f549af1"
+                  "$blob": "c0f75cd7-0b51-8f5a-8153-0f0bd82a70ee"
                 },
                 "Materials": [
                   "materials/dev/reflectivity_30.vmat"
@@ -3611,6 +3648,7 @@
               "__guid": "4ab1dcb7-0793-4f05-a827-55b52dec4006",
               "__enabled": true,
               "Flags": 0,
+              "ManualNeighbors": [],
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
               "OnComponentEnabled": null,
@@ -3629,7 +3667,7 @@
           "Position": "56.5995789,1557.64624,-1241.9281",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
-          "Tags": "world",
+          "Tags": "world,bridge_b_9f4bc505",
           "Enabled": true,
           "NetworkMode": 1,
           "NetworkFlags": 0,
@@ -3653,7 +3691,7 @@
               "LightmapOffset": null,
               "Mesh": {
                 "Data": {
-                  "$blob": "c9b9188d-7fad-8f1e-a2cc-bf0cbd8aff51"
+                  "$blob": "d233b1a9-6c93-84f7-96b9-20d5bc22f87e"
                 },
                 "Materials": [
                   "materials/dev/reflectivity_30.vmat"
@@ -3682,6 +3720,7 @@
               "__guid": "ef8df9f8-8355-4a96-a980-959d8ffc625e",
               "__enabled": true,
               "Flags": 0,
+              "ManualNeighbors": [],
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
               "OnComponentEnabled": null,
@@ -3700,7 +3739,7 @@
           "Position": "56.5995789,1557.64624,-1241.9281",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
-          "Tags": "world",
+          "Tags": "world,bridge_b_99003672",
           "Enabled": true,
           "NetworkMode": 1,
           "NetworkFlags": 0,
@@ -3724,7 +3763,7 @@
               "LightmapOffset": null,
               "Mesh": {
                 "Data": {
-                  "$blob": "55f70baf-14c2-8102-9add-7c342924c6a2"
+                  "$blob": "787aae64-adc3-80c9-ba20-6eab9aed24f4"
                 },
                 "Materials": [
                   "materials/dev/reflectivity_30.vmat"
@@ -3753,6 +3792,7 @@
               "__guid": "a3305ac4-5b61-4799-8955-5cc998b77a7d",
               "__enabled": true,
               "Flags": 0,
+              "ManualNeighbors": [],
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
               "OnComponentEnabled": null,
@@ -3771,7 +3811,7 @@
           "Position": "56.5995789,1557.64624,-1241.9281",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
-          "Tags": "world",
+          "Tags": "world,bridge_b_10bece53",
           "Enabled": true,
           "NetworkMode": 1,
           "NetworkFlags": 0,
@@ -3795,7 +3835,7 @@
               "LightmapOffset": null,
               "Mesh": {
                 "Data": {
-                  "$blob": "ccd464ea-74a2-8d29-8d61-418b7bf020c2"
+                  "$blob": "2a9271d9-7abf-89ff-b58c-bb41a2d46361"
                 },
                 "Materials": [
                   "materials/dev/reflectivity_30.vmat"
@@ -3824,6 +3864,7 @@
               "__guid": "cd7a6052-e3b4-4b11-8f07-ef0e275d7b61",
               "__enabled": true,
               "Flags": 0,
+              "ManualNeighbors": [],
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
               "OnComponentEnabled": null,
@@ -3842,7 +3883,7 @@
           "Position": "56.5995789,1557.64624,-1241.9281",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
-          "Tags": "world",
+          "Tags": "world,bridge_b_de203595",
           "Enabled": true,
           "NetworkMode": 1,
           "NetworkFlags": 0,
@@ -3866,7 +3907,7 @@
               "LightmapOffset": null,
               "Mesh": {
                 "Data": {
-                  "$blob": "9e000bc5-d8e4-871a-8901-e3ed06f3132f"
+                  "$blob": "ebab39df-1230-8785-bb5b-25cd74b0624d"
                 },
                 "Materials": [
                   "materials/dev/reflectivity_30.vmat"
@@ -3895,6 +3936,7 @@
               "__guid": "569f3fc0-771b-4242-b29d-8d88e9b85e7b",
               "__enabled": true,
               "Flags": 0,
+              "ManualNeighbors": [],
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
               "OnComponentEnabled": null,
@@ -3910,10 +3952,10 @@
           "__version": 2,
           "Flags": 0,
           "Name": "da_p7",
-          "Position": "56.5995789,1557.64624,-1241.9281",
+          "Position": "20.5973511,1573.2179,-1178.87268",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
-          "Tags": "world",
+          "Tags": "world,bridge_b_04de67a2",
           "Enabled": true,
           "NetworkMode": 1,
           "NetworkFlags": 0,
@@ -3937,7 +3979,7 @@
               "LightmapOffset": null,
               "Mesh": {
                 "Data": {
-                  "$blob": "1ebef55e-1784-8308-8c14-6e1cf572e819"
+                  "$blob": "00db61c1-ef19-83d7-9b67-dd3f44a5009a"
                 },
                 "Materials": [
                   "materials/dev/reflectivity_30.vmat"
@@ -3966,6 +4008,7 @@
               "__guid": "2784255c-cc95-4ccb-bd7f-a9829de3249a",
               "__enabled": true,
               "Flags": 0,
+              "ManualNeighbors": [],
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
               "OnComponentEnabled": null,
@@ -3984,7 +4027,7 @@
           "Position": "56.5995789,1557.64624,-1241.9281",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
-          "Tags": "world",
+          "Tags": "world,bridge_b_74ff03e1",
           "Enabled": true,
           "NetworkMode": 1,
           "NetworkFlags": 0,
@@ -4008,7 +4051,7 @@
               "LightmapOffset": null,
               "Mesh": {
                 "Data": {
-                  "$blob": "c469b200-136a-8d68-a163-3626124e81cd"
+                  "$blob": "62f846da-65d4-8e70-b2c0-1d8a655c5e8a"
                 },
                 "Materials": [
                   "materials/dev/reflectivity_30.vmat"
@@ -4037,6 +4080,7 @@
               "__guid": "f6e5fbeb-10b1-4549-9985-1b40563d49ee",
               "__enabled": true,
               "Flags": 0,
+              "ManualNeighbors": [],
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
               "OnComponentEnabled": null,
@@ -4055,7 +4099,7 @@
           "Position": "56.5995789,1557.64624,-1241.92798",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
-          "Tags": "world",
+          "Tags": "world,bridge_b_68dbc668",
           "Enabled": true,
           "NetworkMode": 1,
           "NetworkFlags": 0,
@@ -4079,7 +4123,7 @@
               "LightmapOffset": null,
               "Mesh": {
                 "Data": {
-                  "$blob": "08ca59e1-ba21-8a0d-a4fb-97a05a736d5b"
+                  "$blob": "fef68488-a9a7-8d0f-ba29-a562ec403d60"
                 },
                 "Materials": [
                   "materials/dev/reflectivity_30.vmat"
@@ -4108,6 +4152,7 @@
               "__guid": "4cb94fe4-1464-4b44-96b9-07f8a7afd8a9",
               "__enabled": true,
               "Flags": 0,
+              "ManualNeighbors": [],
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
               "OnComponentEnabled": null,
@@ -4123,10 +4168,10 @@
           "__version": 2,
           "Flags": 0,
           "Name": "da_p10",
-          "Position": "56.5995789,1557.64624,-1241.92798",
+          "Position": "29.8676529,1678.00195,-1166.79138",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
-          "Tags": "world",
+          "Tags": "world,bridge_b_0f56d0a6",
           "Enabled": true,
           "NetworkMode": 1,
           "NetworkFlags": 0,
@@ -4150,7 +4195,7 @@
               "LightmapOffset": null,
               "Mesh": {
                 "Data": {
-                  "$blob": "cb97bf8a-28d3-8a8a-96cb-38afc7b631e4"
+                  "$blob": "80bd8e6c-30a2-83f9-adb6-a7252df4f520"
                 },
                 "Materials": [
                   "materials/dev/reflectivity_30.vmat"
@@ -4179,6 +4224,7 @@
               "__guid": "9d0c1d40-1b7c-42b0-abe0-575cf1203315",
               "__enabled": true,
               "Flags": 0,
+              "ManualNeighbors": [],
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
               "OnComponentEnabled": null,
@@ -4194,10 +4240,10 @@
           "__version": 2,
           "Flags": 0,
           "Name": "da_p11",
-          "Position": "56.5995789,1557.64624,-1241.92798",
+          "Position": "54.5499115,1607.41711,-1160.97473",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
-          "Tags": "world",
+          "Tags": "world,bridge_b_46f2830e",
           "Enabled": true,
           "NetworkMode": 1,
           "NetworkFlags": 0,
@@ -4221,7 +4267,7 @@
               "LightmapOffset": null,
               "Mesh": {
                 "Data": {
-                  "$blob": "692a1999-02ec-8787-b2b7-b05c518a6406"
+                  "$blob": "57989be9-f3c8-84aa-9f83-41ebf030b53d"
                 },
                 "Materials": [
                   "materials/dev/reflectivity_30.vmat"
@@ -4250,6 +4296,7 @@
               "__guid": "d465b26d-754a-4116-a907-845072331614",
               "__enabled": true,
               "Flags": 0,
+              "ManualNeighbors": [],
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
               "OnComponentEnabled": null,
@@ -4268,7 +4315,7 @@
           "Position": "56.5995789,1557.64624,-1241.92798",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
-          "Tags": "world",
+          "Tags": "world,bridge_b_524335df",
           "Enabled": true,
           "NetworkMode": 1,
           "NetworkFlags": 0,
@@ -4292,7 +4339,7 @@
               "LightmapOffset": null,
               "Mesh": {
                 "Data": {
-                  "$blob": "7e93cc00-2f62-821f-a215-6edf1535825d"
+                  "$blob": "5f3735ff-b0b6-8bb0-90a0-2ed884db78a7"
                 },
                 "Materials": [
                   "materials/dev/reflectivity_30.vmat"
@@ -4321,6 +4368,7 @@
               "__guid": "875b394c-737b-4fff-bf77-639ab4b91277",
               "__enabled": true,
               "Flags": 0,
+              "ManualNeighbors": [],
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
               "OnComponentEnabled": null,
@@ -4339,7 +4387,7 @@
           "Position": "56.5995789,1557.64624,-1241.92798",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
-          "Tags": "world",
+          "Tags": "world,bridge_b_a42f7ec0",
           "Enabled": true,
           "NetworkMode": 1,
           "NetworkFlags": 0,
@@ -4363,7 +4411,7 @@
               "LightmapOffset": null,
               "Mesh": {
                 "Data": {
-                  "$blob": "e5b1079b-3867-8b37-8bf7-ec7303669135"
+                  "$blob": "01eeb04f-b6bc-8854-9681-34b8dca0eda5"
                 },
                 "Materials": [
                   "materials/dev/reflectivity_30.vmat"
@@ -4392,6 +4440,7 @@
               "__guid": "a8a5030d-f401-4933-9a97-ede767c6f80b",
               "__enabled": true,
               "Flags": 0,
+              "ManualNeighbors": [],
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
               "OnComponentEnabled": null,
@@ -4410,7 +4459,7 @@
           "Position": "56.5995789,1557.64624,-1241.92798",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
-          "Tags": "world",
+          "Tags": "world,bridge_b_d8e95c46",
           "Enabled": true,
           "NetworkMode": 1,
           "NetworkFlags": 0,
@@ -4434,7 +4483,7 @@
               "LightmapOffset": null,
               "Mesh": {
                 "Data": {
-                  "$blob": "389f4f2c-126c-8859-90b4-41afb6e9d8ac"
+                  "$blob": "350f055d-a9a9-8859-9049-846c66dbcd51"
                 },
                 "Materials": [
                   "materials/dev/reflectivity_30.vmat"
@@ -4463,6 +4512,7 @@
               "__guid": "feb2364c-49db-4135-9c35-6e97be03894c",
               "__enabled": true,
               "Flags": 0,
+              "ManualNeighbors": [],
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
               "OnComponentEnabled": null,
@@ -4505,7 +4555,7 @@
               "LightmapOffset": null,
               "Mesh": {
                 "Data": {
-                  "$blob": "648752d4-d57b-8397-89cd-058bcc6755e8"
+                  "$blob": "d3fb6cfc-cdbe-8fb7-8dd3-a2467fbf29b9"
                 },
                 "Materials": [
                   "materials/dev/reflectivity_30.vmat"
@@ -4534,6 +4584,657 @@
               "__guid": "4e7fc409-4be6-452f-9bfa-1d36045dbfaf",
               "__enabled": true,
               "Flags": 0,
+              "ManualNeighbors": [],
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null
+            }
+          ],
+          "Children": []
+        },
+        {
+          "__guid": "1c765cc8-ba7d-4e1e-bd05-e7d82014e565",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "da_p16",
+          "Position": "56.5995789,1557.64624,-1241.92798",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "world",
+          "Enabled": true,
+          "NetworkMode": 1,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "Sandbox.MeshComponent",
+              "__guid": "bbe1e966-a83a-4ec4-8be8-58c8cb57a6df",
+              "__enabled": true,
+              "Flags": 0,
+              "ColliderFlags": 0,
+              "Collision": "Hull",
+              "Color": "1,1,1,1",
+              "DisabledInLowQuality": false,
+              "Elasticity": null,
+              "Friction": null,
+              "HideInGame": false,
+              "IsTrigger": false,
+              "LightmapOffset": null,
+              "Mesh": {
+                "Data": {
+                  "$blob": "d46b1352-645c-8a75-b6fe-74b8c6122e2f"
+                },
+                "Materials": [
+                  "materials/dev/reflectivity_30.vmat"
+                ]
+              },
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "OnObjectTriggerEnter": null,
+              "OnObjectTriggerExit": null,
+              "OnTriggerEnter": null,
+              "OnTriggerExit": null,
+              "RenderOrder": 0,
+              "RenderType": "On",
+              "RollingResistance": null,
+              "SmoothingAngle": 0,
+              "Static": false,
+              "Surface": null,
+              "SurfaceVelocity": "0,0,0"
+            },
+            {
+              "__type": "NeoSmash.SmashPlatformPiece",
+              "__guid": "8cba480e-fd1a-49f2-8700-eef82ac2b443",
+              "__enabled": true,
+              "Flags": 0,
+              "ManualNeighbors": [],
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null
+            }
+          ],
+          "Children": []
+        },
+        {
+          "__guid": "3e0a4bd8-d870-44b7-ab01-f8ed7d695180",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "da_p17",
+          "Position": "56.5995789,1557.64624,-1241.92798",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "world",
+          "Enabled": true,
+          "NetworkMode": 1,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "Sandbox.MeshComponent",
+              "__guid": "f40be9b3-e007-485e-bbfe-cb7b572d7c81",
+              "__enabled": true,
+              "Flags": 0,
+              "ColliderFlags": 0,
+              "Collision": "Hull",
+              "Color": "1,1,1,1",
+              "DisabledInLowQuality": false,
+              "Elasticity": null,
+              "Friction": null,
+              "HideInGame": false,
+              "IsTrigger": false,
+              "LightmapOffset": null,
+              "Mesh": {
+                "Data": {
+                  "$blob": "4fb6700b-8e95-8abe-a345-92aaa0069e95"
+                },
+                "Materials": [
+                  "materials/dev/reflectivity_30.vmat"
+                ]
+              },
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "OnObjectTriggerEnter": null,
+              "OnObjectTriggerExit": null,
+              "OnTriggerEnter": null,
+              "OnTriggerExit": null,
+              "RenderOrder": 0,
+              "RenderType": "On",
+              "RollingResistance": null,
+              "SmoothingAngle": 0,
+              "Static": false,
+              "Surface": null,
+              "SurfaceVelocity": "0,0,0"
+            },
+            {
+              "__type": "NeoSmash.SmashPlatformPiece",
+              "__guid": "0cd78d6c-38a3-45c5-b6f0-976613af9fbd",
+              "__enabled": true,
+              "Flags": 0,
+              "ManualNeighbors": [],
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null
+            }
+          ],
+          "Children": []
+        },
+        {
+          "__guid": "5484b2ce-4e9f-445e-b318-403f4304ff24",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "da_p18",
+          "Position": "56.5995789,1557.64624,-1241.92798",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "world",
+          "Enabled": true,
+          "NetworkMode": 1,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "Sandbox.MeshComponent",
+              "__guid": "fa69b23d-c7b6-47c3-8f41-8fbde090ef94",
+              "__enabled": true,
+              "Flags": 0,
+              "ColliderFlags": 0,
+              "Collision": "Hull",
+              "Color": "1,1,1,1",
+              "DisabledInLowQuality": false,
+              "Elasticity": null,
+              "Friction": null,
+              "HideInGame": false,
+              "IsTrigger": false,
+              "LightmapOffset": null,
+              "Mesh": {
+                "Data": {
+                  "$blob": "aae67245-5c26-8799-ba5e-c4437ef20014"
+                },
+                "Materials": [
+                  "materials/dev/reflectivity_30.vmat"
+                ]
+              },
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "OnObjectTriggerEnter": null,
+              "OnObjectTriggerExit": null,
+              "OnTriggerEnter": null,
+              "OnTriggerExit": null,
+              "RenderOrder": 0,
+              "RenderType": "On",
+              "RollingResistance": null,
+              "SmoothingAngle": 0,
+              "Static": false,
+              "Surface": null,
+              "SurfaceVelocity": "0,0,0"
+            },
+            {
+              "__type": "NeoSmash.SmashPlatformPiece",
+              "__guid": "faf9db16-1a8f-4e85-837b-af374c21f001",
+              "__enabled": true,
+              "Flags": 0,
+              "ManualNeighbors": [],
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null
+            }
+          ],
+          "Children": []
+        },
+        {
+          "__guid": "cb8f0511-7e20-47e7-b3c9-a5c5a6b4dc18",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "da_p19",
+          "Position": "56.5995789,1557.64624,-1241.92798",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "world",
+          "Enabled": true,
+          "NetworkMode": 1,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "Sandbox.MeshComponent",
+              "__guid": "a1b6daae-eb20-447b-b09c-47e81df39535",
+              "__enabled": true,
+              "Flags": 0,
+              "ColliderFlags": 0,
+              "Collision": "Hull",
+              "Color": "1,1,1,1",
+              "DisabledInLowQuality": false,
+              "Elasticity": null,
+              "Friction": null,
+              "HideInGame": false,
+              "IsTrigger": false,
+              "LightmapOffset": null,
+              "Mesh": {
+                "Data": {
+                  "$blob": "721daf5f-50c6-8169-95ce-767d8fb3660a"
+                },
+                "Materials": [
+                  "materials/dev/reflectivity_30.vmat"
+                ]
+              },
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "OnObjectTriggerEnter": null,
+              "OnObjectTriggerExit": null,
+              "OnTriggerEnter": null,
+              "OnTriggerExit": null,
+              "RenderOrder": 0,
+              "RenderType": "On",
+              "RollingResistance": null,
+              "SmoothingAngle": 0,
+              "Static": false,
+              "Surface": null,
+              "SurfaceVelocity": "0,0,0"
+            },
+            {
+              "__type": "NeoSmash.SmashPlatformPiece",
+              "__guid": "8f9b4d7a-b31f-4619-a289-e275b597ab74",
+              "__enabled": true,
+              "Flags": 0,
+              "ManualNeighbors": [],
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null
+            }
+          ],
+          "Children": []
+        },
+        {
+          "__guid": "df4017c1-8f04-48bb-9ea8-115bd6dce74a",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "da_p20",
+          "Position": "56.5995789,1557.64624,-1241.92798",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "world",
+          "Enabled": true,
+          "NetworkMode": 1,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "Sandbox.MeshComponent",
+              "__guid": "501c7947-e488-48f4-a589-f35f82b1beb7",
+              "__enabled": true,
+              "Flags": 0,
+              "ColliderFlags": 0,
+              "Collision": "Hull",
+              "Color": "1,1,1,1",
+              "DisabledInLowQuality": false,
+              "Elasticity": null,
+              "Friction": null,
+              "HideInGame": false,
+              "IsTrigger": false,
+              "LightmapOffset": null,
+              "Mesh": {
+                "Data": {
+                  "$blob": "a113689e-f802-808c-84de-9622c0f098d3"
+                },
+                "Materials": [
+                  "materials/dev/reflectivity_30.vmat"
+                ]
+              },
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "OnObjectTriggerEnter": null,
+              "OnObjectTriggerExit": null,
+              "OnTriggerEnter": null,
+              "OnTriggerExit": null,
+              "RenderOrder": 0,
+              "RenderType": "On",
+              "RollingResistance": null,
+              "SmoothingAngle": 0,
+              "Static": false,
+              "Surface": null,
+              "SurfaceVelocity": "0,0,0"
+            },
+            {
+              "__type": "NeoSmash.SmashPlatformPiece",
+              "__guid": "681e5e9b-145b-404f-a460-7e11d7739d44",
+              "__enabled": true,
+              "Flags": 0,
+              "ManualNeighbors": [
+                null
+              ],
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null
+            }
+          ],
+          "Children": []
+        },
+        {
+          "__guid": "f4918ee8-8b46-4f36-995e-3e6c8ad3412e",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "da_p21",
+          "Position": "56.5995789,1557.64624,-1241.92798",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "world",
+          "Enabled": true,
+          "NetworkMode": 1,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "Sandbox.MeshComponent",
+              "__guid": "bb4b464c-1c20-47ba-9666-847b5e96c202",
+              "__enabled": true,
+              "Flags": 0,
+              "ColliderFlags": 0,
+              "Collision": "Hull",
+              "Color": "1,1,1,1",
+              "DisabledInLowQuality": false,
+              "Elasticity": null,
+              "Friction": null,
+              "HideInGame": false,
+              "IsTrigger": false,
+              "LightmapOffset": null,
+              "Mesh": {
+                "Data": {
+                  "$blob": "00dc5c27-222f-89f5-8674-573744280bec"
+                },
+                "Materials": [
+                  "materials/dev/reflectivity_30.vmat"
+                ]
+              },
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "OnObjectTriggerEnter": null,
+              "OnObjectTriggerExit": null,
+              "OnTriggerEnter": null,
+              "OnTriggerExit": null,
+              "RenderOrder": 0,
+              "RenderType": "On",
+              "RollingResistance": null,
+              "SmoothingAngle": 0,
+              "Static": false,
+              "Surface": null,
+              "SurfaceVelocity": "0,0,0"
+            },
+            {
+              "__type": "NeoSmash.SmashPlatformPiece",
+              "__guid": "6258e149-92c3-4de3-a3b0-7d8dafa7eeb1",
+              "__enabled": true,
+              "Flags": 0,
+              "ManualNeighbors": [],
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null
+            }
+          ],
+          "Children": []
+        },
+        {
+          "__guid": "cf741482-0502-4681-895c-4470584286df",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "da_p22",
+          "Position": "56.5995789,1557.64624,-1241.92798",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "world",
+          "Enabled": true,
+          "NetworkMode": 1,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "Sandbox.MeshComponent",
+              "__guid": "af2e8196-c9a2-4854-bc11-4b34fb4b6c3f",
+              "__enabled": true,
+              "Flags": 0,
+              "ColliderFlags": 0,
+              "Collision": "Hull",
+              "Color": "1,1,1,1",
+              "DisabledInLowQuality": false,
+              "Elasticity": null,
+              "Friction": null,
+              "HideInGame": false,
+              "IsTrigger": false,
+              "LightmapOffset": null,
+              "Mesh": {
+                "Data": {
+                  "$blob": "6554408c-2cdb-8746-a7d0-b622d7e7eaca"
+                },
+                "Materials": [
+                  "materials/dev/reflectivity_30.vmat"
+                ]
+              },
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "OnObjectTriggerEnter": null,
+              "OnObjectTriggerExit": null,
+              "OnTriggerEnter": null,
+              "OnTriggerExit": null,
+              "RenderOrder": 0,
+              "RenderType": "On",
+              "RollingResistance": null,
+              "SmoothingAngle": 0,
+              "Static": false,
+              "Surface": null,
+              "SurfaceVelocity": "0,0,0"
+            },
+            {
+              "__type": "NeoSmash.SmashPlatformPiece",
+              "__guid": "780a2aa5-4981-4ef6-8e63-7e7122d8cccb",
+              "__enabled": true,
+              "Flags": 0,
+              "ManualNeighbors": [],
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null
+            }
+          ],
+          "Children": []
+        },
+        {
+          "__guid": "7ab98546-fef5-4e18-b51f-b9b622c0ca85",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "da_p23",
+          "Position": "56.5995789,1557.64624,-1241.92798",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "world",
+          "Enabled": true,
+          "NetworkMode": 1,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "Sandbox.MeshComponent",
+              "__guid": "fae1bfb5-f1cc-4b23-b75f-243b4f2c3a08",
+              "__enabled": true,
+              "Flags": 0,
+              "ColliderFlags": 0,
+              "Collision": "Hull",
+              "Color": "1,1,1,1",
+              "DisabledInLowQuality": false,
+              "Elasticity": null,
+              "Friction": null,
+              "HideInGame": false,
+              "IsTrigger": false,
+              "LightmapOffset": null,
+              "Mesh": {
+                "Data": {
+                  "$blob": "a666b386-5dc8-81bd-8f00-7d2ea93f3709"
+                },
+                "Materials": [
+                  "materials/dev/reflectivity_30.vmat"
+                ]
+              },
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "OnObjectTriggerEnter": null,
+              "OnObjectTriggerExit": null,
+              "OnTriggerEnter": null,
+              "OnTriggerExit": null,
+              "RenderOrder": 0,
+              "RenderType": "On",
+              "RollingResistance": null,
+              "SmoothingAngle": 0,
+              "Static": false,
+              "Surface": null,
+              "SurfaceVelocity": "0,0,0"
+            },
+            {
+              "__type": "NeoSmash.SmashPlatformPiece",
+              "__guid": "a54bfbd2-6054-4cde-a92a-f52cc19b8e9a",
+              "__enabled": true,
+              "Flags": 0,
+              "ManualNeighbors": [],
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null
+            }
+          ],
+          "Children": []
+        },
+        {
+          "__guid": "be419f9a-482c-4b92-949e-4234d6891243",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "da_p24",
+          "Position": "56.5995789,1557.64624,-1241.9281",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "world",
+          "Enabled": true,
+          "NetworkMode": 1,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "Sandbox.MeshComponent",
+              "__guid": "a2444ada-06cb-48a3-8f00-c163355b548e",
+              "__enabled": true,
+              "Flags": 0,
+              "ColliderFlags": 0,
+              "Collision": "Hull",
+              "Color": "1,1,1,1",
+              "DisabledInLowQuality": false,
+              "Elasticity": null,
+              "Friction": null,
+              "HideInGame": false,
+              "IsTrigger": false,
+              "LightmapOffset": null,
+              "Mesh": {
+                "Data": {
+                  "$blob": "a7b11ad2-0394-839e-82ce-9fa1b7267f73"
+                },
+                "Materials": [
+                  "materials/dev/reflectivity_30.vmat"
+                ]
+              },
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "OnObjectTriggerEnter": null,
+              "OnObjectTriggerExit": null,
+              "OnTriggerEnter": null,
+              "OnTriggerExit": null,
+              "RenderOrder": 0,
+              "RenderType": "On",
+              "RollingResistance": null,
+              "SmoothingAngle": 0,
+              "Static": false,
+              "Surface": null,
+              "SurfaceVelocity": "0,0,0"
+            },
+            {
+              "__type": "NeoSmash.SmashPlatformPiece",
+              "__guid": "c35d8a6b-7689-4aa4-ac4e-bec16a414abe",
+              "__enabled": true,
+              "Flags": 0,
+              "ManualNeighbors": [],
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
               "OnComponentEnabled": null,

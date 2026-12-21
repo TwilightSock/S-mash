@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-21T05:42:14.3908006Z",
+  "savedAt": "2026-12-21T08:43:29.5882957Z",
   "objects": {
     "b_2bef4236": {
       "name": "Kill Trigger",
@@ -557,14 +557,14 @@
         "roll": 0
       }
     },
-    "b_e52fbeb7": {
+    "b_941919b4": {
       "name": "da_p1",
       "vertexCount": 8,
-      "faceCount": 4,
+      "faceCount": 8,
       "position": {
         "x": 137.38861,
         "y": 1424.6658,
-        "z": 1269.3456
+        "z": 1341.6014
       },
       "rotation": {
         "pitch": -0,
@@ -572,14 +572,14 @@
         "roll": 0
       }
     },
-    "b_5b4c8378": {
+    "b_a34b1132": {
       "name": "da_p2",
       "vertexCount": 8,
-      "faceCount": 4,
+      "faceCount": 6,
       "position": {
         "x": 137.38861,
         "y": 1424.6658,
-        "z": 1269.3456
+        "z": 1341.6014
       },
       "rotation": {
         "pitch": -0,
@@ -587,14 +587,14 @@
         "roll": 0
       }
     },
-    "b_fb7bff65": {
+    "b_9f4bc505": {
       "name": "da_p3",
       "vertexCount": 28,
-      "faceCount": 24,
+      "faceCount": 26,
       "position": {
         "x": 137.38861,
         "y": 1424.6658,
-        "z": 1269.3456
+        "z": 1341.6014
       },
       "rotation": {
         "pitch": -0,
@@ -602,14 +602,14 @@
         "roll": 0
       }
     },
-    "b_f8bf043d": {
+    "b_99003672": {
       "name": "da_p4",
       "vertexCount": 28,
-      "faceCount": 24,
+      "faceCount": 26,
       "position": {
         "x": 137.38861,
         "y": 1424.6658,
-        "z": 1269.3456
+        "z": 1341.6014
       },
       "rotation": {
         "pitch": -0,
@@ -617,14 +617,14 @@
         "roll": 0
       }
     },
-    "b_3a8159d2": {
+    "b_10bece53": {
       "name": "da_p5",
       "vertexCount": 8,
-      "faceCount": 4,
+      "faceCount": 8,
       "position": {
         "x": 137.38861,
         "y": 1424.6658,
-        "z": 1269.3456
+        "z": 1341.6014
       },
       "rotation": {
         "pitch": -0,
@@ -632,14 +632,14 @@
         "roll": 0
       }
     },
-    "b_99272e40": {
+    "b_de203595": {
       "name": "da_p6",
       "vertexCount": 28,
-      "faceCount": 24,
+      "faceCount": 26,
       "position": {
         "x": 137.38861,
         "y": 1424.6658,
-        "z": 1269.3456
+        "z": 1341.6014
       },
       "rotation": {
         "pitch": -0,
@@ -647,14 +647,14 @@
         "roll": 0
       }
     },
-    "b_80f7c94b": {
+    "b_04de67a2": {
       "name": "da_p7",
       "vertexCount": 28,
-      "faceCount": 24,
+      "faceCount": 26,
       "position": {
-        "x": 137.38861,
-        "y": 1424.6658,
-        "z": 1269.3456
+        "x": 101.38638,
+        "y": 1440.2374,
+        "z": 1404.6569
       },
       "rotation": {
         "pitch": -0,
@@ -662,14 +662,14 @@
         "roll": 0
       }
     },
-    "b_9641d3dd": {
+    "b_74ff03e1": {
       "name": "da_p8",
       "vertexCount": 8,
-      "faceCount": 4,
+      "faceCount": 7,
       "position": {
         "x": 137.38861,
         "y": 1424.6658,
-        "z": 1269.3456
+        "z": 1341.6014
       },
       "rotation": {
         "pitch": -0,
@@ -677,14 +677,14 @@
         "roll": 0
       }
     },
-    "b_1e3279f3": {
+    "b_68dbc668": {
       "name": "da_p9",
       "vertexCount": 8,
-      "faceCount": 3,
+      "faceCount": 6,
       "position": {
         "x": 137.38861,
         "y": 1424.6658,
-        "z": 1269.3457
+        "z": 1341.6016
       },
       "rotation": {
         "pitch": -0,
@@ -692,14 +692,14 @@
         "roll": 0
       }
     },
-    "b_15887cf1": {
+    "b_0f56d0a6": {
       "name": "da_p10",
-      "vertexCount": 32,
-      "faceCount": 21,
+      "vertexCount": 28,
+      "faceCount": 18,
       "position": {
-        "x": 137.38861,
-        "y": 1424.6658,
-        "z": 1269.3457
+        "x": 110.656685,
+        "y": 1545.0215,
+        "z": 1416.7382
       },
       "rotation": {
         "pitch": -0,
@@ -707,14 +707,14 @@
         "roll": 0
       }
     },
-    "b_4fecf047": {
+    "b_46f2830e": {
       "name": "da_p11",
       "vertexCount": 28,
       "faceCount": 18,
       "position": {
-        "x": 137.38861,
-        "y": 1424.6658,
-        "z": 1269.3457
+        "x": 135.33894,
+        "y": 1474.4366,
+        "z": 1422.5548
       },
       "rotation": {
         "pitch": -0,
@@ -722,14 +722,164 @@
         "roll": 0
       }
     },
-    "b_256777ab": {
+    "b_524335df": {
       "name": "da_p12",
       "vertexCount": 8,
+      "faceCount": 7,
+      "position": {
+        "x": 137.38861,
+        "y": 1424.6658,
+        "z": 1341.6016
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_a42f7ec0": {
+      "name": "da_p13",
+      "vertexCount": 24,
+      "faceCount": 27,
+      "position": {
+        "x": 137.38861,
+        "y": 1424.6658,
+        "z": 1341.6016
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_d8e95c46": {
+      "name": "da_p14",
+      "vertexCount": 32,
+      "faceCount": 36,
+      "position": {
+        "x": 137.38861,
+        "y": 1424.6658,
+        "z": 1341.6016
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_22f06c77": {
+      "name": "da_p15",
+      "vertexCount": 6,
+      "faceCount": 7,
+      "position": {
+        "x": 137.38861,
+        "y": 1424.6658,
+        "z": 1341.6016
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_b260bc33": {
+      "name": "da_p8.002",
+      "vertexCount": 8,
+      "faceCount": 8,
+      "position": {
+        "x": 137.38861,
+        "y": 1424.6658,
+        "z": 1341.6014
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_9b2dfa95": {
+      "name": "da_p10.001",
+      "vertexCount": 12,
+      "faceCount": 6,
+      "position": {
+        "x": 137.38861,
+        "y": 1424.6658,
+        "z": 1341.6016
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_f6dcda0c": {
+      "name": "da_p9.001",
+      "vertexCount": 8,
+      "faceCount": 4,
+      "position": {
+        "x": 137.38861,
+        "y": 1424.6658,
+        "z": 1341.6016
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_b8d25210": {
+      "name": "da_p9.002",
+      "vertexCount": 8,
+      "faceCount": 5,
+      "position": {
+        "x": 137.38861,
+        "y": 1424.6658,
+        "z": 1341.6016
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_34cc5562": {
+      "name": "da_p9.003",
+      "vertexCount": 8,
+      "faceCount": 4,
+      "position": {
+        "x": 137.38861,
+        "y": 1424.6658,
+        "z": 1341.6016
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_1011887e": {
+      "name": "da_p9.004",
+      "vertexCount": 8,
+      "faceCount": 4,
+      "position": {
+        "x": 137.38861,
+        "y": 1424.6658,
+        "z": 1341.6016
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_ac8a5ce0": {
+      "name": "da_p9.005",
+      "vertexCount": 12,
       "faceCount": 3,
       "position": {
         "x": 137.38861,
         "y": 1424.6658,
-        "z": 1269.3457
+        "z": 1341.6016
       },
       "rotation": {
         "pitch": -0,
@@ -737,44 +887,29 @@
         "roll": 0
       }
     },
-    "b_a339fa8a": {
-      "name": "da_p13",
-      "vertexCount": 24,
-      "faceCount": 15,
-      "position": {
-        "x": 137.38861,
-        "y": 1424.6658,
-        "z": 1269.3457
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_16a7990a": {
-      "name": "da_p14",
-      "vertexCount": 32,
-      "faceCount": 21,
-      "position": {
-        "x": 137.38861,
-        "y": 1424.6658,
-        "z": 1269.3457
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_07b15892": {
-      "name": "da_p15",
+    "b_80aca2e4": {
+      "name": "da_p10.002",
       "vertexCount": 8,
       "faceCount": 3,
       "position": {
         "x": 137.38861,
         "y": 1424.6658,
-        "z": 1269.3457
+        "z": 1341.6016
+      },
+      "rotation": {
+        "pitch": -0,
+        "yaw": 0,
+        "roll": 0
+      }
+    },
+    "b_ab43502d": {
+      "name": "da_p15.001",
+      "vertexCount": 6,
+      "faceCount": 7,
+      "position": {
+        "x": 137.38861,
+        "y": 1424.6658,
+        "z": 1341.6016
       },
       "rotation": {
         "pitch": -0,

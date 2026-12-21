@@ -21,6 +21,27 @@ public sealed class SmashPlatformPiece : Component
 		initialLocalTransform = LocalTransform;
 	}
 
+	protected override void DrawGizmos()
+	{
+		if ( !Gizmo.IsSelected && !Gizmo.IsChildSelected ) return;
+
+		var bounds = GetWorldPieceBounds();
+
+		Gizmo.Transform = global::Transform.Zero;
+		Gizmo.Draw.Color = Color.Yellow;
+		Gizmo.Draw.LineThickness = 3f;
+		Gizmo.Draw.LineBBox( bounds );
+
+		Gizmo.Draw.Color = Color.Yellow.WithAlpha( 0.18f );
+		Gizmo.Draw.SolidBox( bounds );
+
+		var platform = Components.GetInAncestors<SmashPlatform>();
+		if ( platform.IsValid() && platform.ShowDebugGizmos )
+		{
+			platform.DrawPieceNeighborhoodGizmos( this );
+		}
+	}
+
 	internal void CacheInitialBounds()
 	{
 		if ( !ParentPlatform.IsValid() ) return;
@@ -69,10 +90,6 @@ public sealed class SmashPlatformPiece : Component
 		InitialLocalBounds = found ? box : BBox.FromPositionAndSize( platformTx.PointToLocal( WorldPosition ), 16f );
 	}
 
-	/// <summary>
-	/// Возвращает реальные вершины меша. Для выгнутых/вогнутых мешей (PolygonMesh)
-	/// соседние секции арки всегда делят минимум 4 общих вершины вдоль стыковочной грани!
-	/// </summary>
 	internal List<Vector3> GetMeshVerticesWorld()
 	{
 		var points = new List<Vector3>();
