@@ -5,6 +5,9 @@ namespace NeoSmash;
 [Title( "Smash Platform Piece" )]
 public sealed class SmashPlatformPiece : Component
 {
+	[Property, Title( "Manual Neighbors (optional)" )]
+	public List<SmashPlatformPiece> ManualNeighbors { get; set; } = new();
+
 	public SmashPlatform ParentPlatform { get; private set; }
 	public bool IsDetached { get; private set; }
 	public SmashPlatformPiece GroupRoot { get; private set; }
@@ -67,14 +70,13 @@ public sealed class SmashPlatformPiece : Component
 	}
 
 	/// <summary>
-	/// Генерирует плотное облако точек по реальной поверхности меша/коллайдера,
-	/// используя трассировку/проекцию на коллайдеры и вершины PolygonMesh.
+	/// Возвращает реальные вершины меша. Для выгнутых/вогнутых мешей (PolygonMesh)
+	/// соседние секции арки всегда делят минимум 4 общих вершины вдоль стыковочной грани!
 	/// </summary>
-	internal List<Vector3> GetDenseSurfacePoints()
+	internal List<Vector3> GetMeshVerticesWorld()
 	{
 		var points = new List<Vector3>();
 
-		// 1. Вершины PolygonMesh + все отрезки между вершинами одной грани/меша
 		foreach ( var meshComp in Components.GetAll<MeshComponent>( FindMode.EverythingInSelfAndDescendants ) )
 		{
 			if ( meshComp.Components.GetInAncestorsOrSelf<SmashPlatformPiece>() != this )
@@ -84,69 +86,14 @@ public sealed class SmashPlatformPiece : Component
 			if ( poly is not null )
 			{
 				var tx = meshComp.WorldTransform;
-				var worldVerts = poly.GetVertexPositions()
-					.Select( v => tx.PointToWorld( v ) )
-					.ToList();
-
-				points.AddRange( worldVerts );
-
-				for ( int i = 0; i < worldVerts.Count; i++ )
+				foreach ( var v in poly.GetVertexPositions() )
 				{
-					for ( int j = i + 1; j < worldVerts.Count; j++ )
-					{
-						AddEdgeSamples( points, worldVerts[i], worldVerts[j] );
-					}
+					points.Add( tx.PointToWorld( v ) );
 				}
 			}
-		}
-
-		// 2. Плотная 3D-сетка по реальной поверхности коллайдеров через FindClosestPoint
-		var bounds = GetWorldPieceBounds();
-		var colliders = Components.GetAll<Collider>( FindMode.EverythingInSelfAndDescendants )
-			.Where( c => c.Components.GetInAncestorsOrSelf<SmashPlatformPiece>() == this )
-			.ToList();
-
-		if ( colliders.Count > 0 )
-		{
-			int steps = 10;
-			for ( int ix = 0; ix <= steps; ix++ )
-			for ( int iy = 0; iy <= steps; iy++ )
-			for ( int iz = 0; iz <= steps; iz++ )
-			{
-				var pt = new Vector3(
-					MathX.Lerp( bounds.Mins.x, bounds.Maxs.x, ix / (float)steps ),
-					MathX.Lerp( bounds.Mins.y, bounds.Maxs.y, iy / (float)steps ),
-					MathX.Lerp( bounds.Mins.z, bounds.Maxs.z, iz / (float)steps )
-				);
-
-				foreach ( var col in colliders )
-				{
-					var closest = col.FindClosestPoint( pt );
-					if ( closest.DistanceSquared( pt ) <= 16f )
-					{
-						points.Add( closest );
-						break;
-					}
-				}
-			}
-		}
-
-		if ( points.Count == 0 )
-		{
-			points.Add( bounds.Center );
 		}
 
 		return points;
-	}
-
-	private static void AddEdgeSamples( List<Vector3> list, Vector3 a, Vector3 b )
-	{
-		float len = a.Distance( b );
-		int subdivisions = Math.Clamp( (int)(len / 12f), 2, 16 );
-		for ( int s = 1; s < subdivisions; s++ )
-		{
-			list.Add( Vector3.Lerp( a, b, s / (float)subdivisions ) );
-		}
 	}
 
 	internal BBox GetWorldPieceBounds()

@@ -16,8 +16,8 @@ public sealed class SmashPlatform : Component
 	[Property, Range( 0f, 1f ), Title( "Chain Break Chance (0..1)" )]
 	public float ChainBreakChance { get; set; } = 0.45f;
 
-	[Property, Title( "Contact Tolerance (units)" )]
-	public float NeighborPadding { get; set; } = 4f;
+	[Property, Title( "Vertex Weld Tolerance (units)" )]
+	public float NeighborPadding { get; set; } = 2.0f;
 
 	[Property, Title( "Minimum Shared Edge Span" )]
 	public float MinSharedEdgeLength { get; set; } = 6f;
@@ -59,32 +59,50 @@ public sealed class SmashPlatform : Component
 		BuildFaceAdjacencyGraph();
 	}
 
+	/// <summary>
+	/// Точный топологический поиск соседей по общим вершинам стыка!
+	/// Когда в редакторе Hammer/Scene режут арку или платформу на куски:
+	/// - Соседи по общей грани ВСЕГДА имеют минимум 3 (обычно 4) совпадающие вершины вдоль всей плоскости шва.
+	/// - Диагональные куски делят только 2 вершины (1 ребро-шарнир) или 1 вершину.
+	/// - Куски через щель делят 0 вершин.
+	/// </summary>
 	private void BuildFaceAdjacencyGraph()
 	{
 		faceAdjacency.Clear();
-		var sampleCache = new Dictionary<SmashPlatformPiece, List<Vector3>>();
+		var vertCache = new Dictionary<SmashPlatformPiece, List<Vector3>>();
 
 		foreach ( var p in allPieces )
 		{
 			if ( p.IsValid() )
 			{
 				faceAdjacency[p] = new HashSet<SmashPlatformPiece>();
-				sampleCache[p] = p.GetDenseSurfacePoints();
+				vertCache[p] = DeduplicatePoints( p.GetMeshVerticesWorld(), 0.25f );
 			}
 		}
 
-		float maxGapSq = MathF.Pow( Math.Max( 1.5f, NeighborPadding ), 2f );
-		float minSpanSq = MathF.Pow( Math.Max( 3f, MinSharedEdgeLength ), 2f );
+		// 1. Сначала добавляем ручные связи, если пользователь задал их в инспекторе
+		foreach ( var p in allPieces )
+		{
+			if ( !p.IsValid() || p.ManualNeighbors is null ) continue;
+			foreach ( var m in p.ManualNeighbors )
+			{
+				if ( m.IsValid() && m != p && faceAdjacency.ContainsKey( m ) )
+				{
+					faceAdjacency[p].Add( m );
+					faceAdjacency[m].Add( p );
+				}
+			}
+		}
+
+		float weldTolSq = MathF.Pow( Math.Max( 0.5f, NeighborPadding ), 2f );
+		float minSpanSq = MathF.Pow( Math.Max( 2f, MinSharedEdgeLength ), 2f );
 
 		for ( int i = 0; i < allPieces.Count; i++ )
 		{
 			var a = allPieces[i];
 			if ( !a.IsValid() ) continue;
 
-			var ptsA = sampleCache[a];
-			var colsA = a.Components.GetAll<Collider>( FindMode.EverythingInSelfAndDescendants )
-				.Where( c => c.Components.GetInAncestorsOrSelf<SmashPlatformPiece>() == a )
-				.ToList();
+			var vertsA = vertCache[a];
 
 			for ( int j = i + 1; j < allPieces.Count; j++ )
 			{
@@ -94,52 +112,90 @@ public sealed class SmashPlatform : Component
 				if ( !a.InitialLocalBounds.Grow( NeighborPadding + 2f ).Overlaps( b.InitialLocalBounds ) )
 					continue;
 
-				var ptsB = sampleCache[b];
-				var colsB = b.Components.GetAll<Collider>( FindMode.EverythingInSelfAndDescendants )
-					.Where( c => c.Components.GetInAncestorsOrSelf<SmashPlatformPiece>() == b )
-					.ToList();
+				var vertsB = vertCache[b];
 
-				var contactPoints = new List<Vector3>();
-
-				foreach ( var pt in ptsA )
+				// Если оба куска имеют PolygonMesh — проверяем точное совпадение вершин на стыковочной грани!
+				if ( vertsA.Count >= 3 && vertsB.Count >= 3 )
 				{
-					if ( IsPointTouchingPiece( pt, colsB, ptsB, maxGapSq ) )
-						contactPoints.Add( pt );
+					var sharedVerts = new List<Vector3>();
+					foreach ( var va in vertsA )
+					{
+						foreach ( var vb in vertsB )
+						{
+							if ( va.DistanceSquared( vb ) <= weldTolSq )
+							{
+								sharedVerts.Add( (va + vb) * 0.5f );
+								break;
+							}
+						}
+					}
+
+					// Минимум 3 общие вершины, не лежащие на одной прямой (образуют грань, а не ребро/точку)
+					if ( sharedVerts.Count >= 3 && HasRealFaceContact( sharedVerts, minSpanSq ) )
+					{
+						faceAdjacency[a].Add( b );
+						faceAdjacency[b].Add( a );
+					}
 				}
-
-				foreach ( var pt in ptsB )
+				else
 				{
-					if ( IsPointTouchingPiece( pt, colsA, ptsA, maxGapSq ) )
-						contactPoints.Add( pt );
-				}
-
-				if ( HasRealFaceContact( contactPoints, minSpanSq ) )
-				{
-					faceAdjacency[a].Add( b );
-					faceAdjacency[b].Add( a );
+					// Запасной вариант для обычных BoxCollider/Model без PolygonMesh
+					if ( AreInitialFaceNeighborsByBBox( a.InitialLocalBounds, b.InitialLocalBounds ) )
+					{
+						faceAdjacency[a].Add( b );
+						faceAdjacency[b].Add( a );
+					}
 				}
 			}
 		}
 	}
 
-	private static bool IsPointTouchingPiece( Vector3 pt, List<Collider> targetCols, List<Vector3> targetPts, float maxGapSq )
+	private static List<Vector3> DeduplicatePoints( List<Vector3> raw, float eps )
 	{
-		if ( targetCols.Count > 0 )
+		var result = new List<Vector3>();
+		float epsSq = eps * eps;
+		foreach ( var p in raw )
 		{
-			foreach ( var col in targetCols )
+			bool exists = false;
+			foreach ( var existing in result )
 			{
-				if ( col.FindClosestPoint( pt ).DistanceSquared( pt ) <= maxGapSq )
-					return true;
+				if ( existing.DistanceSquared( p ) <= epsSq )
+				{
+					exists = true;
+					break;
+				}
 			}
-			return false;
+			if ( !exists ) result.Add( p );
 		}
+		return result;
+	}
 
-		foreach ( var t in targetPts )
-		{
-			if ( t.DistanceSquared( pt ) <= maxGapSq )
-				return true;
-		}
-		return false;
+	private bool AreInitialFaceNeighborsByBBox( BBox localA, BBox localB )
+	{
+		var pad = Math.Max( 1f, NeighborPadding );
+		var minContact = Math.Max( 1f, MinSharedEdgeLength );
+
+		if ( !localA.Grow( pad ).Overlaps( localB ) )
+			return false;
+
+		float overlapX = MathF.Min( localA.Maxs.x, localB.Maxs.x ) - MathF.Max( localA.Mins.x, localB.Mins.x );
+		float overlapY = MathF.Min( localA.Maxs.y, localB.Maxs.y ) - MathF.Max( localA.Mins.y, localB.Mins.y );
+		float overlapZ = MathF.Min( localA.Maxs.z, localB.Maxs.z ) - MathF.Max( localA.Mins.z, localB.Mins.z );
+
+		float minSizeX = MathF.Min( localA.Size.x, localB.Size.x );
+		float minSizeY = MathF.Min( localA.Size.y, localB.Size.y );
+		float minSizeZ = MathF.Min( localA.Size.z, localB.Size.z );
+
+		float reqX = MathF.Min( minContact, MathF.Max( 0.5f, minSizeX * 0.4f ) );
+		float reqY = MathF.Min( minContact, MathF.Max( 0.5f, minSizeY * 0.4f ) );
+		float reqZ = MathF.Min( minContact, MathF.Max( 0.5f, minSizeZ * 0.4f ) );
+
+		int significantAxes = 0;
+		if ( overlapX >= reqX ) significantAxes++;
+		if ( overlapY >= reqY ) significantAxes++;
+		if ( overlapZ >= reqZ ) significantAxes++;
+
+		return significantAxes >= 2;
 	}
 
 	private static bool HasRealFaceContact( List<Vector3> pts, float minSpanSq )
