@@ -25,6 +25,9 @@ public sealed class SmashPlatform : Component
 	[Property, Title( "Split Cooldown (sec)" )]
 	public float SplitCooldown { get; set; } = 0.15f;
 
+	[Property, Group( "Debug" ), Title( "Show Connection Gizmos" )]
+	public bool ShowDebugGizmos { get; set; } = true;
+
 	private Transform home;
 	private readonly List<SmashPlatformPiece> allPieces = new();
 	private readonly Dictionary<SmashPlatformPiece, TimeSince> lastSplitTime = new();
@@ -45,6 +48,53 @@ public sealed class SmashPlatform : Component
 		EnsureAdjacencyBuilt();
 	}
 
+	protected override void DrawGizmos()
+	{
+		if ( !ShowDebugGizmos || !Gizmo.IsSelected ) return;
+
+		var pieces = Components.GetAll<SmashPlatformPiece>( FindMode.EverythingInDescendants ).ToList();
+		if ( pieces.Count == 0 ) return;
+
+		if ( !Game.IsPlaying )
+		{
+			allPieces.Clear();
+			allPieces.AddRange( pieces );
+			adjacencyBuilt = false;
+			EnsureAdjacencyBuilt();
+		}
+		else
+		{
+			EnsureAdjacencyBuilt();
+		}
+
+		Gizmo.Transform = global::Transform.Zero;
+
+		foreach ( var kvp in faceAdjacency )
+		{
+			var a = kvp.Key;
+			if ( !a.IsValid() ) continue;
+
+			var centerA = a.GetWorldPieceBounds().Center;
+			int neighborCount = kvp.Value.Count( n => n.IsValid() );
+
+			Gizmo.Draw.Color = neighborCount > 0 ? Color.Green : Color.Red;
+			Gizmo.Draw.SolidSphere( centerA, 3.5f );
+
+			foreach ( var b in kvp.Value )
+			{
+				if ( !b.IsValid() || a.GameObject.Id.CompareTo( b.GameObject.Id ) >= 0 ) continue;
+
+				var centerB = b.GetWorldPieceBounds().Center;
+				bool isManual = (a.ManualNeighbors is not null && a.ManualNeighbors.Contains( b ))
+					|| (b.ManualNeighbors is not null && b.ManualNeighbors.Contains( a ));
+
+				Gizmo.Draw.Color = isManual ? Color.Cyan : Color.Green;
+				Gizmo.Draw.LineThickness = 2.5f;
+				Gizmo.Draw.Line( centerA, centerB );
+			}
+		}
+	}
+
 	private void EnsureAdjacencyBuilt()
 	{
 		if ( adjacencyBuilt ) return;
@@ -59,17 +109,11 @@ public sealed class SmashPlatform : Component
 		BuildFaceAdjacencyGraph();
 	}
 
-	/// <summary>
-	/// Точный топологический поиск соседей по общим вершинам стыка!
-	/// Когда в редакторе Hammer/Scene режут арку или платформу на куски:
-	/// - Соседи по общей грани ВСЕГДА имеют минимум 3 (обычно 4) совпадающие вершины вдоль всей плоскости шва.
-	/// - Диагональные куски делят только 2 вершины (1 ребро-шарнир) или 1 вершину.
-	/// - Куски через щель делят 0 вершин.
-	/// </summary>
 	private void BuildFaceAdjacencyGraph()
 	{
 		faceAdjacency.Clear();
 		var vertCache = new Dictionary<SmashPlatformPiece, List<Vector3>>();
+		var colCache = new Dictionary<SmashPlatformPiece, List<Collider>>();
 
 		foreach ( var p in allPieces )
 		{
@@ -77,10 +121,12 @@ public sealed class SmashPlatform : Component
 			{
 				faceAdjacency[p] = new HashSet<SmashPlatformPiece>();
 				vertCache[p] = DeduplicatePoints( p.GetMeshVerticesWorld(), 0.25f );
+				colCache[p] = p.Components.GetAll<Collider>( FindMode.EverythingInSelfAndDescendants )
+					.Where( c => c.Components.GetInAncestorsOrSelf<SmashPlatformPiece>() == p )
+					.ToList();
 			}
 		}
 
-		// 1. Сначала добавляем ручные связи, если пользователь задал их в инспекторе
 		foreach ( var p in allPieces )
 		{
 			if ( !p.IsValid() || p.ManualNeighbors is null ) continue;
@@ -103,6 +149,7 @@ public sealed class SmashPlatform : Component
 			if ( !a.IsValid() ) continue;
 
 			var vertsA = vertCache[a];
+			var colsA = colCache[a];
 
 			for ( int j = i + 1; j < allPieces.Count; j++ )
 			{
@@ -113,25 +160,18 @@ public sealed class SmashPlatform : Component
 					continue;
 
 				var vertsB = vertCache[b];
+				var colsB = colCache[b];
 
-				// Если оба куска имеют PolygonMesh — проверяем точное совпадение вершин на стыковочной грани!
 				if ( vertsA.Count >= 3 && vertsB.Count >= 3 )
 				{
-					var sharedVerts = new List<Vector3>();
-					foreach ( var va in vertsA )
-					{
-						foreach ( var vb in vertsB )
-						{
-							if ( va.DistanceSquared( vb ) <= weldTolSq )
-							{
-								sharedVerts.Add( (va + vb) * 0.5f );
-								break;
-							}
-						}
-					}
+					var sharedPoints = new List<Vector3>();
 
-					// Минимум 3 общие вершины, не лежащие на одной прямой (образуют грань, а не ребро/точку)
-					if ( sharedVerts.Count >= 3 && HasRealFaceContact( sharedVerts, minSpanSq ) )
+					CollectContactVertices( vertsA, vertsB, colsB, weldTolSq, sharedPoints );
+					CollectContactVertices( vertsB, vertsA, colsA, weldTolSq, sharedPoints );
+
+					var uniqueShared = DeduplicatePoints( sharedPoints, 0.5f );
+
+					if ( uniqueShared.Count >= 3 && HasRealFaceContact( uniqueShared, minSpanSq ) )
 					{
 						faceAdjacency[a].Add( b );
 						faceAdjacency[b].Add( a );
@@ -139,12 +179,46 @@ public sealed class SmashPlatform : Component
 				}
 				else
 				{
-					// Запасной вариант для обычных BoxCollider/Model без PolygonMesh
 					if ( AreInitialFaceNeighborsByBBox( a.InitialLocalBounds, b.InitialLocalBounds ) )
 					{
 						faceAdjacency[a].Add( b );
 						faceAdjacency[b].Add( a );
 					}
+				}
+			}
+		}
+	}
+
+	private static void CollectContactVertices(
+		List<Vector3> sourceVerts,
+		List<Vector3> targetVerts,
+		List<Collider> targetCols,
+		float weldTolSq,
+		List<Vector3> outContacts )
+	{
+		foreach ( var va in sourceVerts )
+		{
+			bool matched = false;
+
+			foreach ( var vb in targetVerts )
+			{
+				if ( va.DistanceSquared( vb ) <= weldTolSq )
+				{
+					outContacts.Add( (va + vb) * 0.5f );
+					matched = true;
+					break;
+				}
+			}
+
+			if ( matched ) continue;
+
+			foreach ( var col in targetCols )
+			{
+				var closest = col.FindClosestPoint( va );
+				if ( closest.DistanceSquared( va ) <= weldTolSq )
+				{
+					outContacts.Add( (va + closest) * 0.5f );
+					break;
 				}
 			}
 		}
