@@ -280,7 +280,7 @@
               "Parameters": {}
             },
             "AnimationGraph": null,
-            "BodyGroups": 341,
+            "BodyGroups": 2396161,
             "BoneMergeTarget": null,
             "CreateAttachments": false,
             "CreateBoneObjects": false,
@@ -292,8 +292,8 @@
             "MaterialOverride": null,
             "Materials": null,
             "Model": {
-              "Id": "2b1d7f12-4b7c-415a-81c0-1b3097571fdf",
-              "Path": "models/citizen/citizen.vmdl"
+              "Id": "318496b2-dea3-4b17-af27-b0657ee2ab94",
+              "Path": "models/citizen_human/human.vmdl"
             },
             "Morphs": {},
             "OnComponentDestroy": null,
@@ -302,7 +302,11 @@
             "OnComponentFixedUpdate": null,
             "OnComponentStart": null,
             "OnComponentUpdate": null,
-            "Parameters": {},
+            "Parameters": {
+              "floats": {
+                "scale_heel": 0
+              }
+            },
             "PlaybackRate": 1,
             "RenderOptions": {
               "GameLayer": true,
@@ -318,6 +322,31 @@
             },
             "Tint": "1,1,1,1",
             "UseAnimGraph": true
+          },
+          {
+            "__type": "Sandbox.Dresser",
+            "__guid": "3a26fc20-cadd-4d6b-82f8-22358a3848bf",
+            "__enabled": true,
+            "Flags": 0,
+            "BodyTarget": {
+              "_type": "component",
+              "component_id": "67a718e7-4d72-41ea-8149-41465c961d1f",
+              "go": "f5f8f558-47e5-4dcb-9070-1c6a99ec8b1e",
+              "component_type": "SkinnedModelRenderer"
+            },
+            "Clothing": [],
+            "EyeColor": 0,
+            "ManualAge": 0.5,
+            "ManualTint": 0.5,
+            "OnComponentDestroy": null,
+            "OnComponentDisabled": null,
+            "OnComponentEnabled": null,
+            "OnComponentFixedUpdate": null,
+            "OnComponentStart": null,
+            "OnComponentUpdate": null,
+            "RemoveUnownedItems": true,
+            "Source": "OwnerConnection",
+            "WorkshopItems": []
           }
         ],
         "Children": []

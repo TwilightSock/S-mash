@@ -8,7 +8,6 @@ public sealed class SmashPlayer : Component
 
 	[Sync( SyncFlags.FromHost )] public SmashTeam Team { get; private set; }
 	[Sync( SyncFlags.FromHost )] public string PlayerName { get; set; }
-	[Sync( SyncFlags.FromHost )] public int SelectedModelIndex { get; set; } = 0;
 	[Sync( SyncFlags.FromHost )] public TimeUntil NextShot { get; set; }
 	[Sync( SyncFlags.FromHost )] public bool HasLauncher { get; set; }
 	[Sync( SyncFlags.FromHost )] public int RocketAmmo { get; set; }
@@ -36,12 +35,15 @@ public sealed class SmashPlayer : Component
 	private TimeSince timeSinceSpawned;
 	private Model prefabModel;
 	private Color prefabTint;
+	private bool dresserApplied;
 
 	protected override void OnStart()
 	{
 		var renderer = ResolveRenderer();
 		prefabModel = renderer?.Model;
 		prefabTint = renderer?.Tint ?? Color.White;
+		EnsureDresser( renderer );
+
 		spectatorAngles = WorldRotation.Angles();
 		if ( Controller.IsValid() )
 		{
@@ -57,6 +59,17 @@ public sealed class SmashPlayer : Component
 		view.NetworkMode = NetworkMode.Never;
 		view.Components.Create<CameraComponent>().IsMainCamera = true;
 		ownsView = true;
+	}
+
+	private void EnsureDresser( SkinnedModelRenderer renderer )
+	{
+		if ( dresserApplied || !renderer.IsValid() ) return;
+
+		var dresser = renderer.Components.GetOrCreate<Dresser>();
+		dresser.BodyTarget = renderer;
+		dresser.Source = Dresser.ClothingSource.OwnerConnection;
+		_ = dresser.Apply();
+		dresserApplied = true;
 	}
 
 	private SkinnedModelRenderer ResolveRenderer()
@@ -84,6 +97,30 @@ public sealed class SmashPlayer : Component
 		return null;
 	}
 
+	private static bool IsSameOrChildOf( GameObject candidate, GameObject root )
+	{
+		for ( var current = candidate; current.IsValid(); current = current.Parent )
+		{
+			if ( current == root ) return true;
+		}
+		return false;
+	}
+
+	private void SetBodyAndClothingVisible( SkinnedModelRenderer rootRenderer, bool visible, ModelRenderer.ShadowRenderType renderType )
+	{
+		if ( !rootRenderer.IsValid() ) return;
+
+		foreach ( var r in rootRenderer.Components.GetAll<ModelRenderer>( FindMode.EverythingInSelfAndDescendants ) )
+		{
+			if ( worldModelObj.IsValid() && IsSameOrChildOf( r.GameObject, worldModelObj ) )
+				continue;
+
+			r.Enabled = visible;
+			if ( visible && r.RenderType != renderType )
+				r.RenderType = renderType;
+		}
+	}
+
 	private void ApplyModelToRenderer( SkinnedModelRenderer renderer, Model model, Color tint )
 	{
 		if ( !renderer.IsValid() || model == null || !model.IsValid() || model.IsError ) return;
@@ -104,19 +141,10 @@ public sealed class SmashPlayer : Component
 		if ( !renderer.GameObject.Enabled )
 			renderer.GameObject.Enabled = true;
 
-		Model desired = prefabModel;
-		if ( Team == SmashTeam.Smasher && match.SmasherModel.IsValid() && !match.SmasherModel.IsError )
-		{
-			desired = match.SmasherModel;
-		}
-		else if ( Team == SmashTeam.Ant && match.PlayerModels is { Count: > 0 } )
-		{
-			var model = match.PlayerModels[Math.Clamp( SelectedModelIndex, 0, match.PlayerModels.Count - 1 )];
-			if ( model.IsValid() && !model.IsError ) desired = model;
-		}
+		EnsureDresser( renderer );
 
-		if ( desired != null && (renderer.Model != desired || renderer.Tint != prefabTint) )
-			ApplyModelToRenderer( renderer, desired, prefabTint );
+		if ( !dresserApplied && prefabModel != null && (renderer.Model != prefabModel || renderer.Tint != prefabTint) )
+			ApplyModelToRenderer( renderer, prefabModel, prefabTint );
 
 		UpdateLauncherVisuals( match, renderer );
 	}
@@ -124,32 +152,32 @@ public sealed class SmashPlayer : Component
 	private static void SafeSetParam( SkinnedModelRenderer renderer, string name, int val )
 	{
 		if ( !renderer.IsValid() || !renderer.UseAnimGraph || renderer.Animation is null ) return;
-		try { renderer.Animation.Parameters.Set( name, val ); } catch { }
+		renderer.Animation.Parameters.TrySet( name, val );
 	}
 
 	private static void SafeSetParam( SkinnedModelRenderer renderer, string name, float val )
 	{
 		if ( !renderer.IsValid() || !renderer.UseAnimGraph || renderer.Animation is null ) return;
-		try { renderer.Animation.Parameters.Set( name, val ); } catch { }
+		renderer.Animation.Parameters.TrySet( name, val );
 	}
 
 	private static void SafeSetParam( SkinnedModelRenderer renderer, string name, bool val )
 	{
 		if ( !renderer.IsValid() || !renderer.UseAnimGraph || renderer.Animation is null ) return;
-		try { renderer.Animation.Parameters.Set( name, val ); } catch { }
+		renderer.Animation.Parameters.TrySet( name, val );
 	}
 
 	private static void SafeSetParam( SkinnedModelRenderer renderer, string name, Vector3 val )
 	{
 		if ( !renderer.IsValid() || !renderer.UseAnimGraph || renderer.Animation is null ) return;
-		try { renderer.Animation.Parameters.Set( name, val ); } catch { }
+		renderer.Animation.Parameters.TrySet( name, val );
 	}
 
 	private void SyncAnimParams( SkinnedModelRenderer playerRenderer, bool hasRpg )
 	{
 		if ( !playerRenderer.IsValid() || !playerRenderer.UseAnimGraph || playerRenderer.Animation is null ) return;
 
-		playerRenderer.Set( "holdtype", hasRpg ? "rpg" : "none" );
+		playerRenderer.Animation.Parameters.TrySet( "holdtype", hasRpg ? "rpg" : "none" );
 		SafeSetParam( playerRenderer, "holdtype_handedness", 0 );
 		SafeSetParam( playerRenderer, "holdtype_pose", 0 );
 		SafeSetParam( playerRenderer, "holdtype_pose_hand", 0f );
@@ -221,10 +249,10 @@ public sealed class SmashPlayer : Component
 
 		SyncAnimParams( playerRenderer, showLauncher );
 
-		var firstPerson = !IsProxy && Team != SmashTeam.Spectator && !IsDiving && Controller.IsValid() && !Controller.ThirdPerson;
+		var isVisible = !IsDiving && Team != SmashTeam.Spectator;
+		var firstPerson = !IsProxy && isVisible && Controller.IsValid() && !Controller.ThirdPerson;
 		var bodyRender = firstPerson ? ModelRenderer.ShadowRenderType.ShadowsOnly : ModelRenderer.ShadowRenderType.On;
-		if ( playerRenderer.RenderType != bodyRender )
-			playerRenderer.RenderType = bodyRender;
+		SetBodyAndClothingVisible( playerRenderer, isVisible, bodyRender );
 
 		if ( viewModelObj.IsValid() )
 		{
@@ -318,10 +346,30 @@ public sealed class SmashPlayer : Component
 			foreach ( var extra in ragdoll.GetAllObjects( false ).Where( o => o.Name.Contains( "RPG", StringComparison.OrdinalIgnoreCase ) || o.Name.Contains( "rpg_vm", StringComparison.OrdinalIgnoreCase ) || o.Name.Contains( "rpg_wm", StringComparison.OrdinalIgnoreCase ) ).ToArray() )
 				extra.Destroy();
 
-			if ( (HasLauncher || Team == SmashTeam.Smasher) && Match is { } match )
+			foreach ( var d in ragdoll.Components.GetAll<Dresser>( FindMode.EverythingInSelfAndDescendants ).ToArray() )
+				d.Destroy();
+
+			var ragRenderer = ragdoll.Components.GetInDescendantsOrSelf<SkinnedModelRenderer>();
+			if ( ragRenderer.IsValid() )
 			{
-				var ragRenderer = ragdoll.Components.GetInDescendantsOrSelf<SkinnedModelRenderer>();
-				if ( ragRenderer.IsValid() )
+				bool hasFullBodyOverride = ragRenderer.GameObject.Children.Any( c =>
+				{
+					var mr = c.Components.Get<ModelRenderer>();
+					return mr.IsValid() && mr.Model.IsValid() &&
+						(mr.Model.ResourcePath.Contains( "skeleton", StringComparison.OrdinalIgnoreCase ) ||
+						 c.Name.Contains( "skeleton", StringComparison.OrdinalIgnoreCase ));
+				} );
+
+				ragRenderer.Enabled = !hasFullBodyOverride;
+				ragRenderer.RenderType = ModelRenderer.ShadowRenderType.On;
+
+				foreach ( var r in ragRenderer.Components.GetAll<ModelRenderer>( FindMode.EverythingInDescendants ) )
+				{
+					r.Enabled = true;
+					r.RenderType = ModelRenderer.ShadowRenderType.On;
+				}
+
+				if ( (HasLauncher || Team == SmashTeam.Smasher) && Match is { } match )
 				{
 					var ragWeapon = CreateWorldLauncherObject( match, ragRenderer );
 					if ( ragWeapon.IsValid() )
@@ -360,7 +408,7 @@ public sealed class SmashPlayer : Component
 		var ragdoll = CreateCleanRagdoll( "Death Ragdoll" );
 		if ( !ragdoll.IsValid() ) return null;
 
-		ragdoll.NetworkSpawn();
+		ragdoll.NetworkSpawn( true, Network.Owner );
 
 		var life2 = ragdoll.Components.Create<SmashRagdoll>();
 		life2.Lifetime = lifetime;
@@ -397,14 +445,16 @@ public sealed class SmashPlayer : Component
 				diving = false;
 				Relocate( new Transform( ground.Hit ? ground.HitPosition + Vector3.Up * 4 : position, Aim.ToRotation() ) );
 			}
-
 		}
 
 		var isSpectating = Team == SmashTeam.Spectator;
 		var frozen = match.Phase == SmashPhase.Freeze;
 
 		var renderer = ResolveRenderer();
-		if ( renderer.IsValid() ) renderer.Enabled = !diving && !isSpectating;
+		var isVisible = !diving && !isSpectating;
+		var firstPerson = !IsProxy && isVisible && Controller.IsValid() && !Controller.ThirdPerson;
+		var bodyRender = firstPerson ? ModelRenderer.ShadowRenderType.ShadowsOnly : ModelRenderer.ShadowRenderType.On;
+		SetBodyAndClothingVisible( renderer, isVisible, bodyRender );
 
 		if ( Controller.IsValid() )
 		{
@@ -424,19 +474,6 @@ public sealed class SmashPlayer : Component
 		if ( IsProxy ) return;
 
 		if ( Controller.IsValid() ) Aim = Controller.EyeAngles;
-
-		if ( match.Phase != SmashPhase.Vote && Team == SmashTeam.Spectator )
-		{
-			if ( match.PlayerModels != null )
-			{
-				var count = Math.Min( match.PlayerModels.Count, 9 );
-				for ( int i = 0; i < count; i++ )
-				{
-					if ( Input.Pressed( $"Slot{i + 1}" ) )
-						match.RegisterModelChoice( i );
-				}
-			}
-		}
 
 		if ( isSpectating && view.IsValid() )
 		{
@@ -581,7 +618,7 @@ public sealed class SmashPlayer : Component
 		var ragdoll = CreateCleanRagdoll( "Diving Ant" );
 		if ( !ragdoll.IsValid() ) return;
 
-		ragdoll.NetworkSpawn();
+		ragdoll.NetworkSpawn( true, Network.Owner );
 		DiveBody = ragdoll;
 		diveEnds = 3;
 
@@ -628,7 +665,7 @@ public sealed class SmashPlayer : Component
 		var ragdoll = CreateCleanRagdoll( "Ant Knockdown" );
 		if ( !ragdoll.IsValid() ) return;
 
-		ragdoll.NetworkSpawn();
+		ragdoll.NetworkSpawn( true, Network.Owner );
 		DiveBody = ragdoll;
 		diveEnds = 3;
 
@@ -659,5 +696,4 @@ public sealed class SmashPlayer : Component
 
 		Match?.Fire( this, aim );
 	}
-
 }

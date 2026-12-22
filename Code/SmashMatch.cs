@@ -17,10 +17,8 @@ public sealed class SmashMatch : Component, Component.INetworkListener, ISceneLo
 	[Property, Group( "Prefabs" )] public GameObject LauncherPickupPrefab { get; set; }
 	[Property, Group( "Prefabs" )] public GameObject AmmoPickupPrefab { get; set; }
 	[Property, Group( "Models & Prefabs" )] public GameObject LauncherPrefab { get; set; }
-	[Property, Group( "Models & Prefabs" )] public Model SmasherModel { get; set; }
 	[Property, Group( "Models & Prefabs" )] public GameObject RocketProjectilePrefab { get; set; }
 	[Property, Group( "Models & Prefabs" )] public GameObject RocketExplosionPrefab { get; set; }
-	[Property, Group( "Models & Prefabs" )] public List<Model> PlayerModels { get; set; } = new();
 
 	[Property, Group( "Sounds & Music" )] public SoundEvent RoundMusic { get; set; }
 	[Property, Group( "Sounds & Music" )] public SoundEvent RoundPrepareSound { get; set; }
@@ -62,7 +60,6 @@ public sealed class SmashMatch : Component, Component.INetworkListener, ISceneLo
 	private readonly List<GameObject> pickups = new();
 	private readonly List<GameObject> ragdolls = new();
 	private readonly Dictionary<Guid, int> votes = new();
-	private readonly Dictionary<Guid, int> modelChoices = new();
 	private readonly HashSet<Guid> nextSmashers = new();
 	private readonly HashSet<Guid> playersChangingArena = new();
 	private readonly Dictionary<SmashPlayer, SmashTeam> livingPlayers = new();
@@ -197,7 +194,6 @@ public sealed class SmashMatch : Component, Component.INetworkListener, ISceneLo
 		if ( votes.Remove( channel.Id ) ) UpdateArenaVoteCounts();
 		playersChangingArena.Remove( channel.Id );
 		nextSmashers.Remove( channel.Id );
-		modelChoices.Remove( channel.Id );
 	}
 
 	protected override void OnUpdate()
@@ -405,41 +401,6 @@ public sealed class SmashMatch : Component, Component.INetworkListener, ISceneLo
 		Announcement = "Phase 2 · Rockets are live";
 		SpawnPickups();
 		Play2DSound( PhaseTwoSound, null );
-	}
-
-	public void RegisterModelChoice( int index )
-	{
-		if ( PlayerModels == null || PlayerModels.Count == 0 ) return;
-		index = Math.Clamp( index, 0, PlayerModels.Count - 1 );
-
-		if ( Networking.IsHost )
-		{
-			if ( Connection.Local is not null )
-				ApplyModelChoiceFor( Connection.Local.Id, index );
-		}
-		else
-		{
-			RpcSetModelChoice( index );
-		}
-	}
-
-	[Rpc.Host]
-	private void RpcSetModelChoice( int index )
-	{
-		if ( Rpc.Caller is null ) return;
-		ApplyModelChoiceFor( Rpc.Caller.Id, index );
-	}
-
-	private void ApplyModelChoiceFor( Guid playerId, int index )
-	{
-		if ( PlayerModels == null || PlayerModels.Count == 0 ) return;
-		index = Math.Clamp( index, 0, PlayerModels.Count - 1 );
-
-		modelChoices[playerId] = index;
-
-		var player = Players.FirstOrDefault( p => p.Network.Owner?.Id == playerId );
-		if ( player.IsValid() )
-			player.SelectedModelIndex = index;
 	}
 
 	internal void Fire( SmashPlayer player, Angles aim )
@@ -773,7 +734,6 @@ public sealed class SmashMatch : Component, Component.INetworkListener, ISceneLo
 		}
 
 		player.PlayerName = channel.DisplayName;
-		player.SelectedModelIndex = Math.Clamp( modelChoices.GetValueOrDefault( channel.Id ), 0, Math.Max( 0, (PlayerModels?.Count ?? 0) - 1 ) );
 		player.PrepareSpawn( SmashTeam.Spectator, spot.Value );
 		if ( !playerObj.NetworkSpawn( new NetworkSpawnOptions
 		{

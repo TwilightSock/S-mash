@@ -1,49 +1,13 @@
 @using System;
-@using System.IO;
 @using Sandbox;
 @using Sandbox.UI;
 @inherits PanelComponent
 @namespace NeoSmash
 
 <root>
-	@if ( Match?.Phase != SmashPhase.Vote && LocalPlayer?.Team == SmashTeam.Spectator && Models.Count > 0 )
-	{
-		<div class="selector">
-			<div class="title">Выберите модель (1-@Math.Min( Models.Count, 9 ))</div>
-			<div class="list">
-				@for ( int i = 0; i < Math.Min( Models.Count, 9 ); i++ )
-				{
-					var idx = i;
-					var isSelected = LocalPlayer.SelectedModelIndex == idx;
-					<div class="item @(isSelected ? "active" : "")">
-						<span class="key">@(idx + 1)</span>
-						<span class="name">@GetModelLabel( Models[idx] )</span>
-					</div>
-				}
-			</div>
-		</div>
-	}
 </root>
 
 @code
 {
-	private SmashMatch Match => Scene?.GetAllComponents<SmashMatch>()?.FirstOrDefault();
-	private SmashPlayer LocalPlayer => Match?.LocalPlayer;
-	private List<Model> Models => Match?.PlayerModels ?? new List<Model>();
-
-	private static string GetModelLabel( Model model )
-	{
-		if ( model is null || string.IsNullOrWhiteSpace( model.ResourcePath ) ) return "Model";
-		return Path.GetFileNameWithoutExtension( model.ResourcePath );
-	}
-
-	protected override int BuildHash()
-	{
-		var hash = new HashCode();
-		hash.Add( Match?.Phase );
-		hash.Add( LocalPlayer?.Team );
-		hash.Add( LocalPlayer?.SelectedModelIndex );
-		hash.Add( Models.Count );
-		return hash.ToHashCode();
-	}
+	protected override int BuildHash() => 0;
 }

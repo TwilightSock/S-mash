@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-21T12:12:23.9814710Z",
+  "savedAt": "2026-12-22T05:41:44.4898941Z",
   "objects": {
     "b_2bef4236": {
       "name": "Kill Trigger",
@@ -77,329 +77,14 @@
         "roll": 0
       }
     },
-    "b_438e6a7b": {
-      "name": "arc_p1",
-      "vertexCount": 8,
-      "faceCount": 4,
-      "position": {
-        "x": -743.3655,
-        "y": 96.50952,
-        "z": 1305.4204
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_f20f2ba9": {
-      "name": "arc_p2",
-      "vertexCount": 8,
-      "faceCount": 4,
-      "position": {
-        "x": -743.3655,
-        "y": 96.50952,
-        "z": 1305.4204
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_d7d58aaf": {
-      "name": "arc_p3",
-      "vertexCount": 52,
-      "faceCount": 48,
-      "position": {
-        "x": -743.3655,
-        "y": 96.50952,
-        "z": 1305.4204
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_67776e19": {
-      "name": "arc_p4",
-      "vertexCount": 56,
-      "faceCount": 52,
-      "position": {
-        "x": -743.3655,
-        "y": 96.50952,
-        "z": 1305.4204
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_12808208": {
-      "name": "arc_p5",
-      "vertexCount": 8,
-      "faceCount": 4,
-      "position": {
-        "x": -743.3655,
-        "y": 96.50952,
-        "z": 1305.4204
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_54a1b34b": {
-      "name": "da_p1",
-      "vertexCount": 8,
-      "faceCount": 4,
-      "position": {
-        "x": -357.38184,
-        "y": 6.7627487,
-        "z": 1470.6567
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_9b43a74d": {
-      "name": "da_p2",
-      "vertexCount": 8,
-      "faceCount": 4,
-      "position": {
-        "x": -221.29254,
-        "y": 30.031273,
-        "z": 1470.6567
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_c5442aec": {
-      "name": "da_p3",
-      "vertexCount": 28,
-      "faceCount": 24,
-      "position": {
-        "x": -227.56152,
-        "y": 37.03624,
-        "z": 1523.0558
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_b2055d9f": {
-      "name": "da_p4",
-      "vertexCount": 28,
-      "faceCount": 24,
-      "position": {
-        "x": -258.06042,
-        "y": 27.63704,
-        "z": 1553.5547
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_2e8ff0f1": {
-      "name": "da_p5",
-      "vertexCount": 8,
-      "faceCount": 4,
-      "position": {
-        "x": -289.33722,
-        "y": 26.488441,
-        "z": 1559.8236
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_7cc0f94d": {
-      "name": "da_p6",
-      "vertexCount": 28,
-      "faceCount": 24,
-      "position": {
-        "x": -320.61407,
-        "y": 25.924744,
-        "z": 1553.5547
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_d6b946b6": {
-      "name": "da_p7",
-      "vertexCount": 28,
-      "faceCount": 24,
-      "position": {
-        "x": -351.1129,
-        "y": 27.799835,
-        "z": 1523.0558
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_b34e74a9": {
-      "name": "da_p8",
-      "vertexCount": 8,
-      "faceCount": 4,
-      "position": {
-        "x": -289.33722,
-        "y": 18.080887,
-        "z": 1439.8237
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_f86021f3": {
-      "name": "Destroyed Arc 2",
-      "vertexCount": 8,
-      "faceCount": 3,
-      "position": {
-        "x": -221.29259,
-        "y": 150.38696,
-        "z": 1470.6569
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_df0b8d34": {
-      "name": "Destroyed Arc 2.001",
-      "vertexCount": 8,
-      "faceCount": 3,
-      "position": {
-        "x": -318.5644,
-        "y": 96.50952,
-        "z": 1472.6016
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_b3735ab6": {
-      "name": "Destroyed Arc 2.002",
-      "vertexCount": 32,
-      "faceCount": 21,
-      "position": {
-        "x": -351.89658,
-        "y": 146.14072,
-        "z": 1512.6519
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_49b51f43": {
-      "name": "Destroyed Arc 2.003",
-      "vertexCount": 28,
-      "faceCount": 18,
-      "position": {
-        "x": -320.61404,
-        "y": 146.28046,
-        "z": 1553.5548
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_ece72a39": {
-      "name": "Destroyed Arc 2.004",
-      "vertexCount": 8,
-      "faceCount": 3,
-      "position": {
-        "x": -289.33728,
-        "y": 146.84415,
-        "z": 1559.8237
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_29612779": {
-      "name": "Destroyed Arc 2.005",
-      "vertexCount": 24,
-      "faceCount": 15,
-      "position": {
-        "x": -261.34082,
-        "y": 147.80252,
-        "z": 1555.3577
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_1082d55c": {
-      "name": "Destroyed Arc 2.006",
-      "vertexCount": 32,
-      "faceCount": 21,
-      "position": {
-        "x": -229.63074,
-        "y": 156.24954,
-        "z": 1526.1451
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_9f0d2d7e": {
-      "name": "Platform",
-      "vertexCount": 16,
-      "faceCount": 14,
-      "position": {
-        "x": -458.03406,
-        "y": 760.2537,
-        "z": 1168.036
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
     "b_af4fb1d6": {
       "name": "dp_1",
       "vertexCount": 22,
       "faceCount": 23,
       "position": {
-        "x": -748.39246,
-        "y": 793.68695,
-        "z": 1182.122
+        "x": 59.92688,
+        "y": 1484.966,
+        "z": 1211.4386
       },
       "rotation": {
         "pitch": -0,
@@ -412,84 +97,9 @@
       "vertexCount": 22,
       "faceCount": 23,
       "position": {
-        "x": -748.39246,
-        "y": 793.68695,
-        "z": 1182.122
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_31154ff8": {
-      "name": "tunnel_1",
-      "vertexCount": 8,
-      "faceCount": 4,
-      "position": {
-        "x": -307.43137,
-        "y": 1467.2795,
-        "z": 1050.0148
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_871167d2": {
-      "name": "tunnel_2",
-      "vertexCount": 8,
-      "faceCount": 4,
-      "position": {
-        "x": -307.43137,
-        "y": 1467.2795,
-        "z": 1050.0148
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_d6a96cfc": {
-      "name": "tunnel_3",
-      "vertexCount": 8,
-      "faceCount": 4,
-      "position": {
-        "x": -307.43137,
-        "y": 1467.2795,
-        "z": 1050.0148
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_4da6aeb0": {
-      "name": "tunnel_4",
-      "vertexCount": 8,
-      "faceCount": 4,
-      "position": {
-        "x": -307.43137,
-        "y": 1467.2795,
-        "z": 1050.0148
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_f8ce8681": {
-      "name": "Solid Platform",
-      "vertexCount": 16,
-      "faceCount": 14,
-      "position": {
-        "x": -824.77734,
-        "y": 1444.3715,
-        "z": 1464.3942
+        "x": 59.92688,
+        "y": 1484.966,
+        "z": 1211.4386
       },
       "rotation": {
         "pitch": -0,
@@ -502,7 +112,7 @@
       "vertexCount": 14,
       "faceCount": 8,
       "position": {
-        "x": -348.51392,
+        "x": 806.2544,
         "y": 1450.751,
         "z": 1256.85
       },
@@ -517,7 +127,7 @@
       "vertexCount": 14,
       "faceCount": 8,
       "position": {
-        "x": -348.51392,
+        "x": 806.2544,
         "y": 1450.751,
         "z": 1256.85
       },
@@ -532,7 +142,7 @@
       "vertexCount": 14,
       "faceCount": 8,
       "position": {
-        "x": -348.51392,
+        "x": 806.2544,
         "y": 1450.751,
         "z": 1256.85
       },
@@ -547,7 +157,7 @@
       "vertexCount": 14,
       "faceCount": 8,
       "position": {
-        "x": -348.51392,
+        "x": 806.2544,
         "y": 1450.751,
         "z": 1256.85
       },
@@ -910,51 +520,6 @@
         "x": 1178.9741,
         "y": 1515.3036,
         "z": 1055.1134
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_acf2ad68": {
-      "name": "Cylinder",
-      "vertexCount": 64,
-      "faceCount": 33,
-      "position": {
-        "x": 158.66856,
-        "y": 916.369,
-        "z": 1057.7104
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_7a47c303": {
-      "name": "Cylinder.001",
-      "vertexCount": 64,
-      "faceCount": 34,
-      "position": {
-        "x": 158.66856,
-        "y": 916.369,
-        "z": 1057.7104
-      },
-      "rotation": {
-        "pitch": -0,
-        "yaw": 0,
-        "roll": 0
-      }
-    },
-    "b_6390da9b": {
-      "name": "Cylinder.002",
-      "vertexCount": 64,
-      "faceCount": 32,
-      "position": {
-        "x": 158.66856,
-        "y": 916.369,
-        "z": 1057.7104
       },
       "rotation": {
         "pitch": -0,
