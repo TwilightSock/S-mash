@@ -1,0 +1,12 @@
+"Layer0"
+{
+	"shader"		"shaders/complex.shader"
+	"TextureColor"		"materials/weapons/w_rpg_sheet_color.tga"
+	"TextureNormal"		"materials/weapons/w_rpg_sheet_normal.tga"
+	"TextureRoughness"		"materials/weapons/w_rpg_sheet_roughness.tga"
+	"TextureMetalness"		"materials/weapons/w_rpg_sheet_metalness.tga"
+	"TextureAmbientOcclusion"		"materials/weapons/w_rpg_sheet_ao.tga"
+	"g_flRoughnessScaleFactor"		"1.000000"
+	"g_flMetalnessScale"		"1.000000"
+}
+

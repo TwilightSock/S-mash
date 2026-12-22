@@ -1,0 +1,66 @@
+@using System
+@using Sandbox.UI
+@inherits Panel
+@namespace NeoSmash
+
+<root>
+	@{ var players = Players; }
+	<div class="heading">
+		<b>Players (@players.Length)</b>
+		<div class="rounds">
+			<span>Round wins</span>
+			<b class="ant">Ants @Match.AntWins</b>
+			<b class="smasher">Smashers @Match.SmasherWins</b>
+		</div>
+	</div>
+	<div class="row labels">
+		<span class="name">Player</span>
+		<span class="team">Team</span>
+		<span class="stat">Kills</span>
+		<span class="stat">Deaths</span>
+	</div>
+	<div class="players">
+		@foreach ( var player in players )
+		{
+			<div class="row">
+				<span class="name">@player.PlayerName</span>
+				<span class="team @(TeamClass( player.Team ))">@player.Team</span>
+				<span class="stat">@player.Kills</span>
+				<span class="stat">@player.Deaths</span>
+			</div>
+		}
+	</div>
+</root>
+
+@code
+{
+	public MatchDirector Match { get; set; }
+
+	private PlayerPawn[] Players => Match.Players
+		.OrderByDescending( player => player.Kills )
+		.ThenBy( player => player.Deaths )
+		.ThenBy( player => player.PlayerName )
+		.ToArray();
+
+	private static string TeamClass( Team team ) => team switch
+	{
+		Team.Ant => "ant",
+		Team.Smasher => "smasher",
+		_ => "spectator"
+	};
+
+	protected override int BuildHash()
+	{
+		var hash = new HashCode();
+		hash.Add( Match.AntWins );
+		hash.Add( Match.SmasherWins );
+		foreach ( var player in Match.Players )
+		{
+			hash.Add( player.PlayerName );
+			hash.Add( player.Team );
+			hash.Add( player.Kills );
+			hash.Add( player.Deaths );
+		}
+		return hash.ToHashCode();
+	}
+}

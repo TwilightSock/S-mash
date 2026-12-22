@@ -1,0 +1,63 @@
+ArenaVoteMenu {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	pointer-events: none;
+
+	.vote {
+		position: absolute;
+		top: 135px;
+		left: 50%;
+		transform: translateX(-50%);
+		background: rgba(15, 23, 42, 0.9);
+		border: 1px solid rgba(255, 255, 255, 0.18);
+		border-radius: 10px;
+		padding: 12px 20px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 8px;
+
+		.title {
+			font-size: 15px;
+			font-weight: 800;
+			color: #38bdf8;
+		}
+
+		.options {
+			display: flex;
+			flex-direction: row;
+			flex-wrap: wrap;
+			gap: 10px;
+		}
+	}
+
+	.arena {
+		pointer-events: all;
+		cursor: pointer;
+		display: flex;
+		flex-direction: column;
+		min-width: 128px;
+		padding: 10px 14px;
+		border-radius: 6px;
+		background: #25364b;
+		border: 1px solid #53677e;
+		color: #ffffff;
+		font-size: 16px;
+		font-weight: 700;
+
+		&:hover { background: #355876; }
+		small { font-size: 11px; color: #b7cde0; margin-top: 3px; }
+	}
+
+	.open-vote {
+		position: absolute;
+		top: 135px;
+		left: 50%;
+		transform: translateX(-50%);
+	}
+
+
+}

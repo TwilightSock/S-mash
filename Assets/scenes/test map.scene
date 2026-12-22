@@ -203,7 +203,7 @@
           "Scale": "1,1,1",
           "Tags": "hazard,trigger,bridge_b_2bef4236,hidden,world",
           "Enabled": true,
-          "NetworkMode": 2,
+          "NetworkMode": 1,
           "NetworkFlags": 0,
           "NetworkOrphaned": 0,
           "NetworkTransmit": true,
@@ -250,7 +250,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashHazard",
+              "__type": "NeoSmash.ArenaHazard",
               "__guid": "09a8543a-234f-4b02-98ef-37488a351b1b",
               "__enabled": true,
               "Flags": 0,
@@ -409,10 +409,12 @@
           "OwnerTransfer": 1,
           "Components": [
             {
-              "__type": "NeoSmash.SmashArena",
+              "__type": "NeoSmash.Arena",
               "__guid": "37f1a415-0896-436d-b807-9e9763263668",
               "__enabled": true,
               "Flags": 0,
+              "PhaseOneFallHeight": -1500,
+              "PhaseTwoFallHeight": -4000,
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
               "OnComponentEnabled": null,
@@ -427,8 +429,8 @@
           "__guid": "f71ea388-cc4f-4de9-b9cd-5da70230005a",
           "__version": 2,
           "Flags": 0,
-          "Name": "SmashSpawnPoint",
-          "Position": "317.412659,3140.4502,-2038.57825",
+          "Name": "ArenaSpawnPoint",
+          "Position": "317.412689,3140.44995,-2038.578",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
           "Tags": "",
@@ -440,11 +442,10 @@
           "OwnerTransfer": 1,
           "Components": [
             {
-              "__type": "NeoSmash.SmashSpawnPoint",
+              "__type": "NeoSmash.ArenaSpawnPoint",
               "__guid": "ed8293b9-40e4-4bb9-b0ae-fc589b35780a",
               "__enabled": true,
               "Flags": 0,
-              "GroundSearchDistance": 128,
               "Kind": "SpectatorStart",
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -460,8 +461,8 @@
           "__guid": "30c723a6-28c6-4c77-8088-d1fe5da7ea35",
           "__version": 2,
           "Flags": 0,
-          "Name": "SmashSpawnPoint (1)",
-          "Position": "317.412659,3140.4502,-2038.57825",
+          "Name": "ArenaSpawnPoint (1)",
+          "Position": "317.412689,3140.44995,-2077.49707",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
           "Tags": "",
@@ -473,11 +474,10 @@
           "OwnerTransfer": 1,
           "Components": [
             {
-              "__type": "NeoSmash.SmashSpawnPoint",
+              "__type": "NeoSmash.ArenaSpawnPoint",
               "__guid": "c9660937-d258-4648-9ae9-43c012c4f48f",
               "__enabled": true,
               "Flags": 0,
-              "GroundSearchDistance": 128,
               "Kind": "AntStart",
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -493,8 +493,8 @@
           "__guid": "72739afb-4bce-49cd-9751-0c49b197fca8",
           "__version": 2,
           "Flags": 0,
-          "Name": "SmashSpawnPoint (2)",
-          "Position": "317.412659,3140.4502,-2038.57825",
+          "Name": "ArenaSpawnPoint (2)",
+          "Position": "361.412659,3140.4502,-2077.49658",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
           "Tags": "",
@@ -506,11 +506,10 @@
           "OwnerTransfer": 1,
           "Components": [
             {
-              "__type": "NeoSmash.SmashSpawnPoint",
+              "__type": "NeoSmash.ArenaSpawnPoint",
               "__guid": "c4468844-e7a7-44a6-bb3c-277e609fc66b",
               "__enabled": true,
               "Flags": 0,
-              "GroundSearchDistance": 128,
               "Kind": "SmasherStart",
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -551,7 +550,7 @@
           "Scale": "1,1,1",
           "Tags": "world,bridge_b_3a6ed2fc",
           "Enabled": true,
-          "NetworkMode": 2,
+          "NetworkMode": 1,
           "NetworkFlags": 0,
           "NetworkOrphaned": 0,
           "NetworkTransmit": true,
@@ -610,7 +609,7 @@
           "Scale": "1,1,1",
           "Tags": "world,bridge_b_2b500e49",
           "Enabled": true,
-          "NetworkMode": 2,
+          "NetworkMode": 1,
           "NetworkFlags": 0,
           "NetworkOrphaned": 0,
           "NetworkTransmit": true,
@@ -669,7 +668,7 @@
           "Scale": "1,1,1",
           "Tags": "world,bridge_b_bf8b945f",
           "Enabled": true,
-          "NetworkMode": 2,
+          "NetworkMode": 1,
           "NetworkFlags": 0,
           "NetworkOrphaned": 0,
           "NetworkTransmit": true,
@@ -744,7 +743,7 @@
               "IsStatic": false,
               "MaterialGroup": null,
               "Model": {
-                "Id": "2d9bb87e-8805-4ca9-a347-7026701d27ab",
+                "Id": "2f5c42e4-0a37-4a00-904d-8cf3196a12cd",
                 "Path": "library/citizen_human/citizen_human_male.vmdl"
               },
               "OnComponentDestroy": null,
@@ -781,7 +780,7 @@
               "MaterialOverride": null,
               "Materials": null,
               "Model": {
-                "Id": "2d9bb87e-8805-4ca9-a347-7026701d27ab",
+                "Id": "2f5c42e4-0a37-4a00-904d-8cf3196a12cd",
                 "Path": "library/citizen_human/citizen_human_male.vmdl"
               },
               "Morphs": {},
@@ -826,7 +825,7 @@
                 "Roll": false
               },
               "Model": {
-                "Id": "2d9bb87e-8805-4ca9-a347-7026701d27ab",
+                "Id": "2f5c42e4-0a37-4a00-904d-8cf3196a12cd",
                 "Path": "library/citizen_human/citizen_human_male.vmdl"
               },
               "MotionEnabled": true,
@@ -859,7 +858,7 @@
           "Scale": "1,1,1",
           "Tags": "world,bridge_b_1b6a5886",
           "Enabled": true,
-          "NetworkMode": 2,
+          "NetworkMode": 1,
           "NetworkFlags": 0,
           "NetworkOrphaned": 0,
           "NetworkTransmit": true,
@@ -937,7 +936,7 @@
           "Scale": "1,1,1",
           "Tags": "world,bridge_b_af4fb1d6",
           "Enabled": true,
-          "NetworkMode": 2,
+          "NetworkMode": 1,
           "NetworkFlags": 0,
           "NetworkOrphaned": 0,
           "NetworkTransmit": true,
@@ -1020,7 +1019,7 @@
               "StartAsleep": false
             },
             {
-              "__type": "NeoSmash.SmashPlatform",
+              "__type": "NeoSmash.BreakablePlatform",
               "__guid": "c55fd317-bdf9-42d5-86f2-048fe7b19255",
               "__enabled": true,
               "Flags": 0,
@@ -1066,7 +1065,7 @@
           "Scale": "1,1,1",
           "Tags": "world,bridge_b_1df42276",
           "Enabled": true,
-          "NetworkMode": 2,
+          "NetworkMode": 1,
           "NetworkFlags": 0,
           "NetworkOrphaned": 0,
           "NetworkTransmit": true,
@@ -1149,7 +1148,7 @@
               "StartAsleep": false
             },
             {
-              "__type": "NeoSmash.SmashPlatform",
+              "__type": "NeoSmash.BreakablePlatform",
               "__guid": "062026dc-75fc-4264-8f2f-64f8571f34b4",
               "__enabled": true,
               "Flags": 0,
@@ -1240,7 +1239,7 @@
           "StartAsleep": false
         },
         {
-          "__type": "NeoSmash.SmashPlatform",
+          "__type": "NeoSmash.BreakablePlatform",
           "__guid": "cfe90fe1-44ef-47a8-8757-d3064db5b25e",
           "__enabled": true,
           "Flags": 0,
@@ -1332,7 +1331,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "a82910a2-44ed-4880-a9c1-500841f515ea",
               "__enabled": true,
               "Flags": 0,
@@ -1405,7 +1404,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "2d0a55b4-3787-445e-af1b-d178f80fc1ed",
               "__enabled": true,
               "Flags": 0,
@@ -1478,7 +1477,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "be449ebc-d5cb-4f9a-8a61-afed26ef48e1",
               "__enabled": true,
               "Flags": 0,
@@ -1551,7 +1550,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "72c04b31-b09f-4d79-b106-9a2a89fb5cb5",
               "__enabled": true,
               "Flags": 0,
@@ -1622,7 +1621,7 @@
           "StartAsleep": false
         },
         {
-          "__type": "NeoSmash.SmashPlatform",
+          "__type": "NeoSmash.BreakablePlatform",
           "__guid": "fac56ecf-d1e1-43ee-bd6f-3cce7d55c580",
           "__enabled": true,
           "Flags": 0,
@@ -1632,13 +1631,13 @@
                 "_type": "component",
                 "component_id": "637ed267-29b4-4e82-9180-a1b069af6604",
                 "go": "2c7d8a37-dc83-4ccd-89d3-cdc33b0524d5",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "2784255c-cc95-4ccb-bd7f-a9829de3249a",
                 "go": "d49e9dd1-11c2-46bb-b8a6-4b3643f065b8",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -1646,13 +1645,13 @@
                 "_type": "component",
                 "component_id": "637ed267-29b4-4e82-9180-a1b069af6604",
                 "go": "2c7d8a37-dc83-4ccd-89d3-cdc33b0524d5",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "a54bfbd2-6054-4cde-a92a-f52cc19b8e9a",
                 "go": "7ab98546-fef5-4e18-b51f-b9b622c0ca85",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -1660,13 +1659,13 @@
                 "_type": "component",
                 "component_id": "637ed267-29b4-4e82-9180-a1b069af6604",
                 "go": "2c7d8a37-dc83-4ccd-89d3-cdc33b0524d5",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "c35d8a6b-7689-4aa4-ac4e-bec16a414abe",
                 "go": "be419f9a-482c-4b92-949e-4234d6891243",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -1674,13 +1673,13 @@
                 "_type": "component",
                 "component_id": "4ab1dcb7-0793-4f05-a827-55b52dec4006",
                 "go": "ed090573-1434-4409-8cbd-f906e53de649",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "ef8df9f8-8355-4a96-a980-959d8ffc625e",
                 "go": "fe3e9942-6e18-4c4f-84de-0f4b496b1cd1",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -1688,13 +1687,13 @@
                 "_type": "component",
                 "component_id": "a3305ac4-5b61-4799-8955-5cc998b77a7d",
                 "go": "ef437d44-d7c5-4d6d-a63a-848a15c0f2e0",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "ef8df9f8-8355-4a96-a980-959d8ffc625e",
                 "go": "fe3e9942-6e18-4c4f-84de-0f4b496b1cd1",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -1702,13 +1701,13 @@
                 "_type": "component",
                 "component_id": "cd7a6052-e3b4-4b11-8f07-ef0e275d7b61",
                 "go": "27ee5170-0e84-4cca-bc35-8c2fe9d87b1e",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "a3305ac4-5b61-4799-8955-5cc998b77a7d",
                 "go": "ef437d44-d7c5-4d6d-a63a-848a15c0f2e0",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -1716,13 +1715,13 @@
                 "_type": "component",
                 "component_id": "cd7a6052-e3b4-4b11-8f07-ef0e275d7b61",
                 "go": "27ee5170-0e84-4cca-bc35-8c2fe9d87b1e",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "569f3fc0-771b-4242-b29d-8d88e9b85e7b",
                 "go": "8b11ee9f-d939-4f58-b275-1ffe0424b33e",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -1730,13 +1729,13 @@
                 "_type": "component",
                 "component_id": "cd7a6052-e3b4-4b11-8f07-ef0e275d7b61",
                 "go": "27ee5170-0e84-4cca-bc35-8c2fe9d87b1e",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "875b394c-737b-4fff-bf77-639ab4b91277",
                 "go": "c920772c-11a3-46c2-acb3-0ede30a5b864",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -1744,13 +1743,13 @@
                 "_type": "component",
                 "component_id": "569f3fc0-771b-4242-b29d-8d88e9b85e7b",
                 "go": "8b11ee9f-d939-4f58-b275-1ffe0424b33e",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "2784255c-cc95-4ccb-bd7f-a9829de3249a",
                 "go": "d49e9dd1-11c2-46bb-b8a6-4b3643f065b8",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -1758,13 +1757,13 @@
                 "_type": "component",
                 "component_id": "569f3fc0-771b-4242-b29d-8d88e9b85e7b",
                 "go": "8b11ee9f-d939-4f58-b275-1ffe0424b33e",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "d465b26d-754a-4116-a907-845072331614",
                 "go": "9d2cd577-b686-4f1e-b899-a53011533f89",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -1772,13 +1771,13 @@
                 "_type": "component",
                 "component_id": "f6e5fbeb-10b1-4549-9985-1b40563d49ee",
                 "go": "d29f237d-3fbe-4ef7-876c-a35a9bd1871a",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "4ab1dcb7-0793-4f05-a827-55b52dec4006",
                 "go": "ed090573-1434-4409-8cbd-f906e53de649",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -1786,13 +1785,13 @@
                 "_type": "component",
                 "component_id": "4cb94fe4-1464-4b44-96b9-07f8a7afd8a9",
                 "go": "a76ddce6-c001-4a42-8c91-956e94b21cdf",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "681e5e9b-145b-404f-a460-7e11d7739d44",
                 "go": "df4017c1-8f04-48bb-9ea8-115bd6dce74a",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -1800,13 +1799,13 @@
                 "_type": "component",
                 "component_id": "4cb94fe4-1464-4b44-96b9-07f8a7afd8a9",
                 "go": "a76ddce6-c001-4a42-8c91-956e94b21cdf",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "780a2aa5-4981-4ef6-8e63-7e7122d8cccb",
                 "go": "cf741482-0502-4681-895c-4470584286df",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -1814,13 +1813,13 @@
                 "_type": "component",
                 "component_id": "4cb94fe4-1464-4b44-96b9-07f8a7afd8a9",
                 "go": "a76ddce6-c001-4a42-8c91-956e94b21cdf",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "c35d8a6b-7689-4aa4-ac4e-bec16a414abe",
                 "go": "be419f9a-482c-4b92-949e-4234d6891243",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -1828,13 +1827,13 @@
                 "_type": "component",
                 "component_id": "9d0c1d40-1b7c-42b0-abe0-575cf1203315",
                 "go": "0ad7cca7-300c-46cc-b094-b21e0eaee46a",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "2784255c-cc95-4ccb-bd7f-a9829de3249a",
                 "go": "d49e9dd1-11c2-46bb-b8a6-4b3643f065b8",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -1842,13 +1841,13 @@
                 "_type": "component",
                 "component_id": "9d0c1d40-1b7c-42b0-abe0-575cf1203315",
                 "go": "0ad7cca7-300c-46cc-b094-b21e0eaee46a",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "d465b26d-754a-4116-a907-845072331614",
                 "go": "9d2cd577-b686-4f1e-b899-a53011533f89",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -1856,13 +1855,13 @@
                 "_type": "component",
                 "component_id": "9d0c1d40-1b7c-42b0-abe0-575cf1203315",
                 "go": "0ad7cca7-300c-46cc-b094-b21e0eaee46a",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "0cd78d6c-38a3-45c5-b6f0-976613af9fbd",
                 "go": "3e0a4bd8-d870-44b7-ab01-f8ed7d695180",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -1870,13 +1869,13 @@
                 "_type": "component",
                 "component_id": "9d0c1d40-1b7c-42b0-abe0-575cf1203315",
                 "go": "0ad7cca7-300c-46cc-b094-b21e0eaee46a",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "a54bfbd2-6054-4cde-a92a-f52cc19b8e9a",
                 "go": "7ab98546-fef5-4e18-b51f-b9b622c0ca85",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -1884,13 +1883,13 @@
                 "_type": "component",
                 "component_id": "d465b26d-754a-4116-a907-845072331614",
                 "go": "9d2cd577-b686-4f1e-b899-a53011533f89",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "875b394c-737b-4fff-bf77-639ab4b91277",
                 "go": "c920772c-11a3-46c2-acb3-0ede30a5b864",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -1898,13 +1897,13 @@
                 "_type": "component",
                 "component_id": "a8a5030d-f401-4933-9a97-ede767c6f80b",
                 "go": "9fdcc260-9bab-432d-9591-2a408303da36",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "a3305ac4-5b61-4799-8955-5cc998b77a7d",
                 "go": "ef437d44-d7c5-4d6d-a63a-848a15c0f2e0",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -1912,13 +1911,13 @@
                 "_type": "component",
                 "component_id": "a8a5030d-f401-4933-9a97-ede767c6f80b",
                 "go": "9fdcc260-9bab-432d-9591-2a408303da36",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "875b394c-737b-4fff-bf77-639ab4b91277",
                 "go": "c920772c-11a3-46c2-acb3-0ede30a5b864",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -1926,13 +1925,13 @@
                 "_type": "component",
                 "component_id": "feb2364c-49db-4135-9c35-6e97be03894c",
                 "go": "6ad765f2-214e-4cb8-902f-54e3f185facf",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "ef8df9f8-8355-4a96-a980-959d8ffc625e",
                 "go": "fe3e9942-6e18-4c4f-84de-0f4b496b1cd1",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -1940,13 +1939,13 @@
                 "_type": "component",
                 "component_id": "feb2364c-49db-4135-9c35-6e97be03894c",
                 "go": "6ad765f2-214e-4cb8-902f-54e3f185facf",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "a3305ac4-5b61-4799-8955-5cc998b77a7d",
                 "go": "ef437d44-d7c5-4d6d-a63a-848a15c0f2e0",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -1954,13 +1953,13 @@
                 "_type": "component",
                 "component_id": "feb2364c-49db-4135-9c35-6e97be03894c",
                 "go": "6ad765f2-214e-4cb8-902f-54e3f185facf",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "a8a5030d-f401-4933-9a97-ede767c6f80b",
                 "go": "9fdcc260-9bab-432d-9591-2a408303da36",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -1968,13 +1967,13 @@
                 "_type": "component",
                 "component_id": "4e7fc409-4be6-452f-9bfa-1d36045dbfaf",
                 "go": "141e8005-3728-4000-bd0d-c4af90bfcc9b",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "feb2364c-49db-4135-9c35-6e97be03894c",
                 "go": "6ad765f2-214e-4cb8-902f-54e3f185facf",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -1982,13 +1981,13 @@
                 "_type": "component",
                 "component_id": "4e7fc409-4be6-452f-9bfa-1d36045dbfaf",
                 "go": "141e8005-3728-4000-bd0d-c4af90bfcc9b",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "8cba480e-fd1a-49f2-8700-eef82ac2b443",
                 "go": "1c765cc8-ba7d-4e1e-bd05-e7d82014e565",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -1996,13 +1995,13 @@
                 "_type": "component",
                 "component_id": "8cba480e-fd1a-49f2-8700-eef82ac2b443",
                 "go": "1c765cc8-ba7d-4e1e-bd05-e7d82014e565",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "4ab1dcb7-0793-4f05-a827-55b52dec4006",
                 "go": "ed090573-1434-4409-8cbd-f906e53de649",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -2010,13 +2009,13 @@
                 "_type": "component",
                 "component_id": "8cba480e-fd1a-49f2-8700-eef82ac2b443",
                 "go": "1c765cc8-ba7d-4e1e-bd05-e7d82014e565",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "6258e149-92c3-4de3-a3b0-7d8dafa7eeb1",
                 "go": "f4918ee8-8b46-4f36-995e-3e6c8ad3412e",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -2024,13 +2023,13 @@
                 "_type": "component",
                 "component_id": "8cba480e-fd1a-49f2-8700-eef82ac2b443",
                 "go": "1c765cc8-ba7d-4e1e-bd05-e7d82014e565",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "780a2aa5-4981-4ef6-8e63-7e7122d8cccb",
                 "go": "cf741482-0502-4681-895c-4470584286df",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -2038,13 +2037,13 @@
                 "_type": "component",
                 "component_id": "0cd78d6c-38a3-45c5-b6f0-976613af9fbd",
                 "go": "3e0a4bd8-d870-44b7-ab01-f8ed7d695180",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "faf9db16-1a8f-4e85-837b-af374c21f001",
                 "go": "5484b2ce-4e9f-445e-b318-403f4304ff24",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -2052,13 +2051,13 @@
                 "_type": "component",
                 "component_id": "0cd78d6c-38a3-45c5-b6f0-976613af9fbd",
                 "go": "3e0a4bd8-d870-44b7-ab01-f8ed7d695180",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "8f9b4d7a-b31f-4619-a289-e275b597ab74",
                 "go": "cb8f0511-7e20-47e7-b3c9-a5c5a6b4dc18",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -2066,13 +2065,13 @@
                 "_type": "component",
                 "component_id": "0cd78d6c-38a3-45c5-b6f0-976613af9fbd",
                 "go": "3e0a4bd8-d870-44b7-ab01-f8ed7d695180",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "a54bfbd2-6054-4cde-a92a-f52cc19b8e9a",
                 "go": "7ab98546-fef5-4e18-b51f-b9b622c0ca85",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -2080,13 +2079,13 @@
                 "_type": "component",
                 "component_id": "faf9db16-1a8f-4e85-837b-af374c21f001",
                 "go": "5484b2ce-4e9f-445e-b318-403f4304ff24",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "4cb94fe4-1464-4b44-96b9-07f8a7afd8a9",
                 "go": "a76ddce6-c001-4a42-8c91-956e94b21cdf",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -2094,13 +2093,13 @@
                 "_type": "component",
                 "component_id": "faf9db16-1a8f-4e85-837b-af374c21f001",
                 "go": "5484b2ce-4e9f-445e-b318-403f4304ff24",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "8f9b4d7a-b31f-4619-a289-e275b597ab74",
                 "go": "cb8f0511-7e20-47e7-b3c9-a5c5a6b4dc18",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -2108,13 +2107,13 @@
                 "_type": "component",
                 "component_id": "faf9db16-1a8f-4e85-837b-af374c21f001",
                 "go": "5484b2ce-4e9f-445e-b318-403f4304ff24",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "a54bfbd2-6054-4cde-a92a-f52cc19b8e9a",
                 "go": "7ab98546-fef5-4e18-b51f-b9b622c0ca85",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -2122,13 +2121,13 @@
                 "_type": "component",
                 "component_id": "faf9db16-1a8f-4e85-837b-af374c21f001",
                 "go": "5484b2ce-4e9f-445e-b318-403f4304ff24",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "c35d8a6b-7689-4aa4-ac4e-bec16a414abe",
                 "go": "be419f9a-482c-4b92-949e-4234d6891243",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -2136,13 +2135,13 @@
                 "_type": "component",
                 "component_id": "8f9b4d7a-b31f-4619-a289-e275b597ab74",
                 "go": "cb8f0511-7e20-47e7-b3c9-a5c5a6b4dc18",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "681e5e9b-145b-404f-a460-7e11d7739d44",
                 "go": "df4017c1-8f04-48bb-9ea8-115bd6dce74a",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -2150,13 +2149,13 @@
                 "_type": "component",
                 "component_id": "681e5e9b-145b-404f-a460-7e11d7739d44",
                 "go": "df4017c1-8f04-48bb-9ea8-115bd6dce74a",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "6258e149-92c3-4de3-a3b0-7d8dafa7eeb1",
                 "go": "f4918ee8-8b46-4f36-995e-3e6c8ad3412e",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -2164,13 +2163,13 @@
                 "_type": "component",
                 "component_id": "780a2aa5-4981-4ef6-8e63-7e7122d8cccb",
                 "go": "cf741482-0502-4681-895c-4470584286df",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "f6e5fbeb-10b1-4549-9985-1b40563d49ee",
                 "go": "d29f237d-3fbe-4ef7-876c-a35a9bd1871a",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -2178,13 +2177,13 @@
                 "_type": "component",
                 "component_id": "780a2aa5-4981-4ef6-8e63-7e7122d8cccb",
                 "go": "cf741482-0502-4681-895c-4470584286df",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "6258e149-92c3-4de3-a3b0-7d8dafa7eeb1",
                 "go": "f4918ee8-8b46-4f36-995e-3e6c8ad3412e",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -2192,13 +2191,13 @@
                 "_type": "component",
                 "component_id": "c35d8a6b-7689-4aa4-ac4e-bec16a414abe",
                 "go": "be419f9a-482c-4b92-949e-4234d6891243",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "f6e5fbeb-10b1-4549-9985-1b40563d49ee",
                 "go": "d29f237d-3fbe-4ef7-876c-a35a9bd1871a",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -2206,13 +2205,13 @@
                 "_type": "component",
                 "component_id": "f6e5fbeb-10b1-4549-9985-1b40563d49ee",
                 "go": "d29f237d-3fbe-4ef7-876c-a35a9bd1871a",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "4cb94fe4-1464-4b44-96b9-07f8a7afd8a9",
                 "go": "a76ddce6-c001-4a42-8c91-956e94b21cdf",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             }
           ],
@@ -2245,7 +2244,7 @@
           "UseBakedLinksOnly": true
         },
         {
-          "__type": "NeoSmash.SmashPieceHoverHelper",
+          "__type": "NeoSmash.PlatformPieceHoverTool",
           "__guid": "6026dbda-03d0-4ef2-ad3b-a9367420fca9",
           "__enabled": false,
           "Flags": 0,
@@ -2263,7 +2262,7 @@
           "ShowAllNamesWhenSelected": true
         },
         {
-          "__type": "NeoSmash.SmashPieceOutlineAll",
+          "__type": "NeoSmash.PlatformPieceOutlineTool",
           "__guid": "aabbd465-066f-42b4-af7f-4d817eb11829",
           "__enabled": false,
           "Flags": 0,
@@ -2338,7 +2337,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "637ed267-29b4-4e82-9180-a1b069af6604",
               "__enabled": true,
               "Flags": 0,
@@ -2411,7 +2410,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "4ab1dcb7-0793-4f05-a827-55b52dec4006",
               "__enabled": true,
               "Flags": 0,
@@ -2484,7 +2483,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "ef8df9f8-8355-4a96-a980-959d8ffc625e",
               "__enabled": true,
               "Flags": 0,
@@ -2557,7 +2556,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "a3305ac4-5b61-4799-8955-5cc998b77a7d",
               "__enabled": true,
               "Flags": 0,
@@ -2630,7 +2629,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "cd7a6052-e3b4-4b11-8f07-ef0e275d7b61",
               "__enabled": true,
               "Flags": 0,
@@ -2703,7 +2702,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "569f3fc0-771b-4242-b29d-8d88e9b85e7b",
               "__enabled": true,
               "Flags": 0,
@@ -2776,7 +2775,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "2784255c-cc95-4ccb-bd7f-a9829de3249a",
               "__enabled": true,
               "Flags": 0,
@@ -2849,7 +2848,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "f6e5fbeb-10b1-4549-9985-1b40563d49ee",
               "__enabled": true,
               "Flags": 0,
@@ -2922,7 +2921,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "4cb94fe4-1464-4b44-96b9-07f8a7afd8a9",
               "__enabled": true,
               "Flags": 0,
@@ -2995,7 +2994,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "9d0c1d40-1b7c-42b0-abe0-575cf1203315",
               "__enabled": true,
               "Flags": 0,
@@ -3068,7 +3067,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "d465b26d-754a-4116-a907-845072331614",
               "__enabled": true,
               "Flags": 0,
@@ -3141,7 +3140,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "875b394c-737b-4fff-bf77-639ab4b91277",
               "__enabled": true,
               "Flags": 0,
@@ -3214,7 +3213,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "a8a5030d-f401-4933-9a97-ede767c6f80b",
               "__enabled": true,
               "Flags": 0,
@@ -3287,7 +3286,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "feb2364c-49db-4135-9c35-6e97be03894c",
               "__enabled": true,
               "Flags": 0,
@@ -3360,7 +3359,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "4e7fc409-4be6-452f-9bfa-1d36045dbfaf",
               "__enabled": true,
               "Flags": 0,
@@ -3433,7 +3432,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "8cba480e-fd1a-49f2-8700-eef82ac2b443",
               "__enabled": true,
               "Flags": 0,
@@ -3506,7 +3505,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "0cd78d6c-38a3-45c5-b6f0-976613af9fbd",
               "__enabled": true,
               "Flags": 0,
@@ -3579,7 +3578,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "faf9db16-1a8f-4e85-837b-af374c21f001",
               "__enabled": true,
               "Flags": 0,
@@ -3652,7 +3651,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "8f9b4d7a-b31f-4619-a289-e275b597ab74",
               "__enabled": true,
               "Flags": 0,
@@ -3725,7 +3724,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "681e5e9b-145b-404f-a460-7e11d7739d44",
               "__enabled": true,
               "Flags": 0,
@@ -3800,7 +3799,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "6258e149-92c3-4de3-a3b0-7d8dafa7eeb1",
               "__enabled": true,
               "Flags": 0,
@@ -3873,7 +3872,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "780a2aa5-4981-4ef6-8e63-7e7122d8cccb",
               "__enabled": true,
               "Flags": 0,
@@ -3946,7 +3945,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "a54bfbd2-6054-4cde-a92a-f52cc19b8e9a",
               "__enabled": true,
               "Flags": 0,
@@ -4019,7 +4018,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "c35d8a6b-7689-4aa4-ac4e-bec16a414abe",
               "__enabled": true,
               "Flags": 0,
@@ -4090,7 +4089,7 @@
           "StartAsleep": false
         },
         {
-          "__type": "NeoSmash.SmashPlatform",
+          "__type": "NeoSmash.BreakablePlatform",
           "__guid": "f5b684a5-5528-42f6-8509-45cd3ddbbb53",
           "__enabled": true,
           "Flags": 0,
@@ -4100,13 +4099,13 @@
                 "_type": "component",
                 "component_id": "9c773a62-62e8-4a78-b0b9-927735084f34",
                 "go": "327c567b-bd6d-4d31-bbc4-612b8f7e3ed8",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "32b03c20-db0c-4959-9da1-9c4886da3529",
                 "go": "7fd9a90d-3ae9-4f46-9a42-be42ec79cdf8",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             },
             {
@@ -4114,13 +4113,13 @@
                 "_type": "component",
                 "component_id": "9c773a62-62e8-4a78-b0b9-927735084f34",
                 "go": "327c567b-bd6d-4d31-bbc4-612b8f7e3ed8",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               },
               "PieceB": {
                 "_type": "component",
                 "component_id": "1392a06a-aa0e-4a67-b301-b0695a597ac5",
                 "go": "c6ba5378-d4a0-4bda-b62a-19cda9346a5d",
-                "component_type": "SmashPlatformPiece"
+                "component_type": "PlatformPiece"
               }
             }
           ],
@@ -4211,7 +4210,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "32b03c20-db0c-4959-9da1-9c4886da3529",
               "__enabled": true,
               "Flags": 0,
@@ -4284,7 +4283,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "1392a06a-aa0e-4a67-b301-b0695a597ac5",
               "__enabled": true,
               "Flags": 0,
@@ -4357,7 +4356,7 @@
               "SurfaceVelocity": "0,0,0"
             },
             {
-              "__type": "NeoSmash.SmashPlatformPiece",
+              "__type": "NeoSmash.PlatformPiece",
               "__guid": "9c773a62-62e8-4a78-b0b9-927735084f34",
               "__enabled": true,
               "Flags": 0,

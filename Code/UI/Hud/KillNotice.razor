@@ -1,0 +1,41 @@
+@using System
+@using Sandbox.UI
+@inherits Panel
+@namespace NeoSmash
+
+<root>
+	<span class="@KillerClass">@Killer</span>
+	<span class="cause">@Cause</span>
+	<span class="@(TeamClass( Entry.VictimTeam ))">@Entry.Victim</span>
+</root>
+
+@code
+{
+	public KillFeedEntry Entry { get; set; }
+
+	private string Killer => Entry.Killer ?? Entry.Cause switch
+	{
+		EliminationCause.Prop or EliminationCause.PropFall => "Smasher",
+		EliminationCause.Rocket => "Ant",
+		_ => "Arena"
+	};
+
+	private string KillerClass => Entry.Cause switch
+	{
+		EliminationCause.Prop or EliminationCause.PropFall => "smasher",
+		EliminationCause.Rocket => "ant",
+		_ => ""
+	};
+
+	private string Cause => Entry.Cause switch
+	{
+		EliminationCause.Prop => "Fridge",
+		EliminationCause.PropFall => "Fridge · Fall",
+		EliminationCause.Rocket => "RPG",
+		_ => "Fall"
+	};
+
+	private static string TeamClass( Team team ) => team == Team.Ant ? "ant" : "smasher";
+
+	protected override int BuildHash() => HashCode.Combine( Entry.Killer, Entry.Victim, Entry.VictimTeam, Entry.Cause );
+}

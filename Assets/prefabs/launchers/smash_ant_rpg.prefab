@@ -1,0 +1,47 @@
+{
+  "RootObject": {
+    "__guid": "39d232d8-be33-44d8-b8bb-89cccac369bf",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "Ant RPG",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "NeoSmash.Launcher",
+        "__guid": "61d8e61f-b57a-425a-bd69-857c6b4f6e40",
+        "__enabled": true,
+        "Flags": 0,
+        "VisualPrefab": {
+          "_type": "gameobject",
+          "prefab": "prefabs/launchers/smash_rpg_visual.prefab"
+        },
+        "FireSound": {
+          "Id": "2449a70c-5a93-4616-9900-e20794a36026",
+          "Path": "sounds/fire.sound"
+        },
+        "ProjectilePrefab": {
+          "_type": "gameobject",
+          "prefab": "prefabs/projectiles/smash_rocket_projectile.prefab"
+        }
+      }
+    ],
+    "Children": [],
+    "__variables": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

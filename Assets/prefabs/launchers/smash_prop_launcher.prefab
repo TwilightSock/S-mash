@@ -1,0 +1,49 @@
+{
+  "RootObject": {
+    "__guid": "f7983390-a89d-48c5-92bd-5362df4658a6",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "Smasher Prop Launcher",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "NeoSmash.Launcher",
+        "__guid": "ef20f67f-3e4f-47e9-a02f-6da763c06db9",
+        "__enabled": true,
+        "Flags": 0,
+        "VisualPrefab": {
+          "_type": "gameobject",
+          "prefab": "prefabs/launchers/smash_rpg_visual.prefab"
+        },
+        "FireSound": {
+          "Id": "2449a70c-5a93-4616-9900-e20794a36026",
+          "Path": "sounds/fire.sound"
+        },
+        "ProjectilePrefab": {
+          "_type": "gameobject",
+          "prefab": "prefabs/projectiles/smash_prop_projectile.prefab"
+        },
+        "AvailableInFirstPhase": true,
+        "ConsumesAmmo": false
+      }
+    ],
+    "Children": [],
+    "__variables": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

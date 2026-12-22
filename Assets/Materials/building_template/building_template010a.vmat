@@ -1,6 +1,0 @@
-Layer0
-{
-    shader "shaders/complex.shader"
-    
-    TextureColor "materials/building_template/building_template010a.tga"
-}

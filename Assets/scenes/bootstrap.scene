@@ -2,10 +2,10 @@
   "__guid": "dfdac2a6-fcd7-4d4b-8fad-fd9d00189652",
   "GameObjects": [
     {
-      "__guid": "d489438e-3051-4dd7-93d3-51287727d491",
+      "__guid": "9e3695a5-7182-4c72-9475-5a4f0e2dce28",
       "__version": 2,
       "Flags": 0,
-      "Name": "Neo-Smash · Match Settings",
+      "Name": "Neo-Smash Bootstrap",
       "Position": "0,0,0",
       "Rotation": "0,0,0,1",
       "Scale": "1,1,1",
@@ -18,14 +18,38 @@
       "OwnerTransfer": 1,
       "Components": [
         {
-          "__type": "NeoSmash.SmashMatch",
+          "__type": "NeoSmash.MatchDirector",
           "__guid": "34e829de-341c-45ae-879f-ac7cdf98ee14",
           "__enabled": true,
           "Flags": 0,
-          "AmmoPickupPrefab": {
+          "BreakSeconds": 10,
+          "FirstPhaseSeconds": 40,
+          "FreezeSeconds": 3,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "SecondPhaseSeconds": 60,
+          "SoloPractice": true,
+          "WarmupSeconds": 10
+        },
+        {
+          "__type": "NeoSmash.PlayerSpawner",
+          "__guid": "d56c538d-1a76-43cf-81f9-c50b92864f38",
+          "__enabled": true,
+          "Flags": 0,
+          "PlayerPrefab": {
             "_type": "gameobject",
-            "prefab": "prefabs/smash_ammo_pickup.prefab"
-          },
+            "prefab": "prefabs/smash_player.prefab"
+          }
+        },
+        {
+          "__type": "NeoSmash.MapVoting",
+          "__guid": "516a56d5-e975-4e31-a8a0-f2dff4e21c33",
+          "__enabled": true,
+          "Flags": 0,
           "ArenaChoices": [
             {
               "Id": "36c392f7-ba9b-4654-a421-088a2cc047e2",
@@ -34,93 +58,37 @@
             {
               "Id": "0d8ceeb8-6600-4223-b414-a3d7d46a9ff7",
               "Path": "scenes/nsmash_ultimate.scene"
-            },
-            {
-              "Id": "046ace6c-88aa-4df9-ab8a-ef8123ed1234",
-              "Path": "scenes/untitled.scene"
             }
           ],
-          "BreakSeconds": 10,
-          "FirstPhaseSeconds": 40,
-          "FreezeSeconds": 3,
-          "LauncherPickupPrefab": {
-            "_type": "gameobject",
-            "prefab": "prefabs/smash_rpg_pickup.prefab"
-          },
-          "LauncherPrefab": {
-            "_type": "gameobject",
-            "prefab": "prefabs/smash_rpg_visual.prefab"
-          },
-          "OnComponentDestroy": null,
-          "OnComponentDisabled": null,
-          "OnComponentEnabled": null,
-          "OnComponentFixedUpdate": null,
-          "OnComponentStart": null,
-          "OnComponentUpdate": null,
-          "PhaseTwoSound": null,
-          "PlayerModels": [
-            {
-              "Id": "1968e980-0043-0000-a8e9-681943000000",
-              "Path": "models/player/sbzombie/zombie_male.vmdl"
-            },
-            {
-              "Id": "2b1d7f12-4b7c-415a-81c0-1b3097571fdf",
-              "Path": "models/citizen/citizen.vmdl"
-            }
-          ],
-          "PlayerPrefab": {
-            "_type": "gameobject",
-            "prefab": "prefabs/smash_player.prefab"
-          },
-          "PropProjectilePrefab": {
-            "_type": "gameobject",
-            "prefab": "prefabs/smash_prop_projectile.prefab"
-          },
-          "RocketExplodeSound": {
-            "Id": "8ef5a4a5-3da4-40d9-a2fa-8cdea7c1e505",
-            "Path": "neosmash/sounds/rocket_impact.sound"
-          },
-          "RocketExplosionPrefab": {
-            "_type": "gameobject",
-            "prefab": "prefabs/explosion_med.prefab"
-          },
-          "RocketFireSound": {
-            "Id": "2449a70c-5a93-4616-9900-e20794a36026",
-            "Path": "neosmash/sounds/fire.sound"
-          },
-          "RocketProjectilePrefab": {
-            "_type": "gameobject",
-            "prefab": "prefabs/smash_rocket_projectile.prefab"
-          },
-          "RoundEndSound": {
-            "Id": "d813ef4e-3d2a-4764-a3dc-4e4959ce07ef",
-            "Path": "neosmash/sounds/victory.sound"
-          },
+          "VoteSeconds": 15,
+          "RoundsPerMap": 15
+        },
+        {
+          "__type": "NeoSmash.RoundAudio",
+          "__guid": "f8afd2eb-0898-47c8-9dd8-ee529f0b0506",
+          "__enabled": true,
+          "Flags": 0,
           "RoundMusic": {
             "Id": "8a365541-0ead-484e-8e10-fe78c94f2e68",
-            "Path": "neosmash/sounds/phase2.music.sound"
+            "Path": "sounds/phase2.music.sound"
           },
           "RoundPrepareSound": {
             "Id": "a6df7023-7832-4d86-9284-4dc9a34c334f",
-            "Path": "neosmash/sounds/prepare_to_fight.sound"
+            "Path": "sounds/prepare_to_fight.sound"
           },
-          "RoundsPerMap": 15,
           "RoundStartSound": {
             "Id": "28e6c264-7d8d-48da-a767-b886b5ca18ec",
-            "Path": "neosmash/sounds/play.sound"
+            "Path": "sounds/play.sound"
           },
-          "SecondPhaseSeconds": 60,
-          "SmasherModel": {
-            "Id": "2b1d7f12-4b7c-415a-81c0-1b3097571fdf",
-            "Path": "models/citizen/citizen.vmdl"
+          "PhaseTwoSound": null,
+          "RoundEndSound": {
+            "Id": "d813ef4e-3d2a-4764-a3dc-4e4959ce07ef",
+            "Path": "sounds/victory.sound"
           },
-          "SoloPractice": true,
-          "VendingFireSound": {
-            "Id": "2449a70c-5a93-4616-9900-e20794a36026",
-            "Path": "neosmash/sounds/fire.sound"
-          },
-          "VoteSeconds": 15,
-          "WarmupSeconds": 10
+          "LastAntSound": {
+            "Id": "02729c48-e979-40c9-9830-99ff7a24ead2",
+            "Path": "sounds/nya.sound"
+          }
         }
       ],
       "Children": [
@@ -210,7 +178,7 @@
               "ZIndex": 100
             },
             {
-              "__type": "NeoSmash.SmashHud",
+              "__type": "NeoSmash.MatchHud",
               "__guid": "b38a7a07-f11a-46f0-82d1-f05d8f6b247f",
               "__enabled": true,
               "Flags": 0,

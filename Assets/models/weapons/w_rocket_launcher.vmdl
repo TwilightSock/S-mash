@@ -4,7 +4,7 @@ rootNode = {
 _class = "RootNode"
 children = [
 { _class = "RenderMeshList" children = [ { _class = "RenderMeshFile" name = "w_rocket_launcher" filename = "models/weapons/w_rocket_launcher.obj" import_scale = 1.0 } ] },
-{ _class = "MaterialGroupList" children = [ { _class = "DefaultMaterialGroup" remaps = [ { from = "w_rpg_sheet.vmat" to = "materials/models/weapons/w_rocket_launcher/w_rpg_sheet.vmat" } ] } ] }
+{ _class = "MaterialGroupList" children = [ { _class = "DefaultMaterialGroup" remaps = [ { from = "w_rpg_sheet.vmat" to = "materials/weapons/w_rpg_sheet.vmat" } ] } ] }
 ]
 }
 }

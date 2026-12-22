@@ -26,3 +26,6 @@ Exports/
 # OS
 .DS_Store
 Thumbs.db
+
+# Blender Bridge mesh cache
+.sbox_bridge_cache/

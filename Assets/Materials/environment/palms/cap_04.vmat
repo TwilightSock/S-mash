@@ -1,0 +1,16 @@
+"Layer0"
+{
+  F_RENDER_BACKFACES 1
+  F_ALPHA_TEST 1
+  TextureTranslucency "materials/environment/palms/cap_04_color.tga"
+
+	"shader"		"shaders/complex.shader"
+	"TextureColor"		"materials/environment/palms/cap_04_color.tga"
+	"TextureNormal"		"materials/environment/palms/cap_04_normal.tga"
+	"TextureRoughness"		"materials/environment/palms/cap_04_roughness.tga"
+	"TextureMetalness"		"materials/environment/palms/cap_04_metalness.tga"
+	"TextureAmbientOcclusion"		"materials/environment/palms/cap_04_ao.tga"
+	"g_flRoughnessScaleFactor"		"1.000000"
+	"g_flMetalnessScale"		"1.000000"
+}
+

@@ -1,0 +1,82 @@
+@using Sandbox.UI
+@inherits PanelComponent
+@namespace NeoSmash
+
+<root>
+	<div class="hud">
+		<div class="top">
+			<div class="team ants"><span class="label">ANTS</span><span class="value">@State.AntWins</span></div>
+			<div class="clock">
+				<div class="phase">@State.PhaseLabel</div>
+				@if ( State.TimeLeft is { } time )
+				{
+					<div class="timer">@time</div>
+				}
+			</div>
+			<div class="team smashers"><span class="value">@State.SmasherWins</span><span class="label">SMASHERS</span></div>
+		</div>
+
+		@if ( !string.IsNullOrWhiteSpace( State.Announcement ) )
+		{
+			<div class="banner">@State.Announcement</div>
+		}
+
+		@if ( ShowArenaChoices || CanOpenVote )
+		{
+			<ArenaVoteMenu ChoosingArena=@ShowArenaChoices
+				IsInitialVote=@IsInitialVote
+				Options=@ArenaOptions
+				SelectArena=@SelectArena
+				OpenVote=@OpenVote />
+		}
+
+		@if ( CanEditHostRules )
+		{
+			<div class="host-rules">
+				<button class="host-button" onclick=@(() => showHostRules = !showHostRules)>Host settings</button>
+				@if ( showHostRules )
+				{
+					<div class="phase-setting">
+						<span>Phase 1</span>
+						<button class="host-button" onclick=@(() => ChangePhaseTime( RoundPhase.First, -5 ))>−</button>
+						<b>@(FirstSeconds)s</b>
+						<button class="host-button" onclick=@(() => ChangePhaseTime( RoundPhase.First, 5 ))>+</button>
+					</div>
+					<div class="phase-setting">
+						<span>Phase 2</span>
+						<button class="host-button" onclick=@(() => ChangePhaseTime( RoundPhase.Second, -5 ))>−</button>
+						<b>@(SecondSeconds)s</b>
+						<button class="host-button" onclick=@(() => ChangePhaseTime( RoundPhase.Second, 5 ))>+</button>
+					</div>
+				}
+			</div>
+		}
+
+		<div class="kill-feed">
+			@foreach ( var entry in RecentDeaths )
+			{
+				<KillNotice Entry=@entry />
+			}
+		</div>
+
+		@if ( ShowScoreboard )
+		{
+			<Scoreboard Match=@Match />
+		}
+
+		@if ( State.Role is { } role )
+		{
+			<div class="role"><b>@role</b><span>@State.Hint</span></div>
+		}
+
+		@if ( State.RocketAmmo is { } ammo )
+		{
+			<div class="ammo"><span>ROCKETS</span><b>@ammo</b></div>
+		}
+
+		@if ( State.ShowCrosshair )
+		{
+			<div class="crosshair" style=@ReticleStyle></div>
+		}
+	</div>
+</root>

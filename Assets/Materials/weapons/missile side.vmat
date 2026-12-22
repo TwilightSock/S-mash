@@ -1,0 +1,12 @@
+"Layer0"
+{
+	"shader"		"shaders/complex.shader"
+	"TextureColor"		"materials/weapons/missile side_color.tga"
+	"TextureNormal"		"materials/weapons/missile side_normal.tga"
+	"TextureRoughness"		"materials/weapons/missile side_roughness.tga"
+	"TextureMetalness"		"materials/weapons/missile side_metalness.tga"
+	"TextureAmbientOcclusion"		"materials/weapons/missile side_ao.tga"
+	"g_flRoughnessScaleFactor"		"1.000000"
+	"g_flMetalnessScale"		"1.000000"
+}
+

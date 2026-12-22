@@ -159,7 +159,7 @@
                       "$blob": "b619ed46-e07f-8466-885f-6fa716823fb7"
                     },
                     "Materials": [
-                      "materials/smash/sandstone/sandstone.vmat"
+                      "materials/stone/sandstone.vmat"
                     ]
                   },
                   "OnComponentDestroy": null,
@@ -218,7 +218,7 @@
                       "$blob": "cc293c52-faad-8d14-b149-4dd4497175ce"
                     },
                     "Materials": [
-                      "materials/smash/sandstone/sandstone.vmat"
+                      "materials/stone/sandstone.vmat"
                     ]
                   },
                   "OnComponentDestroy": null,
@@ -277,7 +277,7 @@
                       "$blob": "16fced40-7e7a-83cb-962d-3695e2bf4cf1"
                     },
                     "Materials": [
-                      "materials/smash/sandstone/sandstone.vmat"
+                      "materials/stone/sandstone.vmat"
                     ]
                   },
                   "OnComponentDestroy": null,
@@ -336,7 +336,7 @@
                       "$blob": "10506c04-6f68-83d4-a34b-7094611fc434"
                     },
                     "Materials": [
-                      "materials/smash/sandstone/sandstone.vmat"
+                      "materials/stone/sandstone.vmat"
                     ]
                   },
                   "OnComponentDestroy": null,
@@ -395,7 +395,7 @@
                       "$blob": "f611396b-708e-87dc-b15d-57e388792610"
                     },
                     "Materials": [
-                      "materials/smash/sandstone/sandstone.vmat"
+                      "materials/stone/sandstone.vmat"
                     ]
                   },
                   "OnComponentDestroy": null,
@@ -454,7 +454,7 @@
                       "$blob": "210b4e8c-1fbb-843c-8d05-1dc68805097f"
                     },
                     "Materials": [
-                      "materials/smash/sandstone/sandstone.vmat"
+                      "materials/stone/sandstone.vmat"
                     ]
                   },
                   "OnComponentDestroy": null,
@@ -513,7 +513,7 @@
                       "$blob": "17b39cd4-d241-8baa-982d-a1300b3a2b12"
                     },
                     "Materials": [
-                      "materials/smash/sandstone/sandstone.vmat"
+                      "materials/stone/sandstone.vmat"
                     ]
                   },
                   "OnComponentDestroy": null,
@@ -4995,10 +4995,12 @@
       "OwnerTransfer": 1,
       "Components": [
         {
-          "__type": "NeoSmash.SmashArena",
+          "__type": "NeoSmash.Arena",
           "__guid": "61241310-b272-40ec-beba-aa8ddbe300d8",
           "__enabled": true,
           "Flags": 0,
+          "PhaseOneFallHeight": -1760,
+          "PhaseTwoFallHeight": -3770,
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
           "OnComponentEnabled": null,
@@ -5030,7 +5032,7 @@
               "__version": 2,
               "Flags": 0,
               "Name": "Ant Start 01",
-              "Position": "2382,900.919983,678",
+              "Position": "2382,900.919983,636",
               "Rotation": "0,0,0,1",
               "Scale": "1,1,1",
               "Tags": "",
@@ -5042,11 +5044,10 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
+                  "__type": "NeoSmash.ArenaSpawnPoint",
                   "__guid": "a85966fe-3308-42b5-921a-a09d001e57b3",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
                   "Kind": "AntStart",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -5063,7 +5064,7 @@
               "__version": 2,
               "Flags": 0,
               "Name": "Ant Start 02",
-              "Position": "2367.54004,1662.90002,642",
+              "Position": "2367.54004,1662.90002,636",
               "Rotation": "0,0,0,1",
               "Scale": "1,1,1",
               "Tags": "",
@@ -5075,11 +5076,10 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
+                  "__type": "NeoSmash.ArenaSpawnPoint",
                   "__guid": "b714ff00-edd7-4451-b639-75d74abfb164",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
                   "Kind": "AntStart",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -5096,7 +5096,7 @@
               "__version": 2,
               "Flags": 0,
               "Name": "Ant Start 03",
-              "Position": "2307.90991,2300.22998,642",
+              "Position": "2307.90991,2300.22998,636",
               "Rotation": "0,0,0,1",
               "Scale": "1,1,1",
               "Tags": "",
@@ -5108,11 +5108,10 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
+                  "__type": "NeoSmash.ArenaSpawnPoint",
                   "__guid": "242b25ac-ea07-4c72-aeb8-21cb3867ea80",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
                   "Kind": "AntStart",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -5129,7 +5128,7 @@
               "__version": 2,
               "Flags": 0,
               "Name": "Ant Start 04",
-              "Position": "1740.38,1980.48999,642",
+              "Position": "1740.38,1980.48999,636",
               "Rotation": "0,0,0,1",
               "Scale": "1,1,1",
               "Tags": "",
@@ -5141,11 +5140,10 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
+                  "__type": "NeoSmash.ArenaSpawnPoint",
                   "__guid": "3f5cb2b6-a1a0-432c-a63c-d2b66dbd77c1",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
                   "Kind": "AntStart",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -5162,7 +5160,7 @@
               "__version": 2,
               "Flags": 0,
               "Name": "Ant Start 05",
-              "Position": "1204.59998,1917.34998,642",
+              "Position": "1204.59998,1917.34998,636",
               "Rotation": "0,0,0,1",
               "Scale": "1,1,1",
               "Tags": "",
@@ -5174,11 +5172,10 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
+                  "__type": "NeoSmash.ArenaSpawnPoint",
                   "__guid": "03769662-b70b-4392-9eb0-6c0879bf99ee",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
                   "Kind": "AntStart",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -5195,7 +5192,7 @@
               "__version": 2,
               "Flags": 0,
               "Name": "Ant Start 06",
-              "Position": "1177.30005,1436.48999,642",
+              "Position": "1177.30005,1436.48999,636",
               "Rotation": "0,0,0,1",
               "Scale": "1,1,1",
               "Tags": "",
@@ -5207,11 +5204,10 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
+                  "__type": "NeoSmash.ArenaSpawnPoint",
                   "__guid": "c69f5a9f-401e-4ef5-982d-cac84bb439c5",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
                   "Kind": "AntStart",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -5228,7 +5224,7 @@
               "__version": 2,
               "Flags": 0,
               "Name": "Ant Start 07",
-              "Position": "1192.92004,857.570007,642",
+              "Position": "1192.92004,857.570007,636",
               "Rotation": "0,0,0,1",
               "Scale": "1,1,1",
               "Tags": "",
@@ -5240,11 +5236,10 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
+                  "__type": "NeoSmash.ArenaSpawnPoint",
                   "__guid": "9122e555-f650-424b-af33-e7e6ce6cb7bd",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
                   "Kind": "AntStart",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -5261,7 +5256,7 @@
               "__version": 2,
               "Flags": 0,
               "Name": "Ant Start 08",
-              "Position": "1656.20996,1345.31006,642",
+              "Position": "1656.20996,1345.31006,636",
               "Rotation": "0,0,0,1",
               "Scale": "1,1,1",
               "Tags": "",
@@ -5273,11 +5268,10 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
+                  "__type": "NeoSmash.ArenaSpawnPoint",
                   "__guid": "e6639321-c30b-4fcb-8954-1ad0477fbab9",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
                   "Kind": "AntStart",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -5294,7 +5288,7 @@
               "__version": 2,
               "Flags": 0,
               "Name": "Ant Start 09",
-              "Position": "1689.25,641.97998,642",
+              "Position": "1689.25,641.97998,636",
               "Rotation": "0,0,0,1",
               "Scale": "1,1,1",
               "Tags": "",
@@ -5306,11 +5300,10 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
+                  "__type": "NeoSmash.ArenaSpawnPoint",
                   "__guid": "3c462967-a4c6-48e1-a66a-cab86363629a",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
                   "Kind": "AntStart",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -5327,7 +5320,7 @@
               "__version": 2,
               "Flags": 0,
               "Name": "Ant Start 10",
-              "Position": "2994.15991,350.338989,642",
+              "Position": "2994.15991,350.338989,636",
               "Rotation": "0,0,0,1",
               "Scale": "1,1,1",
               "Tags": "",
@@ -5339,11 +5332,10 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
+                  "__type": "NeoSmash.ArenaSpawnPoint",
                   "__guid": "35c873f8-47a9-4d78-a6d3-628118d143e9",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
                   "Kind": "AntStart",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -5372,11 +5364,10 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
+                  "__type": "NeoSmash.ArenaSpawnPoint",
                   "__guid": "0e67fedf-889b-4e06-be75-4d2cb73b47e4",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
                   "Kind": "SpectatorStart",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -5393,7 +5384,7 @@
               "__version": 2,
               "Flags": 0,
               "Name": "Smasher Start 01",
-              "Position": "5632.00977,-2320,1098",
+              "Position": "5632.00977,-2320,1002.65698",
               "Rotation": "0.051772099,-0.0323507972,0.846466303,0.528930843",
               "Scale": "1,1,1",
               "Tags": "",
@@ -5405,11 +5396,10 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
+                  "__type": "NeoSmash.ArenaSpawnPoint",
                   "__guid": "71db27b0-c750-4ab9-9918-752ee9e0d8ac",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
                   "Kind": "SmasherStart",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -5426,7 +5416,7 @@
               "__version": 2,
               "Flags": 0,
               "Name": "Smasher Start 02",
-              "Position": "189,-2320,1098",
+              "Position": "189,-2320,1002.65698",
               "Rotation": "0.0229425766,-0.0470392518,0.437770367,0.897562265",
               "Scale": "1,1,1",
               "Tags": "",
@@ -5438,12 +5428,619 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
+                  "__type": "NeoSmash.ArenaSpawnPoint",
                   "__guid": "0514f280-a444-4b14-90d8-28bd845f8fe3",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
                   "Kind": "SmasherStart",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "b0fcc004-9c66-4072-88e5-df110c5de3b6",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Ant Start 11",
+              "Position": "2338,856.919983,636",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "37c428cb-0655-44d1-82ec-8d5eb4cf0891",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "AntStart",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "1b3cbbc6-3e87-4c06-b98e-2017afac3ca3",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Ant Start 12",
+              "Position": "2338,900.919983,636",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "2926a8b6-2d13-4397-9cf3-834ae0396a7b",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "AntStart",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "6fe90c31-0632-4ff9-95f5-3639cbf100b7",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Ant Start 13",
+              "Position": "2338,944.919983,636",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "d6190e54-4552-42da-951c-d51ccd9b2c65",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "AntStart",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "15fa89f3-4f52-4e50-8b33-3b2f0f363a99",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Ant Start 14",
+              "Position": "2382,856.919983,636",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "4a63b997-d9d8-41e8-8f84-f3cea257cddf",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "AntStart",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "a3be2a17-370d-454c-9139-cfc81228d61f",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator Start 02",
+              "Position": "1414,1746.81006,2585",
+              "Rotation": "0,-0.707106769,0,0.707106769",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "fc2dba9f-b5ae-4388-8e55-34e4d23640e2",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorStart",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "9420a52c-721c-4684-b57f-0a36daad7835",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator Start 03",
+              "Position": "1414,1790.81006,2585",
+              "Rotation": "0,-0.707106769,0,0.707106769",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "1622b904-f480-4626-b3b8-f2bad46ef7ea",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorStart",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "d36ac46b-eeb7-4c4c-b169-53710b859e49",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator Start 04",
+              "Position": "1414,1834.81006,2585",
+              "Rotation": "0,-0.707106769,0,0.707106769",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "b7b9a274-d842-420e-87b5-3dfeb3147809",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorStart",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "23b96a8a-3b8c-4e0b-a8e7-730ad1e33377",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator Start 05",
+              "Position": "1458,1746.81006,2585",
+              "Rotation": "0,-0.707106769,0,0.707106769",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "006c2163-20c9-4957-9a33-fa91bef0408c",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorStart",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "0b931b74-f6ea-4f71-a723-c1395b523796",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator Start 06",
+              "Position": "1458,1834.81006,2585",
+              "Rotation": "0,-0.707106769,0,0.707106769",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "4d8f4e70-41fe-4e46-8151-273e7b55938e",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorStart",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "c3ec195e-014a-4cd5-830b-97b1c9c18b5f",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator Start 07",
+              "Position": "1502,1746.81006,2585",
+              "Rotation": "0,-0.707106769,0,0.707106769",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "b5863b62-a210-4e3b-90a7-a7ddef76904b",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorStart",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "827ab42b-f579-4a14-b9b5-fecb6d8e48f2",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator Start 08",
+              "Position": "1502,1790.81006,2585",
+              "Rotation": "0,-0.707106769,0,0.707106769",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "37da6c38-d759-4715-a248-b316ad36afb2",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorStart",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "770e8895-0dde-488f-906a-2730e90a71b0",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator Start 09",
+              "Position": "1502,1834.81006,2585",
+              "Rotation": "0,-0.707106769,0,0.707106769",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "541b1a51-ec45-43f4-993d-7ac049061365",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorStart",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "cdf75d94-54d1-4e6b-b04f-6b40b1d451d0",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator Start 10",
+              "Position": "1370,1702.81006,2585",
+              "Rotation": "0,-0.707106769,0,0.707106769",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "052f6c25-e03e-4c15-b8dc-e55899113a4d",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorStart",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "fea1ba90-7f7d-4b5a-a9c5-2484238487e6",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator Start 11",
+              "Position": "1370,1746.81006,2585",
+              "Rotation": "0,-0.707106769,0,0.707106769",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "165cece9-7480-40ce-b0f0-2168c93706f5",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorStart",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "93d1f864-464d-4c52-99d1-27c1988304cc",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator Start 12",
+              "Position": "1370,1790.81006,2585",
+              "Rotation": "0,-0.707106769,0,0.707106769",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "3b9c9d4a-fb5c-48e2-8c09-c2ba9d167ac7",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorStart",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "48f2cf4e-a998-4789-bfee-fd342f2cec6c",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator Start 13",
+              "Position": "1370,1834.81006,2585",
+              "Rotation": "0,-0.707106769,0,0.707106769",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "1c9fabf2-8c40-451a-92db-c99be1396b8d",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorStart",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "0dc4c34d-990a-47d4-b1b6-976ecb793c80",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator Start 14",
+              "Position": "1370,1878.81006,2585",
+              "Rotation": "0,-0.707106769,0,0.707106769",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "385f9d09-94f0-4c19-9acb-907a3e4b73b0",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorStart",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "d9c0a27d-c292-4feb-8250-56b86cd0324d",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator Start 15",
+              "Position": "1414,1702.81006,2585",
+              "Rotation": "0,-0.707106769,0,0.707106769",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "0b4b2686-4040-4213-a7dd-66b5e318ca6a",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorStart",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "c6d4af24-31c4-4958-b727-efd992dc5c6b",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator Start 16",
+              "Position": "1414,1878.81006,2585",
+              "Rotation": "0,-0.707106769,0,0.707106769",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "f7431696-56d5-445e-a207-d8745f6cbfac",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorStart",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
@@ -5478,7 +6075,7 @@
               "__version": 2,
               "Flags": 0,
               "Name": "Smasher Launch Platform 01",
-              "Position": "2050,-2427,-790",
+              "Position": "2050,-2427,-797",
               "Rotation": "0,-0.0348994955,0,0.999390841",
               "Scale": "1,1,1",
               "Tags": "",
@@ -5490,11 +6087,10 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
+                  "__type": "NeoSmash.ArenaSpawnPoint",
                   "__guid": "50218490-b279-4000-9463-3216a97c5b84",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
                   "Kind": "SmasherArena",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -5511,7 +6107,7 @@
               "__version": 2,
               "Flags": 0,
               "Name": "Ant Ramp Entrance 01",
-              "Position": "1712.27002,-2411.27002,-2865.70996",
+              "Position": "1712.27002,-2411.27002,-2872.70996",
               "Rotation": "0,0,0,1",
               "Scale": "1,1,1",
               "Tags": "",
@@ -5523,11 +6119,10 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
+                  "__type": "NeoSmash.ArenaSpawnPoint",
                   "__guid": "5772aa39-f5ea-4da5-a8c5-04689ec7d8e8",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
                   "Kind": "AntArena",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -5556,11 +6151,938 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
+                  "__type": "NeoSmash.ArenaSpawnPoint",
                   "__guid": "4f03b1fd-8b3d-4148-81b3-d1f5b5794117",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
+                  "Kind": "SpectatorArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "aff56fae-adf4-4b82-9c4b-16bf2aa2017b",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Smasher Launch Platform 02",
+              "Position": "2006,-2471,-797",
+              "Rotation": "0,-0.0348994955,0,0.999390841",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "e525499e-6aaf-4893-9ad7-ac61e0fe4d80",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SmasherArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "7d74b055-8c87-4b39-936e-a86faaf9a5eb",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Ant Ramp Entrance 02",
+              "Position": "1668.27002,-2455.27002,-2872.70996",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "95e19a6f-1528-4bc3-a215-41032eb4e567",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "AntArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "954c1f03-9dea-4778-bbae-962a736fe9b0",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Ant Ramp Entrance 03",
+              "Position": "1668.27002,-2411.27002,-2872.70996",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "29d1e638-d7f5-413a-90d9-996c3b739295",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "AntArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "2438df7b-4897-4d46-84f7-269beb1d7170",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Ant Ramp Entrance 04",
+              "Position": "1668.27002,-2367.27002,-2872.70996",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "2179b5e0-7b0f-4078-abe8-f5efa855a31d",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "AntArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "8b6e4387-e84e-4abc-b691-c59acb2b97cc",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Ant Ramp Entrance 05",
+              "Position": "1712.27002,-2455.27002,-2872.70996",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "d19aa390-3631-4de5-9220-f0ac8fe1cda8",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "AntArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "c48a703c-1f68-436d-8280-0cb71cb867d9",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Ant Ramp Entrance 06",
+              "Position": "1712.27002,-2367.27002,-2872.70996",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "3bad5c0d-990a-4d7d-a64f-a1296d1ac2d1",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "AntArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "a7185140-b497-4227-9136-4a2a459a38cb",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Ant Ramp Entrance 07",
+              "Position": "1756.27002,-2455.27002,-2872.70996",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "72da5e38-5a9b-4e3f-9809-d2a4a5f4dfe3",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "AntArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "46dcf3cf-3787-48a1-98c1-37ed161c8836",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Ant Ramp Entrance 08",
+              "Position": "1756.27002,-2411.27002,-2872.70996",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "6f4ccc98-7bf0-4015-b045-4c053e882aff",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "AntArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "8a476f81-9e79-4fa3-8039-9950d31b3f4c",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Ant Ramp Entrance 09",
+              "Position": "1756.27002,-2367.27002,-2872.70996",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "2ea43570-cabc-4641-befd-b1ce530fc40d",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "AntArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "54446ca3-12f9-41a8-99cc-abbbfd8d25b4",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Ant Ramp Entrance 10",
+              "Position": "1624.27002,-2499.27002,-2872.70996",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "ab0618b5-f3bb-4ee7-9fef-c3edaab54cad",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "AntArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "0089aabc-f5e0-412e-8b58-03e5835660e0",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Ant Ramp Entrance 11",
+              "Position": "1624.27002,-2455.27002,-2872.70996",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "d8f6ac60-7aa3-4833-8ad0-66b3cb1df1e5",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "AntArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "d973388f-6669-4b05-a549-166b2de801d1",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Ant Ramp Entrance 12",
+              "Position": "1624.27002,-2411.27002,-2872.70996",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "09b64df2-fc0d-46f2-86d7-88d744b47b36",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "AntArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "ac5e5a84-90bd-4532-9e22-6afd175ba7e7",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Ant Ramp Entrance 13",
+              "Position": "1624.27002,-2367.27002,-2872.70996",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "e2b3add0-fe4f-4507-a5eb-abb04212d8fb",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "AntArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "7e1e8255-8e10-4af2-85ec-133b686b6749",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Ant Ramp Entrance 14",
+              "Position": "1624.27002,-2323.27002,-2872.70996",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "b82c2d18-e62f-4237-aa87-f94fe4821576",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "AntArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "fa58ed3b-00d6-4448-8ca1-9bcecd602da0",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator View 02",
+              "Position": "2205.18994,-2452.53003,-2031.31006",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "ea313afe-e80d-4692-9df1-6f30795adbd6",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "699c11a0-d745-4bd1-8e1c-b489a7bf7fa5",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator View 03",
+              "Position": "2205.18994,-2408.53003,-2031.31006",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "cae09e59-06c1-42bb-b7e8-c07195b3b7e1",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "306ad3a4-e89d-45bb-b688-797d814ccd1d",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator View 04",
+              "Position": "2205.18994,-2364.53003,-2031.31006",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "334cca3e-66b3-4d45-916a-4b05296e03ac",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "aab0a901-0cb7-490e-933f-7e3b9746aa7a",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator View 05",
+              "Position": "2249.18994,-2452.53003,-2031.31006",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "528fba59-3d75-4cca-a0d7-b14cdd33ce41",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "6780683b-9564-4d83-8afb-01b25471adf9",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator View 06",
+              "Position": "2249.18994,-2364.53003,-2031.31006",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "0d4e4618-097c-476e-a284-719d4e93a943",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "56a56435-f972-4ccb-97e9-b53ac762bbee",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator View 07",
+              "Position": "2293.18994,-2452.53003,-2031.31006",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "286e7555-ba1f-4840-8018-f55072c973df",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "987b1d82-6829-4e57-9219-c36f44436b6f",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator View 08",
+              "Position": "2293.18994,-2408.53003,-2031.31006",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "aaa209ca-0fe5-4f52-aff7-d79f9aee7d93",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "2576fa1b-da28-4231-82b0-57a71bb9815f",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator View 09",
+              "Position": "2293.18994,-2364.53003,-2031.31006",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "432b0973-0b80-4714-b659-9e1423646c29",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "ee9c512f-4c5f-4b22-8c75-24f6a491be1d",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator View 10",
+              "Position": "2161.18994,-2496.53003,-2031.31006",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "fc505212-fe2b-4542-861f-5bc0bd9caaef",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "04925963-740b-48eb-b06a-038b1d01f69d",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator View 11",
+              "Position": "2161.18994,-2452.53003,-2031.31006",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "ed3cad95-a546-46e7-b909-d4e31671bbbe",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "49271110-d4fd-4770-85cb-59fbeb7179d1",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator View 12",
+              "Position": "2161.18994,-2408.53003,-2031.31006",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "dd99f6bb-f9ea-4d2d-a9f5-65f90a24b8dd",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "414a9c72-0222-490e-84c8-e5dbb18731bf",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator View 13",
+              "Position": "2161.18994,-2364.53003,-2031.31006",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "3ede9693-64d8-4158-a156-89f10226bf63",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "290ae16f-94fc-4c8a-8eab-17093f187651",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator View 14",
+              "Position": "2161.18994,-2320.53003,-2031.31006",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "b8a78a8d-7271-453b-b59a-56abe2dcee76",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "3501fa8c-9bc8-42b1-9c68-4383f2d7bcdd",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator View 15",
+              "Position": "2205.18994,-2496.53003,-2031.31006",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "b8544ced-5fda-4aa8-b827-d5d7c5e7db43",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Kind": "SpectatorArena",
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "5f330aaf-d739-4dbc-adbc-9b13c960d9a5",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Spectator View 16",
+              "Position": "2205.18994,-2320.53003,-2031.31006",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.ArenaSpawnPoint",
+                  "__guid": "0bf25495-b90b-4d60-b601-72c224b3f898",
+                  "__enabled": true,
+                  "Flags": 0,
                   "Kind": "SpectatorArena",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -5592,6 +7114,38 @@
           "Components": [],
           "Children": [
             {
+              "__guid": "7e084083-c9bc-4a9e-af51-471969bfd8ce",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Ant Course Finish",
+              "Position": "2850,-2420,-965",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "NeoSmash.CourseFinish",
+                  "__guid": "35be73b6-525b-441c-89ec-0b4f3f3011dc",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "Size": "320,690,240"
+                }
+              ],
+              "Children": []
+            },
+            {
               "__guid": "527e9403-f0a9-4b12-b39a-62c758b5be1b",
               "__version": 2,
               "Flags": 0,
@@ -5608,18 +7162,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "56a1c2ff-dea5-4715-90b2-0ea9853915b1",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "f95d3ad3-ce3c-41f5-afd6-6d3efc6a9931",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Ammo",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_ammo_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -5641,18 +7197,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "3f82db09-3b8d-4bd1-ac5a-f783d10b8296",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "3601ae65-25a0-4557-a881-e11ab78cf184",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Ammo",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_ammo_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -5674,18 +7232,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "37b2369b-30e6-4ad4-87d2-e2b0d939a241",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "8b094fc5-4fff-48ad-b82a-3b960608b2ab",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Ammo",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_ammo_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -5707,18 +7267,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "b7380bb4-7e6c-4caa-9b48-3f38bd2142bb",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "491aecd1-2ac8-4d5b-8b4c-3b4788ce287c",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Ammo",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_ammo_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -5740,18 +7302,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "5899de21-6598-472b-aee2-b3991af55702",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "a37c7391-8287-46cf-8f52-0bcd2dc49631",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Ammo",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_ammo_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -5773,18 +7337,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "2b2e5c7b-3e4f-4cf4-9da2-01780e4eb1cf",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "e6455a9b-d3cd-4d3a-8ee6-e3f57c2ace71",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Ammo",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_ammo_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -5806,18 +7372,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "d8e2956c-814d-4b23-9549-b9380a350da8",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "4f6cf895-dd31-40e3-a866-c4c00c415de7",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Ammo",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_ammo_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -5839,18 +7407,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "7a9314b0-d646-44a1-be48-367e3ef7a3e1",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "9c98266b-333f-47c4-ae3b-15bfbaa889c7",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Ammo",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_ammo_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -5872,18 +7442,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "4ffe0572-0c11-4725-85fa-db70099da12a",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "0f4c034e-2265-46ce-92a9-78c65eac8ad0",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Ammo",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_ammo_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -5905,18 +7477,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "0bd39599-0d08-4084-a5fe-512b4ccdb58c",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "222f19b0-116a-413b-baef-1c80ebe85795",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Ammo",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_ammo_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -5938,18 +7512,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "26177a6a-cc4b-406c-9620-48ac34b686e1",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "9e0c2e9b-56f1-4d54-a8d0-a23f42db6d96",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Ammo",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_ammo_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -5971,18 +7547,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "31886f3e-f5e6-4fbf-9115-f0eb98b7c031",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "e68bd6ad-5554-4a07-9147-5f508e455dd7",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Ammo",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_ammo_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -6004,18 +7582,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "375ec62c-290a-42cb-a689-33eb3a5ba5d1",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "1ffe8166-b9fe-44b0-99f9-26be21a92c0b",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Ammo",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_ammo_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -6037,18 +7617,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "787b0d6b-7284-4dda-9bcd-e4bdfdb20139",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "736be031-e9f1-4a5a-8711-b0203e4238c4",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Ammo",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_ammo_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -6070,18 +7652,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "b89301e2-9787-4462-81bf-15dff683604d",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "004b6254-6137-4ecc-a5f7-38ac5581f4f6",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Ammo",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_ammo_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -6103,18 +7687,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "ef56810a-0855-41d8-a132-e860e0235535",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "55e4038a-d3c6-4828-a5a0-456efd533839",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Ammo",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_ammo_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -6136,18 +7722,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "4bdb260c-211e-488d-a5c8-4ebf839eb74c",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "d8f8b3c7-04b6-4e96-9c22-9182ed3beb78",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Ammo",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_ammo_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -6169,18 +7757,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "ad2b3c10-b942-484f-9eeb-ec2ca784178a",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "1111aa87-8f04-41b2-8037-2651eb889e11",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Ammo",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_ammo_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -6202,18 +7792,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "d966824b-8d66-4041-8a8d-0b1810f13df9",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "8ea86383-cd18-4270-acb1-4e00bdf538af",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Ammo",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_ammo_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -6235,18 +7827,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "e48d65d5-94d0-46c3-a4c4-4a4eb346a308",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "21e61f1c-f830-4737-ac88-e4cf35fa227a",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Ammo",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_ammo_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -6268,18 +7862,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "3057ea90-69df-4e02-b3f1-b7ba630520da",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "58f4ebb6-fe29-4de3-bcb1-ce07a5f3eed7",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Ammo",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_ammo_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -6301,18 +7897,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "6ac06d04-9a32-4c01-8bf8-58de9a01f877",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "00bc1f07-15b8-4215-aa1f-9cdfe2b38663",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Ammo",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_ammo_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -6334,18 +7932,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "ad3860f8-9098-4adc-958f-1f3814ab1430",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "a2f514df-0fbf-487b-b111-8bd4d45d9ecb",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Ammo",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_ammo_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -6367,18 +7967,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "fa1320e9-1c11-4312-8787-5a443726ae6a",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "0911f84c-a3e5-45a6-b0df-ab10c30ba8cc",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Launcher",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_rpg_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -6400,18 +8002,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "e8d233f2-82fc-4654-a2de-5583cc5dec8c",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "31a3820c-754f-4a90-84c3-8508e323f1b4",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Launcher",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_rpg_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -6433,18 +8037,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "0817c670-3c57-406f-8f68-d0d68b476cf0",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "8766ae5e-8951-4139-bc8c-912703f31993",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Launcher",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_rpg_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -6466,18 +8072,20 @@
               "OwnerTransfer": 1,
               "Components": [
                 {
-                  "__type": "NeoSmash.SmashSpawnPoint",
-                  "__guid": "e4d32cc1-c26c-4bd0-8079-220f1c49451f",
+                  "__type": "NeoSmash.PickupSpawn",
+                  "__guid": "d4310fa0-30ea-4c0b-98e1-008df5e52449",
                   "__enabled": true,
                   "Flags": 0,
-                  "GroundSearchDistance": 128,
-                  "Kind": "Launcher",
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
-                  "OnComponentUpdate": null
+                  "OnComponentUpdate": null,
+                  "PickupPrefab": {
+                    "_type": "gameobject",
+                    "prefab": "prefabs/pickups/smash_rpg_pickup.prefab"
+                  }
                 }
               ],
               "Children": []
@@ -6595,8 +8203,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "7edaf4f7-c118-489d-885d-d2e51f4c548e",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "0ca86efb-ec50-4991-845f-a08f0c50212c",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -6711,8 +8319,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "59e12f8b-e6bd-407f-8303-bfa3ad97f3ca",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "a78f9a34-13f9-4849-80e9-2fdd6ec36802",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -6769,7 +8377,7 @@
                       "$blob": "5258d847-38e9-84f8-8e6f-28649a1dac96"
                     },
                     "Materials": [
-                      "materials/building_template/building_template002a.vmat",
+                      "materials/architecture/building_template002a.vmat",
                       "materials/wood/woodwall003a.vmat",
                       "materials/wood/woodstair002c.vmat"
                     ]
@@ -6829,8 +8437,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "87995a8e-0f8e-4815-b880-6e78a23d16ea",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "c2b78811-6eda-4b71-8b96-3aa2b74d0663",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -6945,8 +8553,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "ce52e238-6d93-4820-996f-369ae223c406",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "99570094-413b-4672-a3fd-27b204db0464",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -7061,8 +8669,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "23408be5-9dea-4974-9465-6fd61566a12c",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "fdaecdfd-bf99-4ff4-8b51-ee4b97f514de",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -7177,8 +8785,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "b8520a4b-3e58-4f62-b12f-8c3e9a00bb79",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "bac8fc32-06c5-412d-ad06-0a2c91da1dd6",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -7294,8 +8902,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "267c313b-0dcb-4f2d-b8c4-86b142fa493d",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "57a20fd1-36f4-4d17-9138-513f88c2896d",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -7410,8 +9018,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "d7890e0c-b443-44cf-a299-971da5ca6b91",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "dcff79ed-b77a-424c-b34b-eda135cf3ed7",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -7527,8 +9135,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "26b2c155-d131-447a-b7c0-7b2d904ca829",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "f4702e8e-2819-4bf1-9080-c0cd6c091508",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -7643,8 +9251,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "3b954a3c-7e87-4f98-bb5d-923889b00281",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "ad500afd-e434-4272-8444-4f715331b4b3",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -7701,7 +9309,7 @@
                       "$blob": "621d3a33-32ff-8c69-8b78-a4763460aa36"
                     },
                     "Materials": [
-                      "materials/building_template/building_template002a.vmat",
+                      "materials/architecture/building_template002a.vmat",
                       "materials/wood/woodwall003a.vmat",
                       "materials/wood/woodstair002c.vmat"
                     ]
@@ -7761,8 +9369,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "ab486569-72e3-4017-a1f1-05856cc1f00b",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "927a7cb0-cfc3-4571-bba5-fd05e84641e1",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -7877,8 +9485,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "1176f74e-0de4-45b3-bf19-ef6c66a8c311",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "56275323-8d87-4b2e-8df1-f0e73163027e",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -7993,8 +9601,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "43ccc309-d33d-41c9-bfa4-2d1dd180500d",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "2f9dce7c-420a-4482-9b19-481c685b99f5",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -8109,8 +9717,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "f281190a-9dfa-49ac-bccb-70bac594a738",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "1a19d31c-d0e7-487c-ba6b-de51e9929526",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -8226,8 +9834,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "5c180111-1d63-47e5-b453-4489fe236215",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "c2af44b6-d724-4ccb-a58b-19e973414816",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -8342,8 +9950,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "3847da3f-50cf-4995-a98d-43ec961cc1c2",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "979b7bd1-fc38-4e01-b6bc-a4deba6df36e",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -8459,8 +10067,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "18f34857-a614-48a3-ac87-e19f21d7a0cc",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "ff8b0ef1-5958-4269-b0a7-6894c3ec3dbd",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -8575,8 +10183,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "5baf858e-bb69-4551-951f-a1ed7eccb97a",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "ad2401d7-0b68-469c-987d-fda5ff1269c6",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -8633,7 +10241,7 @@
                       "$blob": "eed1620c-8a3d-838d-a96a-4bf1e68e1987"
                     },
                     "Materials": [
-                      "materials/building_template/building_template002a.vmat",
+                      "materials/architecture/building_template002a.vmat",
                       "materials/wood/woodwall003a.vmat",
                       "materials/wood/woodstair002c.vmat"
                     ]
@@ -8693,8 +10301,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "88d4609f-70f0-48ca-af7b-9196e86ba3ea",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "0bae44a7-ab92-44c1-8ee8-c177844cb029",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -8809,8 +10417,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "daf30cfe-9af3-4b0b-9212-e6b0aecb5770",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "9d934ee8-520e-4e7e-8a85-505cad1d405e",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -8925,8 +10533,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "95652227-0083-4d36-bdbb-a6fe09b60fda",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "8bdfb5e7-4b84-4af2-b93e-01cfe81f9954",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -9041,8 +10649,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "a199fd68-4aae-458a-a625-d7029b0cca9f",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "520ab397-e2d7-4765-960c-ac76fe57e69b",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -9158,8 +10766,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "8272f41e-35d2-4e5b-b730-bfb68d6add88",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "73957cc6-cebd-4063-ad5e-1d43b7d27b30",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -9274,8 +10882,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "9cf394ae-5df7-450e-8097-67b2d2728c57",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "ca0b52d4-089f-4191-b76d-3ce52ca8e0af",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -9391,8 +10999,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "df72f8fa-ad03-4d4a-a6df-9106e9918581",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "eb1bc84d-a1cf-4172-9bed-d85989031b47",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -9507,8 +11115,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "f29c483d-b68a-40d9-b14b-165838330f72",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "c61c6263-65ae-444f-aa28-f11b159d0684",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -9624,8 +11232,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "0e8f198e-88ed-41b1-8385-9360248993c2",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "30249347-2d15-4cbf-b96d-8c2c764e51ee",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -9740,8 +11348,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "5fccb3ec-dfeb-4391-b790-c22d2bb2c44f",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "941c218b-91b1-49bb-bfdf-7b10b0f7c477",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -9857,8 +11465,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "5243eec4-e0f1-4d1d-947e-e523abfec305",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "99253643-f27d-4293-a739-dfcbec15e8cd",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -9973,8 +11581,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "03d56cf5-2d71-400e-8d40-218089b71dac",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "cf8d5fa9-952f-4a35-972a-ab34a3f0353b",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -10090,8 +11698,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "12df93d5-c907-45de-baff-251bda7eb488",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "de82ac22-f9b2-4723-87ee-e4479310abe1",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -10206,8 +11814,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "1ad47b6b-a6af-4913-a02c-cfeea8e4fc30",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "f0763cff-548e-4d92-8cbd-5f6f642a9952",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -10323,8 +11931,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "6bbc4a81-6edf-4df6-8a8d-25787d2eb8da",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "9c03fe04-625a-425b-82ec-e40079cfb72f",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -10439,8 +12047,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "f18edc20-f3cf-4fd5-b2e1-bb4a109a9c37",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "4669acca-92da-4274-84b3-3f0c0cda1538",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -10556,8 +12164,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "83cc3c53-c48d-4ff6-893b-bd538517eb96",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "6f4188f8-a422-4228-992f-6b087f80c49a",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -10672,8 +12280,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "ff1b79cb-552e-42ba-aa84-bff3fa6c12d6",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "cc36bd6e-f9d1-46ab-a9ea-b3c510bf03b5",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -10789,8 +12397,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "fab479aa-6810-44cd-abda-57d1446d0325",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "671dc3a8-9c97-4faa-be7c-327e8ad1038f",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -10905,8 +12513,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "ac8af18f-9599-4623-8c0e-3ccaa023c617",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "31a0aed0-3963-4dc9-a72e-9c89b80776ce",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -11022,8 +12630,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "be6afd4a-c6c0-49cc-a76a-e37c58c32aea",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "96da4d2a-7b5d-41da-a634-f961192290ae",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -11138,8 +12746,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "0ea28456-7730-4a11-8940-b13e9a03bb94",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "e81d5221-4cf8-402b-9b10-8f3e6e13cf54",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -11255,8 +12863,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "cebba3d6-7f22-4670-a5a4-cc034483a6c4",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "347c7c01-4906-4437-8025-4f57b8bc4496",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -11371,8 +12979,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "8d7033ea-80e1-4463-b893-d11715246578",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "856c0f85-7e24-4b22-9da7-5c9bc0c98197",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -11429,7 +13037,7 @@
                       "$blob": "0ef3f97e-b581-8e36-8e4b-1cc456aea174"
                     },
                     "Materials": [
-                      "materials/building_template/building_template002a.vmat",
+                      "materials/architecture/building_template002a.vmat",
                       "materials/wood/woodwall003a.vmat",
                       "materials/wood/woodstair002c.vmat"
                     ]
@@ -11489,8 +13097,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "ebe6a127-cb74-41c9-9d85-f08899e2b53d",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "14f7d913-03dc-42c8-ad30-f2bf8af63a34",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -11605,8 +13213,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "8beef0b8-180c-4c68-9574-851e55ef92da",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "a74e4160-bcb1-4fdb-b324-b41ccfe0c28d",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -11721,8 +13329,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "d6537554-44c2-4a1c-941a-d757b927e1a8",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "1fbed196-3143-4de6-ad1a-8e9bc349ca2a",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -11837,8 +13445,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "8080457a-3abb-4899-b95d-0739df21f038",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "75a1141c-78f0-4543-a441-5b5ddc38fd2c",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -11895,7 +13503,7 @@
                       "$blob": "1153ef88-a40c-81dd-aac0-8a104c79953f"
                     },
                     "Materials": [
-                      "materials/building_template/building_template002a.vmat",
+                      "materials/architecture/building_template002a.vmat",
                       "materials/wood/woodwall003a.vmat",
                       "materials/wood/woodstair002c.vmat"
                     ]
@@ -11955,8 +13563,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "e3378889-eb46-4652-b0db-bc5061b0d7aa",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "357864df-2d4a-4e37-abce-d34a798af6e4",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -12071,8 +13679,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "5da1badc-7363-460c-bda3-149dab88df0a",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "965f8efa-ffb1-46d0-a188-8a5f4aafa32d",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -12187,8 +13795,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "21340650-9645-4504-b717-76236bb71863",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "1314b877-03a8-4c28-b306-6879bae4d1f9",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -12303,8 +13911,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "19648080-3340-4eae-8a68-ebdef9913986",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "73c315dc-e129-449d-ac63-79e45717fa81",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -12420,8 +14028,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "90305c43-b7f6-4123-bb01-1ee48f085fc5",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "277e5fee-906f-4f3b-b336-b5785790fd1e",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -12536,8 +14144,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "4fc23316-5b0e-40cd-88dd-1d69ab22832d",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "a5d74300-d36b-44a7-9bb3-7daf6b27af1e",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -12653,8 +14261,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "4c29bd0a-4f58-4f0f-b1b5-2a4506313a32",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "985b0bf6-239f-4d44-9f6a-a8d0cc793a12",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -12769,8 +14377,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "983f2126-082d-48f8-9a4a-f4be0167af10",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "b7f7cce5-1018-44fb-a828-8bbd153c84a9",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -12827,7 +14435,7 @@
                       "$blob": "d9b8a717-326c-82ee-ac28-1ffb0e64f093"
                     },
                     "Materials": [
-                      "materials/building_template/building_template002a.vmat",
+                      "materials/architecture/building_template002a.vmat",
                       "materials/wood/woodwall003a.vmat",
                       "materials/wood/woodstair002c.vmat"
                     ]
@@ -12887,8 +14495,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "375cd7bd-46f0-4573-af05-8696120cced5",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "3be8cbac-fdbd-4869-9fc6-48712e0adea6",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -13003,8 +14611,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "fb9901d6-6deb-4d19-ae5b-cc6184097faf",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "50e32898-5a1f-42a1-838b-af9e9ace7d6d",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -13119,8 +14727,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "84da4714-e531-4c0a-88c5-5b77a0ef5d3d",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "c6d04bd7-9c50-4f33-8251-3502b8739d4d",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -13235,8 +14843,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "37c9aec4-0c24-4eed-94a9-dc2a674ad540",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "1307ab91-5efb-4854-99c6-8dd823cc8e92",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -13352,8 +14960,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "27d4d552-a213-4cc3-aae4-8a887058c612",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "c1334b6b-3e90-4c33-9f6f-b3084296d845",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -13468,8 +15076,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "cb9297e8-0d5c-4041-bf8d-ea46a4d20944",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "3dea2703-df48-45f3-a703-6765f2adf900",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -13585,8 +15193,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "c697ef30-1d61-4ba6-bf6f-db9aea151945",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "3819834c-787c-4125-8481-3e3e99fd33cf",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -13701,8 +15309,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "0c75d87e-a7cb-4df9-a9ca-1b74e26a0180",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "2179077a-68ad-4342-a625-d49903a5891d",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -13818,8 +15426,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "8c67d56f-031b-4814-ae48-34b82ca05867",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "6f566d9e-0117-4dbe-aa35-de5a7dcc528c",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -13934,8 +15542,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "4eebde98-9a38-4efb-b11c-359e2c9cedcb",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "5d26916f-88e1-49b2-b9ba-9b2ef399606a",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -14051,8 +15659,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "921b466c-0d30-4922-a6ac-004fcfa655d5",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "cf76ab4e-e405-4af6-b27e-9437c523f168",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -14167,8 +15775,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "6cabe485-7e1b-4f37-9f86-5bbdfc28bd4f",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "73a05a9c-21d0-40b0-a574-73792591c5c8",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -14284,8 +15892,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "620b4ffb-5fec-4c6f-a1b4-f56525abc25f",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "4f4b8297-fabd-4953-a0b3-850175533b75",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -14400,8 +16008,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "954f297a-da7a-4b05-bb94-4570d0f2e4dd",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "10d443d4-916c-4174-b0ff-683bff1bd06f",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -14517,8 +16125,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "c1291b30-ce8d-4ba6-a83f-0d4335b346bc",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "64484583-6773-4679-9745-2ae35b59e751",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -14633,8 +16241,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "bd884d81-21cf-4333-8bb1-8ab6a5ebe380",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "cfb371f7-e00e-4d0a-bbd0-49efce455e4f",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -14691,7 +16299,7 @@
                       "$blob": "29f7aa48-4947-81ae-bd4d-ddc49ccaf1cc"
                     },
                     "Materials": [
-                      "materials/building_template/building_template002a.vmat",
+                      "materials/architecture/building_template002a.vmat",
                       "materials/wood/woodwall003a.vmat",
                       "materials/wood/woodstair002c.vmat"
                     ]
@@ -14751,8 +16359,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "43cb6008-1954-4841-9876-7c65972b9c24",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "8d6b9f8c-a74f-4247-801d-090672c734a5",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -14867,8 +16475,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "dfa5b619-3867-402d-ae41-1a6e6dc01476",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "4164f6d6-bace-441b-ab75-ae41d81a2439",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -14983,8 +16591,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "1858681d-d32a-4733-b03c-f16668e3310f",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "a49d8f9b-1a3b-4653-a95f-f04b10292c51",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -15099,8 +16707,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "6be1a8b3-3d27-4879-acd7-c31bbed76dc6",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "1f518cf5-21b4-4cd9-b1d2-ab8183e1e342",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -15157,7 +16765,7 @@
                       "$blob": "3bace142-20be-8029-b18a-1d053076c8aa"
                     },
                     "Materials": [
-                      "materials/building_template/building_template002a.vmat",
+                      "materials/architecture/building_template002a.vmat",
                       "materials/wood/woodwall003a.vmat",
                       "materials/wood/woodstair002c.vmat"
                     ]
@@ -15217,8 +16825,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "79758b08-6a6e-4b6f-b71a-f5530337378e",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "26d00c16-503e-4545-83cf-279bbd7d82c1",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -15333,8 +16941,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "04c36962-fc65-47a2-8636-d89750f5060c",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "e96fe570-baef-4ba3-9e69-660eaeb92fe3",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -15449,8 +17057,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "e6debfdf-ee88-4c17-9501-dd474dde07f6",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "ca3c2eb4-b63a-4892-bf1c-c09208709e05",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -15565,8 +17173,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "6c5c7c26-153a-41bb-90f3-4ea72a208c96",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "997c81e6-633c-48a2-860f-ae0287bc7c6f",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -15682,8 +17290,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "223c82a0-6719-408b-806b-b17536da1e19",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "03e6a927-320a-4cb6-a763-aa62b7495e45",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -15798,8 +17406,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "321c71cf-2717-4a02-bbb0-54863bbf3cdb",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "6c82e152-a641-4a0f-ad19-a1453695ea8a",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -15915,8 +17523,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "8ac4e3c0-8bca-4fe8-bcbc-c4c9e492117a",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "d88db887-e6bf-4f4d-97fe-7ab529b8fec6",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -16031,8 +17639,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "fc32ae45-092c-46a5-ad43-1d89b3fcecbc",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "d77648f9-088e-4958-8dfb-f78599a4155a",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -16148,8 +17756,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "14db53ed-9da9-4c6b-acc0-244ec461b137",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "c78523a2-f277-47e2-a07c-06f88b96ada8",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -16264,8 +17872,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "88da6ca1-3c44-41e3-b988-81030fb80c08",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "a92e1c3e-b809-4376-b57e-f2bbf6b9522c",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -16381,8 +17989,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "9d1700d5-19f8-4dac-9e23-cc2ec6829867",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "317cb93e-a810-4f45-82e8-c0de0345208d",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -16497,8 +18105,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "e7cb132f-efef-4faa-9b79-34f2b3d1d35d",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "3d0218bb-efaa-46cd-b3c2-0e5d69a5e4c0",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -16555,7 +18163,7 @@
                       "$blob": "a5ae7a4d-9319-898c-a117-72f9a5c2ce3b"
                     },
                     "Materials": [
-                      "materials/building_template/building_template002a.vmat",
+                      "materials/architecture/building_template002a.vmat",
                       "materials/wood/woodwall003a.vmat",
                       "materials/wood/woodstair002c.vmat"
                     ]
@@ -16615,8 +18223,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "3aae3ffd-816a-479e-8ef7-d546f361a68e",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "a4b0a4b6-9d2b-4c54-80ce-765f76e9a33b",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -16731,8 +18339,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "ae11a1b2-cc29-4348-8a9a-278e4cbceecb",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "ea63f334-0f48-43d0-8669-5eef714e1558",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -16847,8 +18455,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "5c325144-379b-4a6f-996b-cfd9718b4e92",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "89d9847b-3dcb-4b86-a5fa-9472182dc64f",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -16963,8 +18571,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "2cce40d7-20d5-428b-9088-b2fdb1925358",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "e7205ee4-cff9-4046-b9de-62706e89523d",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -17021,7 +18629,7 @@
                       "$blob": "dea0d49d-8e5c-8756-a965-efc5b6fda838"
                     },
                     "Materials": [
-                      "materials/building_template/building_template002a.vmat",
+                      "materials/architecture/building_template002a.vmat",
                       "materials/wood/woodwall003a.vmat",
                       "materials/wood/woodstair002c.vmat"
                     ]
@@ -17081,8 +18689,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "2acdeacf-4144-4ea5-bb72-0320e91e6ab0",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "400005f5-6cc2-4123-b2f5-f4fc48f43c5d",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -17197,8 +18805,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "0cc8d898-17b4-47db-8ab9-bb1a83a849b8",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "e208decd-c6ca-440d-a2c0-e8248fb44065",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -17313,8 +18921,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "f3e7bdae-b432-4839-baf6-4abc469ad9bf",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "b0fadf18-9c46-441a-b874-c1efc1619701",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -17429,8 +19037,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "7a263462-f246-4845-b891-8a7f2df4e74d",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "9114b3fa-9b80-4254-95cf-6fd09b4edfd8",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -17487,7 +19095,7 @@
                       "$blob": "b27aacc5-0d29-84f5-adb2-9abd72b92497"
                     },
                     "Materials": [
-                      "materials/building_template/building_template002a.vmat",
+                      "materials/architecture/building_template002a.vmat",
                       "materials/wood/woodwall003a.vmat",
                       "materials/wood/woodstair002c.vmat"
                     ]
@@ -17547,8 +19155,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "354816fd-72ca-40b5-90b8-3274b2288901",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "ed49751a-1f41-404b-b04c-67ce5da15f29",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -17663,8 +19271,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "5656f19d-ea32-4680-ab18-92e87f641f19",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "5270ae5e-6f73-4568-a761-bfc74e276740",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -17779,8 +19387,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "86f16a85-53ba-4acc-abb3-a3b2e6fa06ce",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "b034f34f-226a-4292-9ae7-31676dbddba5",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -17895,8 +19503,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "d901b2dd-41f4-4b0c-bdae-78019456dc13",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "a26838f5-b093-4c1d-80c9-1a2a0564a5ad",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -18012,8 +19620,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "47ed4c96-b755-4b10-aa55-1d89bfd6800c",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "b7e6b068-bbcf-4983-9d4d-7ad879662826",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -18128,8 +19736,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "1837c24e-df5a-4519-a0fa-61d68ab3d200",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "6051ad9d-3151-4dd6-a0a4-5e0159e9b8fc",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -18245,8 +19853,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "6b74ea21-2aca-43f1-8afa-4d76bffe8159",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "103930ca-7122-44d6-a2eb-9e5fc9f94a25",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -18361,8 +19969,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "d84b955c-c1e6-4f6f-abb0-9cdbc45f80f5",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "3f4eae09-fc9e-43ba-af1a-08abfa5d0aaf",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -18478,8 +20086,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "1825bcb0-5208-4c88-a10d-bf85af59de03",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "7697ba38-d045-4521-aa94-b5aeb3eccc51",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -18594,8 +20202,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "48ad8b1f-23d1-4e91-b869-00ed71ba26fd",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "605d868c-03a8-4f92-94bd-affe79455f80",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -18711,8 +20319,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "3a0cdd6e-2c03-44e2-a583-fb76f7be5e6c",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "4b5128d1-113c-4261-b298-731e51ebf524",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -18827,8 +20435,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "6e321b4b-9484-4786-ad29-54f613f605fa",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "e045352b-e2b2-4001-8190-c3c03f9e8532",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -18944,8 +20552,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "e42a1bbd-c1d1-4ff2-9b85-f4521a1a6090",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "aa1af8a7-f02e-4fe1-8054-37fe8c152ffa",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -19060,8 +20668,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "98417422-b935-45ea-87ed-35a5a7d8c1e1",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "d55db13f-7e3d-4552-a9a8-9cf77b76e6cb",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -19177,8 +20785,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "c79f4d3f-a7aa-4b71-8960-01d56cbdc506",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "81f02bed-56e4-4e52-9a8b-a6d877f04a78",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -19293,8 +20901,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "95439827-200c-4467-9a50-d6cb45ab9881",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "1eb06dfe-2329-4d62-bc6b-b9b190dcdc05",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -19352,7 +20960,7 @@
                     },
                     "Materials": [
                       "materials/wood/woodwall003a.vmat",
-                      "materials/building_template/building_template002a.vmat",
+                      "materials/architecture/building_template002a.vmat",
                       "materials/wood/woodstair002c.vmat"
                     ]
                   },
@@ -19411,8 +21019,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "1ca902e4-7519-4071-92cb-90238d046926",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "db19f8b3-78e9-4438-8478-267e4ddb85c1",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -19527,8 +21135,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "3c4e0af1-3b72-4e0b-8541-08dc1fe1a416",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "ee8f80f2-7be9-4b39-ac21-c1c4e0d29827",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -19643,8 +21251,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "2c494613-f8cc-4cef-a2fd-d6cc89f2275c",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "37b81f3c-fb1d-4730-8824-966ae492ab5b",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -19759,8 +21367,8 @@
                   "StartAsleep": false
                 },
                 {
-                  "__type": "NeoSmash.SmashPlatform",
-                  "__guid": "939dd389-600b-4efc-b682-8a350e1153a5",
+                  "__type": "NeoSmash.PhysicsPlatform",
+                  "__guid": "f2f3eb11-ce18-493e-a887-c8b6674d76a6",
                   "__enabled": true,
                   "Flags": 0,
                   "Body": {
@@ -19858,7 +21466,7 @@
                   "SurfaceVelocity": "0,0,0"
                 },
                 {
-                  "__type": "NeoSmash.SmashHazard",
+                  "__type": "NeoSmash.ArenaHazard",
                   "__guid": "cb5fe1a7-d862-46e4-bf53-19eb3e5b1785",
                   "__enabled": true,
                   "Flags": 0,
@@ -19929,7 +21537,7 @@
                   "SurfaceVelocity": "0,0,0"
                 },
                 {
-                  "__type": "NeoSmash.SmashHazard",
+                  "__type": "NeoSmash.ArenaHazard",
                   "__guid": "bff01559-e2b8-4ce4-b4d1-33f1660679cd",
                   "__enabled": true,
                   "Flags": 0,
@@ -20000,7 +21608,7 @@
                   "SurfaceVelocity": "0,0,0"
                 },
                 {
-                  "__type": "NeoSmash.SmashHazard",
+                  "__type": "NeoSmash.ArenaHazard",
                   "__guid": "2f33dbf0-bd2e-4764-a69d-c06b7e09faf8",
                   "__enabled": true,
                   "Flags": 0,
@@ -20071,7 +21679,7 @@
                   "SurfaceVelocity": "0,0,0"
                 },
                 {
-                  "__type": "NeoSmash.SmashHazard",
+                  "__type": "NeoSmash.ArenaHazard",
                   "__guid": "4ca0c387-718b-49ef-a218-ef7422bdf919",
                   "__enabled": true,
                   "Flags": 0,
@@ -20142,7 +21750,7 @@
                   "SurfaceVelocity": "0,0,0"
                 },
                 {
-                  "__type": "NeoSmash.SmashHazard",
+                  "__type": "NeoSmash.ArenaHazard",
                   "__guid": "71f3bd78-63b7-498c-9032-fb20b9e11efd",
                   "__enabled": true,
                   "Flags": 0,
@@ -20213,7 +21821,7 @@
                   "SurfaceVelocity": "0,0,0"
                 },
                 {
-                  "__type": "NeoSmash.SmashHazard",
+                  "__type": "NeoSmash.ArenaHazard",
                   "__guid": "4fd8dfbb-83a4-4249-a0d6-5097cbf80644",
                   "__enabled": true,
                   "Flags": 0,
@@ -20284,7 +21892,7 @@
                   "SurfaceVelocity": "0,0,0"
                 },
                 {
-                  "__type": "NeoSmash.SmashProjectileGuide",
+                  "__type": "NeoSmash.ProjectileGuide",
                   "__guid": "ae904521-5055-4d16-8fe9-1c974b2fb693",
                   "__enabled": true,
                   "Flags": 0,
@@ -20358,7 +21966,7 @@
                   "SurfaceVelocity": "0,0,0"
                 },
                 {
-                  "__type": "NeoSmash.SmashProjectileGuide",
+                  "__type": "NeoSmash.ProjectileGuide",
                   "__guid": "ef6300a2-9084-4a21-a138-229591f9186b",
                   "__enabled": true,
                   "Flags": 0,
@@ -20432,7 +22040,7 @@
                   "SurfaceVelocity": "0,0,0"
                 },
                 {
-                  "__type": "NeoSmash.SmashProjectileGuide",
+                  "__type": "NeoSmash.ProjectileGuide",
                   "__guid": "b6affaf0-9b60-4f9e-a66e-f89373e194e0",
                   "__enabled": true,
                   "Flags": 0,
@@ -20506,7 +22114,7 @@
                   "SurfaceVelocity": "0,0,0"
                 },
                 {
-                  "__type": "NeoSmash.SmashProjectileGuide",
+                  "__type": "NeoSmash.ProjectileGuide",
                   "__guid": "04c92498-8161-461b-8bb7-3ca3dff3dd2b",
                   "__enabled": true,
                   "Flags": 0,
@@ -20810,7 +22418,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a0d2568f-7b1c-4ede-b4ed-00995f5a735a",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_05.vmdl"
+                "Path": "models/environment/palms/d_palm_b_05.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -20860,7 +22468,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a1c9bfa0-afa4-42ad-9429-46249367ed1f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_04.vmdl"
+                "Path": "models/environment/palms/d_palm_b_04.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -20910,7 +22518,7 @@
               "Materials": null,
               "Model": {
                 "Id": "5a972285-333c-4b13-bdc2-d1e8d4a1c68f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_s_07.vmdl"
+                "Path": "models/environment/palms/d_palm_s_07.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -20960,7 +22568,7 @@
               "Materials": null,
               "Model": {
                 "Id": "73dba33d-722e-4f68-8b3d-939149010e6f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_01.vmdl"
+                "Path": "models/environment/palms/d_palm_b_01.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -21010,7 +22618,7 @@
               "Materials": null,
               "Model": {
                 "Id": "73dba33d-722e-4f68-8b3d-939149010e6f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_01.vmdl"
+                "Path": "models/environment/palms/d_palm_b_01.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -21060,7 +22668,7 @@
               "Materials": null,
               "Model": {
                 "Id": "73dba33d-722e-4f68-8b3d-939149010e6f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_01.vmdl"
+                "Path": "models/environment/palms/d_palm_b_01.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -21110,7 +22718,7 @@
               "Materials": null,
               "Model": {
                 "Id": "73dba33d-722e-4f68-8b3d-939149010e6f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_01.vmdl"
+                "Path": "models/environment/palms/d_palm_b_01.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -21160,7 +22768,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a0d2568f-7b1c-4ede-b4ed-00995f5a735a",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_05.vmdl"
+                "Path": "models/environment/palms/d_palm_b_05.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -21210,7 +22818,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a0d2568f-7b1c-4ede-b4ed-00995f5a735a",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_05.vmdl"
+                "Path": "models/environment/palms/d_palm_b_05.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -21260,7 +22868,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a0d2568f-7b1c-4ede-b4ed-00995f5a735a",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_05.vmdl"
+                "Path": "models/environment/palms/d_palm_b_05.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -21310,7 +22918,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a0d2568f-7b1c-4ede-b4ed-00995f5a735a",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_05.vmdl"
+                "Path": "models/environment/palms/d_palm_b_05.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -21360,7 +22968,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a1c9bfa0-afa4-42ad-9429-46249367ed1f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_04.vmdl"
+                "Path": "models/environment/palms/d_palm_b_04.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -21410,7 +23018,7 @@
               "Materials": null,
               "Model": {
                 "Id": "73dba33d-722e-4f68-8b3d-939149010e6f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_01.vmdl"
+                "Path": "models/environment/palms/d_palm_b_01.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -21460,7 +23068,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a0d2568f-7b1c-4ede-b4ed-00995f5a735a",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_05.vmdl"
+                "Path": "models/environment/palms/d_palm_b_05.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -21510,7 +23118,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a1c9bfa0-afa4-42ad-9429-46249367ed1f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_04.vmdl"
+                "Path": "models/environment/palms/d_palm_b_04.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -21560,7 +23168,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a0d2568f-7b1c-4ede-b4ed-00995f5a735a",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_05.vmdl"
+                "Path": "models/environment/palms/d_palm_b_05.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -21610,7 +23218,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a0d2568f-7b1c-4ede-b4ed-00995f5a735a",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_05.vmdl"
+                "Path": "models/environment/palms/d_palm_b_05.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -21660,7 +23268,7 @@
               "Materials": null,
               "Model": {
                 "Id": "5a972285-333c-4b13-bdc2-d1e8d4a1c68f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_s_07.vmdl"
+                "Path": "models/environment/palms/d_palm_s_07.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -21710,7 +23318,7 @@
               "Materials": null,
               "Model": {
                 "Id": "73dba33d-722e-4f68-8b3d-939149010e6f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_01.vmdl"
+                "Path": "models/environment/palms/d_palm_b_01.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -21760,7 +23368,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a1c9bfa0-afa4-42ad-9429-46249367ed1f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_04.vmdl"
+                "Path": "models/environment/palms/d_palm_b_04.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -21810,7 +23418,7 @@
               "Materials": null,
               "Model": {
                 "Id": "73dba33d-722e-4f68-8b3d-939149010e6f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_01.vmdl"
+                "Path": "models/environment/palms/d_palm_b_01.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -21860,7 +23468,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a0d2568f-7b1c-4ede-b4ed-00995f5a735a",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_05.vmdl"
+                "Path": "models/environment/palms/d_palm_b_05.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -21910,7 +23518,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a0d2568f-7b1c-4ede-b4ed-00995f5a735a",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_05.vmdl"
+                "Path": "models/environment/palms/d_palm_b_05.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -21960,7 +23568,7 @@
               "Materials": null,
               "Model": {
                 "Id": "73dba33d-722e-4f68-8b3d-939149010e6f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_01.vmdl"
+                "Path": "models/environment/palms/d_palm_b_01.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -22010,7 +23618,7 @@
               "Materials": null,
               "Model": {
                 "Id": "73dba33d-722e-4f68-8b3d-939149010e6f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_01.vmdl"
+                "Path": "models/environment/palms/d_palm_b_01.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -22060,7 +23668,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a0d2568f-7b1c-4ede-b4ed-00995f5a735a",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_05.vmdl"
+                "Path": "models/environment/palms/d_palm_b_05.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -22110,7 +23718,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a1c9bfa0-afa4-42ad-9429-46249367ed1f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_04.vmdl"
+                "Path": "models/environment/palms/d_palm_b_04.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -22160,7 +23768,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a0d2568f-7b1c-4ede-b4ed-00995f5a735a",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_05.vmdl"
+                "Path": "models/environment/palms/d_palm_b_05.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -22210,7 +23818,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a0d2568f-7b1c-4ede-b4ed-00995f5a735a",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_05.vmdl"
+                "Path": "models/environment/palms/d_palm_b_05.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -22260,7 +23868,7 @@
               "Materials": null,
               "Model": {
                 "Id": "5a972285-333c-4b13-bdc2-d1e8d4a1c68f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_s_07.vmdl"
+                "Path": "models/environment/palms/d_palm_s_07.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -22310,7 +23918,7 @@
               "Materials": null,
               "Model": {
                 "Id": "73dba33d-722e-4f68-8b3d-939149010e6f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_01.vmdl"
+                "Path": "models/environment/palms/d_palm_b_01.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -22360,7 +23968,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a1c9bfa0-afa4-42ad-9429-46249367ed1f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_04.vmdl"
+                "Path": "models/environment/palms/d_palm_b_04.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -22410,7 +24018,7 @@
               "Materials": null,
               "Model": {
                 "Id": "73dba33d-722e-4f68-8b3d-939149010e6f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_01.vmdl"
+                "Path": "models/environment/palms/d_palm_b_01.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -22460,7 +24068,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a0d2568f-7b1c-4ede-b4ed-00995f5a735a",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_05.vmdl"
+                "Path": "models/environment/palms/d_palm_b_05.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -22510,7 +24118,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a0d2568f-7b1c-4ede-b4ed-00995f5a735a",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_05.vmdl"
+                "Path": "models/environment/palms/d_palm_b_05.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -22560,7 +24168,7 @@
               "Materials": null,
               "Model": {
                 "Id": "73dba33d-722e-4f68-8b3d-939149010e6f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_01.vmdl"
+                "Path": "models/environment/palms/d_palm_b_01.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -22610,7 +24218,7 @@
               "Materials": null,
               "Model": {
                 "Id": "73dba33d-722e-4f68-8b3d-939149010e6f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_01.vmdl"
+                "Path": "models/environment/palms/d_palm_b_01.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -22660,7 +24268,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a0d2568f-7b1c-4ede-b4ed-00995f5a735a",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_05.vmdl"
+                "Path": "models/environment/palms/d_palm_b_05.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -22710,7 +24318,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a1c9bfa0-afa4-42ad-9429-46249367ed1f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_04.vmdl"
+                "Path": "models/environment/palms/d_palm_b_04.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -22760,7 +24368,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a0d2568f-7b1c-4ede-b4ed-00995f5a735a",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_05.vmdl"
+                "Path": "models/environment/palms/d_palm_b_05.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -22810,7 +24418,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a0d2568f-7b1c-4ede-b4ed-00995f5a735a",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_05.vmdl"
+                "Path": "models/environment/palms/d_palm_b_05.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -22860,7 +24468,7 @@
               "Materials": null,
               "Model": {
                 "Id": "5a972285-333c-4b13-bdc2-d1e8d4a1c68f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_s_07.vmdl"
+                "Path": "models/environment/palms/d_palm_s_07.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -22910,7 +24518,7 @@
               "Materials": null,
               "Model": {
                 "Id": "73dba33d-722e-4f68-8b3d-939149010e6f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_01.vmdl"
+                "Path": "models/environment/palms/d_palm_b_01.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -22960,7 +24568,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a1c9bfa0-afa4-42ad-9429-46249367ed1f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_04.vmdl"
+                "Path": "models/environment/palms/d_palm_b_04.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -23010,7 +24618,7 @@
               "Materials": null,
               "Model": {
                 "Id": "73dba33d-722e-4f68-8b3d-939149010e6f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_01.vmdl"
+                "Path": "models/environment/palms/d_palm_b_01.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -23060,7 +24668,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a0d2568f-7b1c-4ede-b4ed-00995f5a735a",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_05.vmdl"
+                "Path": "models/environment/palms/d_palm_b_05.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -23110,7 +24718,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a0d2568f-7b1c-4ede-b4ed-00995f5a735a",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_05.vmdl"
+                "Path": "models/environment/palms/d_palm_b_05.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -23160,7 +24768,7 @@
               "Materials": null,
               "Model": {
                 "Id": "73dba33d-722e-4f68-8b3d-939149010e6f",
-                "Path": "models/domitibingen/foliage/palms/d_palm_01/d_palm_b_01.vmdl"
+                "Path": "models/environment/palms/d_palm_b_01.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,

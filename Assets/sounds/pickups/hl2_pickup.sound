@@ -1,0 +1,10 @@
+{
+  "UI": true,
+  "Volume": "0.8",
+  "Pitch": "1",
+  "Sounds": [
+    "sounds/pickups/hl2_pickup.vsnd"
+  ],
+  "DistanceAttenuation": false,
+  "__version": 1
+}

@@ -1,0 +1,12 @@
+{
+    "UI":  true,
+    "Volume":  "0.40",
+    "Pitch":  "1",
+    "SelectionMode":  "Random",
+    "Sounds":  [
+                   "sounds/music/daynight.vsnd",
+                   "sounds/music/drumnbass1.vsnd"
+               ],
+    "DistanceAttenuation":  false,
+    "__version":  1
+}

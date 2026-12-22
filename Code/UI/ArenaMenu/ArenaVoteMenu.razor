@@ -1,0 +1,44 @@
+@using System
+@using Sandbox.UI
+@inherits Panel
+@namespace NeoSmash
+
+<root>
+	@if ( ChoosingArena )
+	{
+		<div class="vote">
+			<div class="title">@(IsInitialVote ? "Vote for the first arena" : "Vote for the next arena")</div>
+			<div class="options">
+				@foreach ( var option in Options )
+				{
+					<button class="arena" onclick=@(() => SelectArena( option.Index ))>
+						<span>@option.Name</span>
+						<small>@(option.IsCurrent ? "Current · " : "")@option.Votes votes</small>
+					</button>
+				}
+			</div>
+		</div>
+	}
+	else
+	{
+		<button class="arena open-vote" onclick=@OpenVote>Vote for an arena</button>
+	}
+</root>
+
+@code
+{
+	public bool ChoosingArena { get; set; }
+	public bool IsInitialVote { get; set; }
+	public IReadOnlyList<ArenaOption> Options { get; set; } = Array.Empty<ArenaOption>();
+	public Action<int> SelectArena { get; set; }
+	public Action OpenVote { get; set; }
+
+	protected override int BuildHash()
+	{
+		var hash = new HashCode();
+		hash.Add( ChoosingArena );
+		hash.Add( IsInitialVote );
+		foreach ( var option in Options ) hash.Add( option );
+		return hash.ToHashCode();
+	}
+}

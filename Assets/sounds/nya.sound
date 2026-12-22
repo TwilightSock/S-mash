@@ -1,0 +1,11 @@
+{
+    "UI":  true,
+    "Volume":  "0.75",
+    "Pitch":  "1",
+    "SelectionMode":  "Random",
+    "Sounds":  [
+                   "sounds/nya.vsnd"
+               ],
+    "DistanceAttenuation":  false,
+    "__version":  1
+}

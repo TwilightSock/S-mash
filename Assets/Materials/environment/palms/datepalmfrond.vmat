@@ -1,0 +1,17 @@
+"Layer0"
+{
+  F_RENDER_BACKFACES 1
+  F_ALPHA_TEST 1
+  TextureTranslucency "materials/environment/palms/datepalmfrond_color.tga"
+
+	"shader"		"shaders/complex.shader"
+	"TextureColor"		"materials/environment/palms/datepalmfrond_color.tga"
+	"TextureNormal"		"materials/environment/palms/datepalmfrond_normal.tga"
+	"TextureRoughness"		"materials/environment/palms/datepalmfrond_roughness.tga"
+	"TextureMetalness"		"materials/environment/palms/datepalmfrond_metalness.tga"
+	"TextureAmbientOcclusion"		"materials/environment/palms/datepalmfrond_ao.tga"
+	"g_flRoughnessScaleFactor"		"1.000000"
+	"g_flMetalnessScale"		"1.000000"
+	"g_flAlphaTestReference"		"0.500000"
+}
+

@@ -1,0 +1,12 @@
+"Layer0"
+{
+	"shader"		"shaders/complex.shader"
+	"TextureColor"		"materials/environment/furnitureboiler001a_color.tga"
+	"TextureNormal"		"materials/environment/furnitureboiler001a_normal.tga"
+	"TextureRoughness"		"materials/environment/furnitureboiler001a_roughness.tga"
+	"TextureMetalness"		"materials/environment/furnitureboiler001a_metalness.tga"
+	"TextureAmbientOcclusion"		"materials/environment/furnitureboiler001a_ao.tga"
+	"g_flRoughnessScaleFactor"		"1.000000"
+	"g_flMetalnessScale"		"1.000000"
+}
+
